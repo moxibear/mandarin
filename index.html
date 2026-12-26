@@ -9052,7 +9052,6 @@ function xlScript(bk, it){   // the first part of the explanation's box: the lin
 let xlSeq = 0;
 let xlPos = null;   // where the sound is: {bk, i, onlyQ, k: the part (or the sentence), t: its time}; kept at a pause, gone at the end
 function xlStop(){
-  clearTimeout(xlHushT); xaEl.muted = false;
   if(XR && XR.qPlay) xlArm();   // a test's question: its recording has stopped, its 10 s start
   xlSeq++; try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
   clearInterval(xaPoll); try{ if(!xaEl.paused){ if(xlPos && xlPos.t != null) xlPos.t = xaEl.currentTime; xaEl.pause(); setAudioSession(); } }catch(e){}
@@ -9086,7 +9085,7 @@ function xlPlay(bk, i, onlyQ, at){   // at: go on from there (a pause in practic
 xmBody.addEventListener('click', e => {
   const b = e.target.closest('[data-xlplay], [data-xlskip], [data-xlrate]'); if(!b || !XR) return;
   e.stopPropagation();
-  if(b.dataset.xlrate != null){ xlRate = XL_RATES[(XL_RATES.indexOf(xlRate) + 1) % XL_RATES.length]; try{ localStorage.setItem(LS_XLR, xlRate); }catch(er){} xlRateIn(b); xlHush(); xlRateSet(); return; }
+  if(b.dataset.xlrate != null){ xlRate = XL_RATES[(XL_RATES.indexOf(xlRate) + 1) % XL_RATES.length]; try{ localStorage.setItem(LS_XLR, xlRate); }catch(er){} xlRateIn(b); xlRateSet(); return; }
   xaUnlock();
   if(b.classList.contains('on')){ xlStop(); return; }
   const c = XR.sim && !XR.done ? XR.cur : XR.rvCur || (!XR.sim ? {bk: XR.bk, i: XR.idx[XR.pos]} : null);
@@ -9195,11 +9194,6 @@ let xlRate = 1; try{ const r = +localStorage.getItem(LS_XLR); if(XL_RATES.includ
 const xlRateIn = b => { b.textContent = xlRate + '×'; b.classList.toggle('xl-rl', xlRate !== 1); b.setAttribute('aria-label', tx('Speed') + ' ' + xlRate + '×'); };
 const xlRateBtn = () => `<button type="button" class="xl-sk xl-rt${xlRate !== 1 ? ' xl-rl' : ''}" data-xlrate aria-label="${tx('Speed')} ${xlRate}×">${xlRate}×</button>`;
 function xlRateSet(){ const r = XR && XR.sim && !XR.done ? 1 : xlRate; try{ xaEl.defaultPlaybackRate = r; xaEl.playbackRate = r; }catch(e){} }
-let xlHushT = 0;
-function xlHush(){   // an iPhone says a bit twice when the speed changes on the run: silent for that moment
-  if(xaEl.paused) return;
-  xaEl.muted = true; clearTimeout(xlHushT); xlHushT = setTimeout(() => { xaEl.muted = false; }, 300);
-}
 function xaSegs(bk, it, onlyQ){   // the parts heard, in order: the passage (first question of a group, or asked again) and then the question
   const a = XL_AUD[bk], segs = [], g = it[4] && a.p[it[4]];
   if(g && !onlyQ) segs.push(g);
