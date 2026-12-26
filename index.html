@@ -9085,7 +9085,7 @@ function xlPlay(bk, i, onlyQ, at){   // at: go on from there (a pause in practic
 xmBody.addEventListener('click', e => {
   const b = e.target.closest('[data-xlplay], [data-xlskip], [data-xlrate]'); if(!b || !XR) return;
   e.stopPropagation();
-  if(b.dataset.xlrate != null){ xlRate = XL_RATES[(XL_RATES.indexOf(xlRate) + 1) % XL_RATES.length]; try{ localStorage.setItem(LS_XLR, xlRate); }catch(er){} xlRateIn(b); xlRateSet(); return; }
+  if(b.dataset.xlrate != null){ xlRate = XL_RATES[(XL_RATES.indexOf(xlRate) + 1) % XL_RATES.length]; try{ localStorage.setItem(LS_XLR, xlRate); }catch(er){} xlRateIn(b); xlRateLive(); return; }
   xaUnlock();
   if(b.classList.contains('on')){ xlStop(); return; }
   const c = XR.sim && !XR.done ? XR.cur : XR.rvCur || (!XR.sim ? {bk: XR.bk, i: XR.idx[XR.pos]} : null);
@@ -9194,6 +9194,13 @@ let xlRate = 1; try{ const r = +localStorage.getItem(LS_XLR); if(XL_RATES.includ
 const xlRateIn = b => { b.textContent = xlRate + '×'; b.classList.toggle('xl-rl', xlRate !== 1); b.setAttribute('aria-label', tx('Speed') + ' ' + xlRate + '×'); };
 const xlRateBtn = () => `<button type="button" class="xl-sk xl-rt${xlRate !== 1 ? ' xl-rl' : ''}" data-xlrate aria-label="${tx('Speed')} ${xlRate}×">${xlRate}×</button>`;
 function xlRateSet(){ const r = XR && XR.sim && !XR.done ? 1 : xlRate; try{ xaEl.defaultPlaybackRate = r; xaEl.playbackRate = r; }catch(e){} }
+function xlRateLive(){   // changed while it plays: stopped, changed, and on from the same place (an iPhone that changes it on the run says a bit twice)
+  if(xaEl.paused){ xlRateSet(); return; }
+  const seq = xlSeq, t = xaEl.currentTime;
+  xaEl.pause(); xlRateSet();
+  try{ xaEl.currentTime = t; }catch(e){}
+  const pr = xaEl.play(); if(pr && pr.catch) pr.catch(() => { if(seq === xlSeq) xlStop(); });
+}
 function xaSegs(bk, it, onlyQ){   // the parts heard, in order: the passage (first question of a group, or asked again) and then the question
   const a = XL_AUD[bk], segs = [], g = it[4] && a.p[it[4]];
   if(g && !onlyQ) segs.push(g);
