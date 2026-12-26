@@ -9087,15 +9087,11 @@ xmBody.addEventListener('click', e => {
   e.stopPropagation();
   if(b.dataset.xlrate != null){ xlRate = XL_RATES[(XL_RATES.indexOf(xlRate) + 1) % XL_RATES.length]; try{ localStorage.setItem(LS_XLR, xlRate); }catch(er){} xlRateIn(b); xlRateSet(); return; }
   xaUnlock();
-  const sim = XR.sim && !XR.done;
-  if(b.classList.contains('on')){ if(sim) xlHold(XR); xlStop(); return; }
-  const c = sim ? XR.cur : XR.rvCur || (!XR.sim ? {bk: XR.bk, i: XR.idx[XR.pos]} : null);
+  if(b.classList.contains('on')){ xlStop(); return; }
+  const c = XR.sim && !XR.done ? XR.cur : XR.rvCur || (!XR.sim ? {bk: XR.bk, i: XR.idx[XR.pos]} : null);
   if(b.dataset.xlskip){ if(c) xlSkip(c.bk, c.i, b.dataset.xlskip * XL_SK); return; }
-  const at = c && xlPos && !xlPos.end && xlPos.bk === c.bk && xlPos.i === c.i ? xlPos : null;   // ▶ goes on from the pause
-  if(!c) return;
-  if(sim) xlHoldOff(XR);
-  xlPlay(c.bk, c.i, false, at);
-  if(sim && XR.qWait) XR.qPlay = true;
+  const at = c && !(XR.sim && !XR.done) && xlPos && !xlPos.end && xlPos.bk === c.bk && xlPos.i === c.i ? xlPos : null;   // in practice ▶ goes on from the pause; in the test it starts over
+  if(c) xlPlay(c.bk, c.i, false, at);
 }, true);
 // ---------- the test's own recordings: one file per volume, downloaded once and kept on this device (IndexedDB), apart
 // from the page, so an update of the page downloads nothing again; XL_AUD gives where each question is in its file ----------
@@ -9295,7 +9291,7 @@ xaScan().then(() => { if(XM_KIND === 'l') xmRender(); });
 function xlAuto(bk, i, prev){
   if(XM_KIND !== 'l') return;
   const it = xmIt(bk, i), same = prev && prev.bk === bk && it[4] && xmIt(prev.bk, prev.i)[4] === it[4];
-  const r = XR; if(r) r.qSame = !!same;
+  const r = XR;
   if(r && r.sim && !r.done && r.qWait) r.qEnd = Date.now() + 250 + xlDur(bk, it, same) + XL_ANS_S * 1e3;   // the clock starts with the recording
   setTimeout(() => { if(XR && xmBody.querySelector('.xl-pb')){ xlPlay(bk, i, same); if(r && r === XR && r.qWait) r.qPlay = true; } }, 250);
 }
@@ -9402,13 +9398,8 @@ function xmPauseBtn(on){   // true: pause (two bars); 'play': resume (a triangle
 // pause: the clock stops and the question is hidden; go on, keep it for later, or end it now
 function xmPause(){
   const r = XR; if(!r || !r.sim || r.done || r.paused) return;
-  if(XM_KIND === 'l'){   // the recording and its clock: kept where they are
-    const held = r.qHold != null, on = !!xmBody.querySelector('.xl-pb.on');
-    xlHoldOff(r); r.qPlay = false; const left = Math.max(0, (r.qEnd || 0) - Date.now()); xlStop();
-    r.z = {left, wait: r.qWait, play: r.qWait || held || on, sel: r.sel, pos: xlPos && !xlPos.end ? {...xlPos} : null};
-  }
   r.el = xmEl(r); r.paused = true; r.left = Math.max(0, r.end - Date.now()); xmRunSave(); xmPauseBtn('play');
-  const LI = XM_KIND === 'l';   // listening: no clock for the whole test
+  const LI = XM_KIND === 'l';   // listening: no clock for the whole test (the question is asked again on going on)
   xmTimerEl.textContent = LI ? '' : xmClock(r.left);
   xmShow(`<div class="xm-res xm-pz"><div class="xm-pzi">❚❚</div><div class="xm-lv">${tx('Test paused')}<span>${LI ? tx('{0}/{1} answered', r.resp.length, XM_SIM_N) : tx('{0}/{1} answered · {2} left', r.resp.length, XM_SIM_N, xmClock(r.left))}</span></div>
     <p>${tx('The clock is stopped. Your answers are kept, even if you close the app.')}</p>
@@ -9417,7 +9408,7 @@ function xmPause(){
 function xmUnpause(){
   const r = XR; if(!r || !r.paused) return;
   r.paused = false; r.end = Date.now() + r.left; r.t0 = Date.now();
-  const z = r.z; r.z = null; r.queue.unshift(r.cur); xmSimNext(z); xmSimTick();
+  r.queue.unshift(r.cur); xmSimNext(); xmSimTick();
 }
 document.addEventListener('visibilitychange', () => { if(document.hidden && XR){ if(XR.sim && !XR.done && !XR.paused) xmPause(); else xlStop(); } });   // the phone locked, another app: the clock stops
 function xmSimTick(){
@@ -9425,7 +9416,7 @@ function xmSimTick(){
   if(r.paused) return;
   if(XM_KIND === 'l'){   // listening: this question's time (its recording and 10 s), from when the recording starts; then on, with the answer picked (if any)
     if(r.qEnd == null){ xmTimerEl.textContent = ''; return; }
-    const ql = r.qHold != null ? r.qHold : Math.max(0, r.qEnd - Date.now());
+    const ql = Math.max(0, r.qEnd - Date.now());
     xmTimerEl.textContent = xmClock(Math.ceil(ql / 1e3) * 1e3); xmTimerEl.classList.toggle('low', ql <= 3e3);
     if(!ql) xmSimTimeUp();
     return;
@@ -9447,25 +9438,18 @@ function xmSimPick(){
   r.used.add(r.units.indexOf(u));
   return u;
 }
-function xmSimNext(z){   // z: the same question again after a pause, where it was
+function xmSimNext(){
   const r = XR; if(!r) return;
-  xlHoldOff(r);
   if(r.resp.length >= XM_SIM_N){ xmSimFinish(); return; }
   if(!r.queue.length){ const u = xmSimPick(); if(!u){ xmSimFinish(); return; } r.queue = u.q.map(i => ({bk: u.bk, i})); }
   const prev = r.cur; r.cur = r.queue.shift(); r.sel = null; xmPauseBtn(true);
   xmBar.style.width = (r.resp.length / XM_SIM_N * 100) + '%';
   xmShow(xmQHTML(r.cur.bk, r.cur.i, null, false), xmFootBtn(tx('Continue'), 'xmNext', true));
   r.qWait = XM_KIND === 'l'; r.qEnd = null; r.qPlay = false;   // the clock keeps its place (the bar beside it does not jump): xlAuto sets the new time at once
-  if(!z){ xlAuto(r.cur.bk, r.cur.i, prev); return; }
-  const {bk, i} = r.cur;
-  r.qWait = z.wait; r.qEnd = Date.now() + 250 + z.left; if(z.sel != null) xmSimSelect(z.sel);
-  if(z.play) setTimeout(() => { if(r !== XR || r.paused || r.cur.bk !== bk || r.cur.i !== i || !xmBody.querySelector('.xl-pb')) return; xlPlay(bk, i, r.qSame, z.pos); if(r.qWait) r.qPlay = true; }, 250);
+  xlAuto(r.cur.bk, r.cur.i, prev);
 }
 // listening: the time runs from when the recording starts (its length and 10 s); a voice slower than reckoned still leaves 10 s after it first stops.
 // One played again is cut off when the time runs out
-// the test's recording paused: its clock stands too, and goes on with it
-function xlHold(r){ r.qHold = Math.max(0, (r.qEnd || 0) - Date.now()); r.qHoldAt = Date.now(); r.qPlay = false; }
-function xlHoldOff(r){ if(r.qHold == null) return; r.qEnd = Date.now() + r.qHold; r.t0 += Date.now() - r.qHoldAt; r.qHold = null; }
 function xlArm(){ const r = XR; if(!r || !r.qWait) return; r.qWait = false; r.qPlay = false; r.qEnd = Math.max(r.qEnd || 0, Date.now() + XL_ANS_S * 1e3); }
 function xlDur(bk, it, onlyQ){   // how long a question's recording lasts (ms): the test's own, or the voice reckoned by the length of the text
   if(xaHas(bk)){ const a = XL_AUD[bk], g = it[4] && a.p[it[4]], segs = [g && !onlyQ ? g : null, a.q[it[0]]].filter(Boolean); return segs.reduce((n, [st, e]) => n + (e - st) * 1e3 + 350, 0); }
