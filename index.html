@@ -3960,6 +3960,7 @@ function wShow(pad, i){
 const W_IC = {   // the icons in an answered box: play / pause (the same as the TOCFL timer's), the card
   play: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M7 3.8c0-1 1.1-1.6 1.9-1.1l11.3 8.2c.7.5.7 1.6 0 2.1L8.9 21.3c-.8.6-1.9 0-1.9-1.1z"/></svg>',
   pause: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="5" y="3.5" width="4.6" height="17" rx="1.4"/><rect x="14.4" y="3.5" width="4.6" height="17" rx="1.4"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.6"/></svg>',
   card: '<svg class="ln" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>'};
 let qzWKeep = null;   // ↻ on a writing question: {key, at}, the character it was on (it opens there again)
 function writePad(host, chars, mark, fail, key, ready, isAns = () => quizAnswered){   // isAns: answered already (a lesson has its own)
@@ -9057,6 +9058,10 @@ function xlStop(){
   clearInterval(xaPoll); try{ if(!xaEl.paused){ if(xlPos && xlPos.t != null) xlPos.t = xaEl.currentTime; xaEl.pause(); setAudioSession(); } }catch(e){}
   xmBody.querySelectorAll('.xl-pb').forEach(b => { b.classList.remove('on'); b.innerHTML = W_IC.play; b.setAttribute('aria-label', tx('Play')); });
 }
+function xlBtnOn(){   // playing: ❚❚ in practice (▶ goes on from there), a square in the test (▶ starts over)
+  const b = xmBody.querySelector('.xl-pb'), sim = XR && XR.sim && !XR.done; if(!b) return;
+  b.classList.add('on'); b.innerHTML = sim ? W_IC.stop : W_IC.pause; b.setAttribute('aria-label', tx(sim ? 'Stop' : 'Pause'));
+}
 function xlPlay(bk, i, onlyQ, at){   // at: go on from there (a pause in practice)
   xlStop();
   if(at) onlyQ = at.onlyQ;
@@ -9066,7 +9071,7 @@ function xlPlay(bk, i, onlyQ, at){   // at: go on from there (a pause in practic
   const it = xmIt(bk, i), seq = xlSeq, v = pickVoice(), lines = [];
   // a long passage is read a sentence at a time: some phones stop a long utterance part way
   xlLines(bk, it, onlyQ).forEach(([w, t]) => { (t.match(/[^。！？]+[。！？」]*/g) || [t]).forEach((c, j, a) => lines.push([w, c, j, j === a.length - 1])); });
-  const b = xmBody.querySelector('.xl-pb'); if(b){ b.classList.add('on'); b.innerHTML = W_IC.pause; b.setAttribute('aria-label', tx('Pause')); }
+  xlBtnOn();
   let k = pos.k;
   const next = () => {
     if(seq !== xlSeq) return;
@@ -9218,7 +9223,7 @@ function xlSkip(bk, i, d){   // paused, it stays paused, only its place moves; a
 }
 function xaPlay(bk, it, onlyQ, pos){
   const seq = xlSeq, segs = xaSegs(bk, it, onlyQ);
-  const b = xmBody.querySelector('.xl-pb'); if(b){ b.classList.add('on'); b.innerHTML = W_IC.pause; b.setAttribute('aria-label', tx('Pause')); }
+  xlBtnOn();
   xaSrc(bk).then(u => {
     if(seq !== xlSeq) return;
     if(!u){ xlStop(); return; }
