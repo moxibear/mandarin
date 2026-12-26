@@ -9195,8 +9195,8 @@ function xaSegs(bk, it, onlyQ){   // the parts heard, in order: the passage (fir
 }
 function xlSkip(bk, i, d){   // paused, it stays paused, only its place moves; at the end, back plays the last seconds
   const at = xlPos && xlPos.bk === bk && xlPos.i === i ? xlPos : null, on = !!xmBody.querySelector('.xl-pb.on');
-  if(!at){ if(d <= 0) xlPlay(bk, i); return; }
-  if(!d){ xlPlay(bk, i, at.onlyQ); return; }   // from the start: always heard
+  if(!d || !at && d < 0){ xlPlay(bk, i); return; }   // from the start: all of it, the passage too
+  if(!at) return;
   const segs = xaSegs(bk, xmIt(bk, i), at.onlyQ); if(!segs.length) return;
   let k = Math.min(at.k, segs.length - 1), t = at.end ? segs[k][1] : !xaEl.paused ? xaEl.currentTime : at.t == null ? segs[k][0] : at.t;
   t += d;
