@@ -8971,7 +8971,9 @@ xmRun.innerHTML = `<div class="xm-top"><button type="button" class="x-btn" id="x
 document.body.appendChild(xmRun);
 const xmBody = xmRun.querySelector('#xmBody'), xmFoot = xmRun.querySelector('#xmFoot'), xmBar = xmRun.querySelector('#xmBar'), xmTimerEl = xmRun.querySelector('#xmTimer');
 let XR = null, xmTick = null;
-function xmOpen(){ xaUnlock(); xmRun.classList.add('on'); xmRun.setAttribute('aria-hidden', 'false'); sfxWake && sfxWake(); }
+function xmOpen(){
+  if(XM_KIND === 'l' && Object.keys(xaHave).length){ setAudioSession('playback'); xaWarm(); }   // now, not as the first recording starts: the change takes the phone a moment
+  xaUnlock(); xmRun.classList.add('on'); xmRun.setAttribute('aria-hidden', 'false'); sfxWake && sfxWake(); }
 function xmShut(){ xlStop(); clearInterval(xmTick); XR = null; xmPauseBtn(false); xmRun.classList.remove('on'); xmRun.setAttribute('aria-hidden', 'true'); setAudioSession(); xmRender(); }
 
 // a text: blanks ［n］ as boxes (the one asked now lit), gaps ＿＿ as a line
@@ -9314,6 +9316,14 @@ async function xaSrc(bk){
   const b = await xaDo('readonly', st => st.get(f)).catch(() => null);
   return b ? (xaURL[f] = URL.createObjectURL(b)) : null;
 }
+async function xaWarm(){ for(const bk of XM_KINDS.l.books) if(xaHas(bk)) await xaSrc(bk); }   // the recordings' files looked up ahead of the first question
+let xaAt = null;
+function xaLoad(u){   // the file into the player; done once its length and places are known
+  if(xaAt && xaAt.u === u && xaEl.src === u) return xaAt.p;
+  const p = new Promise(ok => { xaEl.addEventListener('loadedmetadata', ok, {once: true}); setTimeout(ok, 5000); });
+  xaAt = {u, p}; xaEl.src = u; xaEl.load();
+  return p;
+}
 const XL_SK = 3;   // seconds
 const xlSkBtn = d => `<button type="button" class="xl-sk" data-xlskip="${d}" aria-label="${tx(d < 0 ? 'Back {0} seconds' : 'Forward {0} seconds', XL_SK)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path${d > 0 ? ' transform="matrix(-1 0 0 1 24 0)"' : ''} d="M4 4.04v4.2h4.2M4.6 8.24A8.3 8.3 0 1 1 3.7 11.94"/><path stroke-width="1.45" transform="translate(12 12) scale(.92) translate(-12.03 -12)" d="M10.1 9.9c.35-.55 1-.85 1.9-.85 1.1 0 1.85.6 1.85 1.42S13.1 11.9 12 11.9c1.150 0 1.950.6 1.950 1.500S13.150 14.950 12 14.950c-.95 0-1.600-.3-1.950-.9"/></svg></button>`;
 // from the start again (the quiz's "give up" icon, turned round), and how fast the recording runs in practice: kept; the test is always at 1
@@ -9345,6 +9355,13 @@ function xlSkip(bk, i, d){   // paused, it stays paused, only its place moves; a
   const to = {bk, i, onlyQ: at.onlyQ, k, t};
   if(on || at.end) xlPlay(bk, i, false, to); else xlPos = to;
 }
+function xaSeek(t, then){   // played while still on its way there, the first syllable would be cut
+  if(xaEl.readyState > 1 && Math.abs(xaEl.currentTime - t) < .02){ then(); return; }
+  let done = false;
+  const f = () => { if(done) return; done = true; xaEl.removeEventListener('seeked', f); then(); };
+  xaEl.addEventListener('seeked', f); setTimeout(f, 800);
+  try{ xaEl.currentTime = t; }catch(e){}
+}
 function xaPlay(bk, it, onlyQ, pos){
   const seq = xlSeq, segs = xaSegs(bk, it, onlyQ);
   xlBtnOn();
@@ -9358,17 +9375,18 @@ function xaPlay(bk, it, onlyQ, pos){
       if(k >= segs.length){ xlStop(); pos.end = true; return; }
       const [s, e] = segs[k], from = k === pos.k && pos.t != null ? Math.min(Math.max(pos.t, s), e) : s;
       pos.k = k++; pos.t = from;
-      try{ xaEl.currentTime = from; }catch(er){}
-      xlRateSet();
-      const pr = xaEl.play(); if(pr && pr.catch) pr.catch(() => { if(seq === xlSeq) xlStop(); });
-      clearInterval(xaPoll);
-      xaPoll = setInterval(() => {
-        if(seq !== xlSeq){ clearInterval(xaPoll); return; }
-        if(xaEl.currentTime >= e || xaEl.ended){ clearInterval(xaPoll); xaEl.pause(); pos.k = k; pos.t = null; setTimeout(go, 350); }
-      }, 50);
+      xaSeek(from, () => {
+        if(seq !== xlSeq) return;
+        xlRateSet();
+        const pr = xaEl.play(); if(pr && pr.catch) pr.catch(() => { if(seq === xlSeq) xlStop(); });
+        clearInterval(xaPoll);
+        xaPoll = setInterval(() => {
+          if(seq !== xlSeq){ clearInterval(xaPoll); return; }
+          if(xaEl.currentTime >= e || xaEl.ended){ clearInterval(xaPoll); xaEl.pause(); pos.k = k; pos.t = null; setTimeout(go, 350); }
+        }, 50);
+      });
     };
-    if(xaEl.src !== u){ xaEl.src = u; xaEl.addEventListener('loadedmetadata', go, {once: true}); xaEl.load(); }
-    else go();
+    xaLoad(u).then(go);
   });
 }
 function xaBar(bk){ const u = document.querySelector(`[data-xaj="${bk}"] u`), j = xaJob[bk]; if(u && j) u.style.width = Math.min(100, j.got / j.all * 100) + '%'; }
@@ -9422,6 +9440,7 @@ function xlAuto(bk, i, prev){
   const it = xmIt(bk, i), same = prev && prev.bk === bk && it[4] && xmIt(prev.bk, prev.i)[4] === it[4];
   const r = XR;
   if(r && r.sim && !r.done && r.qWait) r.qEnd = Date.now() + 250 + xlDur(bk, it, same) + XL_ANS_S * 1e3;   // the clock starts with the recording
+  if(xaHas(bk) && xaEl.src.startsWith('blob:')) xaSrc(bk).then(u => { if(u && xaEl.paused && XR === r) xaLoad(u); });   // the next question's file opens at once, during the pause before it
   setTimeout(() => { if(XR && xmFoot.querySelector('.xl-pb')){ xlPlay(bk, i, same); if(r && r === XR && r.qWait) r.qPlay = true; } }, 250);
 }
 function xmShow(html, foot){
@@ -10552,7 +10571,9 @@ function lsBearSet(m, who, say){
     b.dataset.m = m;
     const mc = b.querySelector('tocfl-mascot');
     if(mc && m === 'talk') mc.dataset.say = say || '';   // the words: the mouth moves to them
-    // the lesson's moods as poses; the end of a lesson, happy: celebrating
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">    // the lesson's moods as poses; the end of a lesson, happy: celebrating
     if(mc){ const st = LS && LS.done && m === 'happy' ? LS.stars : 0; if(st >= 2){ mc.dataset.hops = 3; mc.dataset.fire = st >= 3 ? '1' : ''; } else { delete mc.dataset.hops; delete mc.dataset.fire; } }   // at the end: 2 stars, three hops; 3 stars, the third on fire
     if(mc) mc.setAttribute('pose', m === 'talk' ? 'talking' : m === 'happy' ? (LS && LS.done && LS.stars === 1 ? 'waving' : lsCheer() ? 'celebrating' : 'happy') : m === 'sad' ? 'sad' : 'idle');   // one star: a wave
   });
@@ -10565,9 +10586,7 @@ function lsBearReact(){
   if(!LS || (LS.mood !== 'happy' && LS.mood !== 'sad')) return;
   lsBody.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => m.replay());   // the clip again: a second right answer hops again
 }
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">// a word or sentence read aloud: the bear talks until it ends (at most 10 s, in case the phone never says it ended)
+// a word or sentence read aloud: the bear talks until it ends (at most 10 s, in case the phone never says it ended)
 let lsSaySeq = 0, lsVoiceOn = false, lsSayText = '';   // lsVoiceOn: a word being heard right now
 function lsSay(text, btn, talk, after){
   if(!lsCanHear()){ if(after) after(); return; }
