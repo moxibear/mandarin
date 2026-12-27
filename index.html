@@ -5325,15 +5325,12 @@ function speak(text, btn, after, started){   // after: once the speech has ended
 
 // ---- right / wrong sounds in the quiz: short tones made with Web Audio (no audio files); they follow Settings › Sound ----
 let sfxCtx = null, sfxOut = null, sfxUsed = false;
-// Music from another app (Spotify …): by default iPhone pauses it for good when this page makes a sound. "ambient"
-// plays the sounds on top of the music instead, so it never stops (Safari 16.4+; elsewhere nothing changes).
-// A change of the type leaves the sound context "running" but silent (and cuts a sound being played): it is dropped then, the next tap makes a new one
-function setAudioSession(type){
-  type = type || 'ambient';
-  try{ if(navigator.audioSession && navigator.audioSession.type !== type){ navigator.audioSession.type = type; sfxDrop(); } }catch(e){}
-}
+// iPhone: "playback" for everything, so the sounds are heard in silent mode too, on the speaker as well as on headphones. ("ambient" would leave
+// another app's music on, but the silent switch hushes it on the speaker.) One type all the time: a change of it leaves the sound context
+// "running" but silent, and cuts a sound being played
+function setAudioSession(){ try{ if(navigator.audioSession && navigator.audioSession.type !== 'playback'){ navigator.audioSession.type = 'playback'; sfxDrop(); } }catch(e){} }
 setAudioSession();
-document.addEventListener('visibilitychange', () => { if(!document.hidden && !(xmRun.classList.contains('on') && XM_KIND === 'l')) setAudioSession(); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden) setAudioSession(); });
 function sfxCtxGet(fresh){   // fresh: drop the old one and start again (see sfxReady)
   if(sfxCtx && !fresh) return sfxCtx;
   if(sfxCtx){ try{ sfxCtx.close(); }catch(e){} sfxCtx = null; sfxOut = null; }   // iPhone allows only a few at a time
@@ -8972,7 +8969,7 @@ document.body.appendChild(xmRun);
 const xmBody = xmRun.querySelector('#xmBody'), xmFoot = xmRun.querySelector('#xmFoot'), xmBar = xmRun.querySelector('#xmBar'), xmTimerEl = xmRun.querySelector('#xmTimer');
 let XR = null, xmTick = null;
 function xmOpen(){ xaUnlock(); xmRun.classList.add('on'); xmRun.setAttribute('aria-hidden', 'false'); sfxWake && sfxWake(); }
-function xmShut(){ xlStop(); clearInterval(xmTick); XR = null; xmPauseBtn(false); xmRun.classList.remove('on'); xmRun.setAttribute('aria-hidden', 'true'); setAudioSession(); xmRender(); }
+function xmShut(){ xlStop(); clearInterval(xmTick); XR = null; xmPauseBtn(false); xmRun.classList.remove('on'); xmRun.setAttribute('aria-hidden', 'true'); xmRender(); }
 
 // a text: blanks ［n］ as boxes (the one asked now lit), gaps ＿＿ as a line
 function xmText(t, cur){
@@ -9352,7 +9349,7 @@ function xaPlay(bk, it, onlyQ, pos){
     if(seq !== xlSeq) return;
     if(!u){ xlStop(); return; }
     let k = pos.k < segs.length ? pos.k : 0;
-    setAudioSession('playback');   // iPhone: heard with the silent switch on too (the app's sounds are "ambient", hushed by it); back to ambient when the test is closed (xmShut), not at each stop
+    setAudioSession();
     const go = () => {
       if(seq !== xlSeq) return;
       if(k >= segs.length){ xlStop(); pos.end = true; return; }
@@ -10565,12 +10562,12 @@ function lsBearReact(){
   if(!LS || (LS.mood !== 'happy' && LS.mood !== 'sad')) return;
   lsBody.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => m.replay());   // the clip again: a second right answer hops again
 }
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">// a word or sentence read aloud: the bear talks until it ends (at most 10 s, in case the phone never says it ended)
+// a word or sentence read aloud: the bear talks until it ends (at most 10 s, in case the phone never says it ended)
 let lsSaySeq = 0, lsVoiceOn = false, lsSayText = '';   // lsVoiceOn: a word being heard right now
 function lsSay(text, btn, talk, after){
-  if(!lsCanHear()){ if(after) after(); return; }
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">  if(!lsCanHear()){ if(after) after(); return; }
   const seq = ++lsSaySeq; lsSayText = text;   // a new word cuts the old one off: the old one's end must not stop the bear talking the new one
   clearTimeout(lsBearT);
   if(lsBody.querySelector('.ls-bear[data-m="talk"]')) lsBearRest();
