@@ -4,12 +4,14 @@
 .r{width:64px;height:64px;border-radius:50%;border:6px solid #3a352d;border-top-color:#de8a2b;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}p{margin:0;color:#a09a8e;line-height:1.5}a{color:#de8a2b;font-weight:600;text-decoration:none;padding:10px}</style></head>
 <body><div class="r"></div><p id="t"></p><a id="a"></a>
 <script>
-// shown when the site answers "not found": an old address goes to the app; the app's own address (the site being rebuilt) is asked again until it is there
+// shown when the site answers "not found": the app's own address (the site being rebuilt) is asked again until it is there; any other address simply is not here
 var home = location.pathname.indexOf('/mandarin') === 0 ? '/mandarin/' : '/', id = true;
 try{ id = localStorage.getItem('tocfl-lang-v1') !== 'en'; }catch(e){}
-document.getElementById('t').textContent = id ? 'Memuat Ollie…' : 'Loading Ollie…';
+var own = /^\/(mandarin\/?)?(index\.html)?$/.test(location.pathname);
+document.getElementById('t').textContent = own ? (id ? 'Memuat Ollie…' : 'Loading Ollie…') : (id ? 'Halaman ini tidak ada.' : 'This page does not exist.');
 var a = document.getElementById('a'); a.href = home; a.textContent = id ? 'Coba lagi' : 'Try again';
-(function ask(){
+if(!own){ document.querySelector('.r').remove(); a.remove(); }
+else (function ask(){
   fetch(home, {method: 'HEAD', cache: 'no-store'}).then(function(r){ if(!r.ok) throw 0; location.replace(home); }).catch(function(){ setTimeout(ask, 3000); });
 })();
 </script></body></html>
