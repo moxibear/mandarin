@@ -1,10 +1,16 @@
 // Ollie: the page is kept on the phone. At each open the site is asked only whether it changed (a tiny request):
 // no change opens the kept copy at once; a new version is downloaded then (with the loading ring) and kept.
-// Offline, or when the site does not answer within 4 s, the kept copy opens. The parts have the hash of their content in
-// their names, so a kept one is always right. The test recordings are kept by the app itself (IndexedDB): left alone here.
+// Offline, or when the site does not answer within 4 s, the kept copy opens. The parts (pictures) and the test recordings
+// are kept, and let go, by the app itself: left alone here.
 const C = 'ollie-v3';
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for(const k of await caches.keys()) if(k.startsWith('ollie-') && k !== C) await caches.delete(k);
+  const c = await caches.open(C);   // copies of the parts kept here by an earlier version: handed to the app (which drops the old ones)
+  const own = await caches.open('tocfl-parts');
+  for(const r of await c.keys()) if(new URL(r.url).pathname.includes('/parts/')){ if(!await own.match(r)) await own.put(r, await c.match(r)); await c.delete(r); }
+  await self.clients.claim();
+})()));
 const keep = (key, res) => { if(res.ok){ const c = res.clone(); caches.open(C).then(x => x.put(key, c)); } return res; };
 async function page(r){
   const key = new URL('./', location).href, kept = await caches.match(key);
@@ -19,7 +25,7 @@ async function page(r){
 }
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
-  if(r.method !== 'GET' || u.origin !== location.origin || u.pathname.includes('/audio/')) return;
+  if(r.method !== 'GET' || u.origin !== location.origin || /\/(audio|parts)\//.test(u.pathname)) return;
   if(r.mode === 'navigate'){ e.respondWith(page(r)); return; }
   e.respondWith(caches.match(r, {ignoreSearch: true}).then(kept => kept || fetch(r).then(res => keep(r, res))));
 });

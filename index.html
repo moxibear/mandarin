@@ -7786,7 +7786,7 @@ function backupData(){
     fullscreen: FS_ON,
     custom: CUSTOM,                                      // your groups: saved cards (refs) and the cards you made
     history: HIST,                                       // quiz results for the report
-    learn: lnLoad(),                                     // Learn: lessons done, stars, streak days, the daily review's schedule
+    learn: lnLoad(),                                     // Path: lessons done, stars, streak days, the daily review's schedule
     exam: xmLoadK('r'),                                  // the TOCFL reading test: practice answers, simulation results
     examRun: xmRunLoadK('r'),                            // a simulation left halfway: it goes on where it stopped
     listen: xmLoadK('l'), listenRun: xmRunLoadK('l'),    // the same for the listening test
@@ -7795,7 +7795,8 @@ function backupData(){
     hzFont: HZ_FONT,                                     // 黑體 / 楷體
     buddy: mascotMineV,                                  // your bear: Ollie or Misha
     read: READ_ON,                                       // the voice on or off (the bear's setting, the quiz's speaker)
-    speed: SPEED,                                        // how fast it speaks in Learn
+    speed: SPEED,                                        // how fast it speaks in Path
+    listenRate: xlRate,                                  // how fast the listening recordings run in practice
     practice: (() => { try{ const p = JSON.parse(localStorage.getItem(LS_PRAC) || '[]'); return Array.isArray(p) ? p : []; }catch(e){ return []; } })()   // the units picked for Review practice
   };
 }
@@ -7916,6 +7917,7 @@ function importBackup(data){
       if(data.hzFont === 'hei' || data.hzFont === 'kai') setHzFont(data.hzFont);
       if(data.buddy === 'bear' || data.buddy === 'brown') bpPick(data.buddy);
       if(typeof data.read === 'boolean'){ setRead(data.read); syncQzSnd(); }
+      if(XL_RATES.includes(data.listenRate)){ xlRate = data.listenRate; try{ localStorage.setItem(LS_XLR, xlRate); }catch(e){} }
       if(TTS_SPEEDS[data.speed]){ SPEED = data.speed; try{ localStorage.setItem(LS_SPEED, SPEED); }catch(e){} }
       if(Array.isArray(data.practice)){ try{ localStorage.setItem(LS_PRAC, JSON.stringify(data.practice.filter(k => typeof k === 'string' && k.length < 20).slice(0, 300))); }catch(e){} }
       if(typeof data.voice === 'string' || data.voice === null){
