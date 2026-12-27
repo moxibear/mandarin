@@ -5333,7 +5333,10 @@ function setAudioSession(type){
   try{ if(navigator.audioSession && navigator.audioSession.type !== type){ navigator.audioSession.type = type; sfxDrop(); } }catch(e){}
 }
 setAudioSession();
-document.addEventListener('visibilitychange', () => { if(!document.hidden) setAudioSession(); });
+// Safari has no type that is heard with the silent switch on AND leaves the music on. In a quiz or a lesson the voice stops the music
+// anyway, so there (voice on), and with the test's recordings, "playback": heard in silent mode too. Everywhere else "ambient"
+const audioWant = () => ttsOn() && (quizOverlay.classList.contains('on') || lessonEl.classList.contains('on')) || xmRun.classList.contains('on') && XM_KIND === 'l' ? 'playback' : 'ambient';
+document.addEventListener('visibilitychange', () => { if(!document.hidden) setAudioSession(audioWant()); });
 function sfxCtxGet(fresh){   // fresh: drop the old one and start again (see sfxReady)
   if(sfxCtx && !fresh) return sfxCtx;
   if(sfxCtx){ try{ sfxCtx.close(); }catch(e){} sfxCtx = null; sfxOut = null; }   // iPhone allows only a few at a time
@@ -5369,6 +5372,7 @@ window.addEventListener('pageshow', e => { if(e.persisted) sfxDrop(); });   // b
 // iPhone / Safari only start audio from inside a tap: opening a question (a tap) wakes it up, also for the timer's sound later
 function sfxWake(){
   if(!SOUND_ON) return;
+  setAudioSession(audioWant());
   sfxReady();
 }
 // a writing question answered: right / wrong a moment after the last stroke's note (not on top of it); returns when it is over (ms)
@@ -5376,6 +5380,7 @@ const W_SFX_LAG = 450;
 function playSfxLater(kind){ if(!SOUND_ON) return 0; setTimeout(() => playSfx(kind), W_SFX_LAG); return W_SFX_LAG + (kind === 'right' ? 425 : 495); }
 function playSfx(kind){   // 'right' | 'wrong' | 'medal'; returns how long it plays (ms), so the spoken answer can wait for it
   if(!SOUND_ON) return 0;
+  setAudioSession(audioWant());
   if(HAS_TTS && window.speechSynthesis.speaking) stopSpeech();   // a word still being said (the last tile of Arrange the words, the tone quiz's word) would hold the sound back on iPhone
   // iPhone: the voice, a recording or another app can leave the context "running" but silent, and nothing tells it apart: each sound
   // answered with a tap gets a new one (made in the tap it always starts); the old one fades out and is closed
@@ -8976,7 +8981,7 @@ document.body.appendChild(xmRun);
 const xmBody = xmRun.querySelector('#xmBody'), xmFoot = xmRun.querySelector('#xmFoot'), xmBar = xmRun.querySelector('#xmBar'), xmTimerEl = xmRun.querySelector('#xmTimer');
 let XR = null, xmTick = null;
 function xmOpen(){ xaUnlock(); xmRun.classList.add('on'); xmRun.setAttribute('aria-hidden', 'false'); sfxWake && sfxWake(); }
-function xmShut(){ xlStop(); if(XM_KIND === 'l'){ setAudioSession(); sfxDrop(); } clearInterval(xmTick); XR = null; xmPauseBtn(false); xmRun.classList.remove('on'); xmRun.setAttribute('aria-hidden', 'true'); xmRender(); }
+function xmShut(){ xlStop(); clearInterval(xmTick); XR = null; xmPauseBtn(false); xmRun.classList.remove('on'); xmRun.setAttribute('aria-hidden', 'true'); setAudioSession(audioWant()); xmRender(); }
 
 // a text: blanks ［n］ as boxes (the one asked now lit), gaps ＿＿ as a line
 function xmText(t, cur){
