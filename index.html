@@ -3973,7 +3973,7 @@ const hwSVG = d => `<svg class="qz-wsvg" viewBox="0 0 1024 1024" aria-hidden="tr
 // so small that up to 25 strokes still each get their own note). i = -1: a wrong stroke (a very low note)
 function strokeNote(i, n){
   if(!SOUND_ON) return;
-  sfxLoud(); const c = sfxReady(); if(!c) return;
+  const c = sfxReady(); if(!c) return;
   sfxUsed = true;
   const sc = !(n > 10) ? [0, 2, 4, 7, 9] : n <= 15 ? [0, 2, 4, 5, 7, 9, 11] : [...Array(12).keys()];
   const N = sc.length * 2, k = n > N ? Math.round(i * (N - 1) / (n - 1)) : i;   // (more strokes than notes: some share one)
@@ -5325,22 +5325,15 @@ function speak(text, btn, after, started){   // after: once the speech has ended
 
 // ---- right / wrong sounds in the quiz: short tones made with Web Audio (no audio files); they follow Settings › Sound ----
 let sfxCtx = null, sfxOut = null, sfxUsed = false;
-// iPhone has two ways to make a sound. "ambient": another app's music stays on, but the silent switch hushes it on the phone's speaker (not on
-// headphones). "playback": always heard, but the music stops. So: ambient, until a sound is about to be made on the speaker (sfxLoud).
-// A change of the type leaves the sound context "running" but silent, and cuts a sound being played: the context is dropped, the tap makes a new one
+// Music from another app (Spotify …): by default iPhone pauses it for good when this page makes a sound. "ambient"
+// plays the sounds on top of the music instead, so it never stops (Safari 16.4+; elsewhere nothing changes).
+// A change of the type leaves the sound context "running" but silent (and cuts a sound being played): it is dropped then, the next tap makes a new one
 function setAudioSession(type){
   type = type || 'ambient';
   try{ if(navigator.audioSession && navigator.audioSession.type !== type){ navigator.audioSession.type = type; sfxDrop(); } }catch(e){}
 }
 setAudioSession();
-const xlOpen = () => xmRun.classList.contains('on') && XM_KIND === 'l';   // the listening test: playback all along (xaPlay)
-document.addEventListener('visibilitychange', () => { if(!document.hidden && !xlOpen()) setAudioSession(); });
-// Safari does not say what the sound comes out of, but Bluetooth headphones are heard late (0.1 s and more; the speaker 0.02 or so): iOS 18.4+
-const onPhones = () => !!sfxCtx && sfxCtx.state === 'running' && sfxCtx.outputLatency > .07;
-function sfxLoud(){   // inside a tap only (a new context starts there); otherwise the sound is made as it is
-  const ua = navigator.userActivation;
-  if(IS_IOS && navigator.audioSession && ua && ua.isActive && !onPhones()) setAudioSession('playback');
-}
+document.addEventListener('visibilitychange', () => { if(!document.hidden && !(xmRun.classList.contains('on') && XM_KIND === 'l')) setAudioSession(); });
 function sfxCtxGet(fresh){   // fresh: drop the old one and start again (see sfxReady)
   if(sfxCtx && !fresh) return sfxCtx;
   if(sfxCtx){ try{ sfxCtx.close(); }catch(e){} sfxCtx = null; sfxOut = null; }   // iPhone allows only a few at a time
@@ -5376,7 +5369,6 @@ window.addEventListener('pageshow', e => { if(e.persisted) sfxDrop(); });   // b
 // iPhone / Safari only start audio from inside a tap: opening a question (a tap) wakes it up, also for the timer's sound later
 function sfxWake(){
   if(!SOUND_ON) return;
-  if(!xlOpen()) setAudioSession();
   sfxReady();
 }
 // a writing question answered: right / wrong a moment after the last stroke's note (not on top of it); returns when it is over (ms)
@@ -5385,7 +5377,6 @@ function playSfxLater(kind){ if(!SOUND_ON) return 0; setTimeout(() => playSfx(ki
 function playSfx(kind){   // 'right' | 'wrong' | 'medal'; returns how long it plays (ms), so the spoken answer can wait for it
   if(!SOUND_ON) return 0;
   if(HAS_TTS && window.speechSynthesis.speaking) stopSpeech();   // a word still being said (the last tile of Arrange the words, the tone quiz's word) would hold the sound back on iPhone
-  sfxLoud();
   const c = sfxReady(); if(!c) return 0;
   sfxUsed = true;
   const t0 = c.currentTime + 0.01;
@@ -9361,7 +9352,7 @@ function xaPlay(bk, it, onlyQ, pos){
     if(seq !== xlSeq) return;
     if(!u){ xlStop(); return; }
     let k = pos.k < segs.length ? pos.k : 0;
-    setAudioSession('playback');
+    setAudioSession('playback');   // iPhone: heard with the silent switch on too (the app's sounds are "ambient", hushed by it); back to ambient when the test is closed (xmShut), not at each stop
     const go = () => {
       if(seq !== xlSeq) return;
       if(k >= segs.length){ xlStop(); pos.end = true; return; }
@@ -10574,11 +10565,11 @@ function lsBearReact(){
   if(!LS || (LS.mood !== 'happy' && LS.mood !== 'sad')) return;
   lsBody.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => m.replay());   // the clip again: a second right answer hops again
 }
-// a word or sentence read aloud: the bear talks until it ends (at most 10 s, in case the phone never says it ended)
-let lsSaySeq = 0, lsVoiceOn = false, lsSayText = '';   // lsVoiceOn: a word being heard right now
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">function lsSay(text, btn, talk, after){
+<script type="text/plain" class="appSrc">// a word or sentence read aloud: the bear talks until it ends (at most 10 s, in case the phone never says it ended)
+let lsSaySeq = 0, lsVoiceOn = false, lsSayText = '';   // lsVoiceOn: a word being heard right now
+function lsSay(text, btn, talk, after){
   if(!lsCanHear()){ if(after) after(); return; }
   const seq = ++lsSaySeq; lsSayText = text;   // a new word cuts the old one off: the old one's end must not stop the bear talking the new one
   clearTimeout(lsBearT);
@@ -10964,7 +10955,7 @@ function lsStarShowGo(tok, hold){ setTimeout(() => { if(tok === lsStarHold && LS
 function lsStarSfx(n){
   if(!n || !SOUND_ON) return;
   if(LS && LS.medalHold){ LS.starsLater = n; return; }   // a new medal first: the stars pop (and ring) after its Continue
-  sfxLoud(); const c = sfxReady(); if(!c) return;
+  const c = sfxReady(); if(!c) return;
   sfxUsed = true;
   const notes = [1046.5, 1318.5, 1568];          // C6, E6, G6: up a step with every star
   const tone = (t, f, type, vol, dur) => {
