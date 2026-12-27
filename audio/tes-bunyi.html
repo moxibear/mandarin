@@ -1,0 +1,12 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tes bunyi</title>
+<style>body{font:17px -apple-system,sans-serif;background:#1b1a17;color:#eee;margin:0;padding:28px 18px 50px;max-width:520px}h1{font-size:22px;margin:0 0 8px}p{color:#aaa;line-height:1.5;margin:0 0 18px}#go{width:100%;height:84px;border:0;border-radius:16px;background:#de8a2b;color:#fff;font:700 20px -apple-system}#go:active{opacity:.6}.n{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.n a{display:grid;place-items:center;height:56px;border:1px solid #444;border-radius:12px;color:#eee;text-decoration:none;font-weight:700}.n a.on{border-color:#de8a2b;color:#de8a2b}small{color:#888;display:block;margin-top:16px}</style></head><body>
+<h1>Tes bunyi nomor <span id="k"></span></h1><p>Nyalakan musik dan mode senyap. Pilih nomor, lalu tekan tombol oranye 2 kali. Catat: bunyinya keluar atau tidak, dan musiknya berhenti atau tidak.</p>
+<button id="go">Bunyikan</button><div class="n" id="n"></div><small id="s"></small>
+<script>
+var m=+(new URLSearchParams(location.search).get('m')||1),S=navigator.audioSession,T={1:'ambient',3:'transient',4:'playback',5:'play-and-record',6:'ambient'},c=null,out,first=true;
+document.getElementById('k').textContent=m;for(var i=1;i<=6;i++)document.getElementById('n').insertAdjacentHTML('beforeend','<a href="?m='+i+'"'+(i===m?' class="on"':'')+'>'+i+'</a>');
+function st(){document.getElementById('s').textContent='jenis: '+(S?S.type:'tidak ada')+' · mesin: '+(c?c.state:'-')}
+try{if(S&&T[m])S.type=T[m];if(S&&m===6){S.type='playback';S.type='ambient'}}catch(e){}
+function ding(){var A=window.AudioContext||window.webkitAudioContext;if(!c){c=new A();out=c.createGain();out.connect(c.destination)}if(c.state!=='running')c.resume();var t=c.currentTime+.01;[[880,0,.28],[1318.5,.09,.4]].forEach(function(x){var o=c.createOscillator(),g=c.createGain();o.frequency.value=x[0];g.gain.setValueAtTime(.0001,t+x[1]);g.gain.exponentialRampToValueAtTime(.44,t+x[1]+.015);g.gain.exponentialRampToValueAtTime(.0001,t+x[1]+x[2]);o.connect(g);g.connect(out);o.start(t+x[1]);o.stop(t+x[1]+x[2]+.05)});setTimeout(st,300)}
+document.getElementById('go').onclick=ding;st();
+</script></body></html>
