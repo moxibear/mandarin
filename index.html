@@ -207,9 +207,9 @@
   .tools.action-row{ margin-top:16px; align-items:center; max-width:960px; flex-wrap:nowrap; gap:6px; }
   /* tool icons: one line style, coloured like the text (theme-aware), the same as the ☆ / ⓘ icons */
   .tb-ic{ width:20px; height:20px; display:block; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-  .bar-tools{ flex:none; margin-left:auto; display:flex; padding:0 3px; background:var(--card-bg); border:1px solid var(--border); border-radius:13px; }   /* the buttons, in one box at the right; the numbers at the left */
+  .bar-tools{ flex:none; margin-left:auto; display:flex; gap:1px; margin-right:-11px; }   /* the buttons at the right, just their icons, the last one's drawing ending where the cards do; the numbers at the left */
   .tools.action-row button{
-    flex:none; width:37px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+    flex:none; width:40px; height:38px; padding:0; display:inline-flex; align-items:center; justify-content:center;
     background:none; color:var(--sub); border:0; border-radius:10px; font-size:1rem; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent;
   }
   .tools.action-row button:active{ opacity:.6; }
@@ -1287,7 +1287,7 @@
     #levelBar button{ height:38px; padding:0 12px; font-size:.9rem; }
     #levelBar button.add-pill{ width:28px; padding:0; }
     .tools{ flex-wrap:nowrap; gap:6px; }
-    .tools.action-row{ gap:4px; } .tools.action-row .bar-tools button{ width:min(35px, 9.1vw); }
+    .tools.action-row{ gap:4px; } .tools.action-row .bar-tools button{ width:min(37px, 9.4vw); }
     body.quiz-on .tools.action-row .bar-tools button{ width:min(35px, 8.4vw); }   /* room for hundreds of answers and "End" on a narrow phone */
     .tools input{ flex:1 1 0; padding:8px 12px; }
     .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
