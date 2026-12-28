@@ -202,7 +202,7 @@
   .quiz-score[hidden]{ display:none; }
   .bar-n svg.qs-o, .bar-n svg.qs-x{ fill:none; stroke:#1e9e5a; stroke-width:3.4; stroke-linecap:round; } .bar-n svg.qs-x{ stroke:#d64545; }
   .tools.action-row .qs-end{ width:auto; height:27px; margin-left:7px; padding:0 9px; border:1px solid var(--border); border-radius:999px; color:#d64545; font-size:.76rem; font-weight:700; }
-  body.quiz-on .action-row > .bar-n, body.quiz-on .tools.action-row .dc, body.quiz-on .search-row{ display:none; }   /* (the arrow still opens the groups) */
+  body.quiz-on .action-row > .chip, body.quiz-on .search-row{ display:none; }   /* (the arrow still opens the groups) */
   /* tool row: centred, the same gap between all buttons and around the dividers */
   .tools.action-row{ margin-top:16px; align-items:center; max-width:960px; flex-wrap:nowrap; gap:6px; }
   /* tool icons: one line style, coloured like the text (theme-aware), the same as the ☆ / ⓘ icons */
@@ -215,12 +215,13 @@
   .tools.action-row button:active{ opacity:.6; }
   /* at the left: how many cards are on show, how many people studied today and your days in a row, like the numbers over Path. The middle of the digits (.36em over
      their line) is at the middle of the row, whatever the font: the strut puts the line there, the icon goes round it */
-  .bar-n, .tools.action-row .dc{ flex:none; position:relative; width:auto; height:30px; padding:0 var(--nl, 8px); display:flex; align-items:baseline; justify-content:flex-start; gap:5px; border:1px solid var(--border); border-radius:999px; background:var(--card-bg); color:var(--sub); font-size:.8rem; font-weight:400; line-height:1.3; font-variant-numeric:tabular-nums; }
+  .bar-n, .tools.action-row .dc{ flex:none; position:relative; width:auto; height:28px; padding:0; display:flex; align-items:baseline; justify-content:flex-start; gap:5px; border:0; border-radius:0; background:none; color:var(--sub); font-size:.8rem; font-weight:400; line-height:1.3; font-variant-numeric:tabular-nums; }
   .bar-n::before, .dc::before{ content:''; flex:none; width:0; height:calc(14px + .36em); margin-right:-5px; }   /* (14px: half of a chip's inside) */
   .bar-n svg, .dc svg{ flex:none; width:14px; height:14px; fill:var(--accent); transform:translateY(calc(7px - .36em)); }   /* 字 (Noto Sans TC, drawn) and a person, as large as the star over Path */
   #stN svg{ margin:0 -2px; }   /* (the flame is narrow in its box) */
-  @media (max-width:380px){ .tools.action-row{ --nl:6px; } .tools.action-row .qs-end{ margin-left:2px; } }
-  @media (max-width:350px){ .tools.action-row{ --nl:4px; } .tools.action-row .qs-end{ margin-left:0; padding:0 6px; } .bar-n, .tools.action-row .dc{ gap:3px; } .bar-n::before, .dc::before{ margin-right:-3px; } }
+  .chip{ flex:none; display:flex; align-items:center; gap:11px; height:30px; padding:0 11px; border:1px solid var(--border); border-radius:999px; background:var(--card-bg); }   /* the numbers over the cards and over Path, in one chip */
+  @media (max-width:380px){ .chip{ gap:9px; padding:0 9px; } .tools.action-row .qs-end{ margin-left:2px; } }
+  @media (max-width:350px){ .chip{ gap:7px; padding:0 8px; } .tools.action-row .qs-end{ margin-left:0; padding:0 6px; } .bar-n, .tools.action-row .dc{ gap:3px; } .bar-n::before, .dc::before{ margin-right:-3px; } }
   #stN.hot span{ color:var(--accent); }   /* something done today */
   .tools.action-row button[hidden]{ display:none; }
   .tools.action-row button.on:not(.dc){ color:var(--accent); }   /* what is on now: a quiz, sorted or shuffled, every card open */
@@ -1007,10 +1008,9 @@
   .ln-stat svg{ width:19px; height:19px; flex:none; transform:translateY(calc(9.5px - .36em + var(--ink, 0px))); }
   .ln-allstars svg{ --ink:.17px; } .ln-goal svg{ --ink:-.11px; }   /* each shape's own middle (its ink) on that line */
   .ln-stat:not(.hot) > span{ color:var(--sub); }   /* numbers grey: the stars until all are got, the day's goal until it is reached, the streak until something is done today */
-  .ln-top .ln-stat{ height:30px; padding:0 8px; border:1px solid var(--border); border-radius:999px; background:var(--card-bg); }   /* chips, as over the cards */
+  .ln-top .ln-stat{ height:28px; }
   .ln-top .ln-stat::before{ content:''; flex:none; width:0; height:calc(14px + .36em); margin-right:-4px; }
   .ln-top .ln-allstars svg{ margin:0 -1px 0 -2px; } .ln-top .ln-goal svg{ margin:0 -2px 0 -3px; }   /* the room around the drawings, as over the cards */
-  .ln-top .ln-goal{ margin-left:-2px; }
   @media (max-width:350px){ .ln-top .ln-tot{ display:none; } }   /* a narrow phone: the stars got, not the total */
   .ln-top .ln-reset{ margin-left:auto; }
   .ln-top .ln-reset + .ln-jump{ margin-left:-2px; }
@@ -1413,9 +1413,11 @@
 
 <div class="tools action-row">
   <div class="quiz-score" id="quizScore" role="status" aria-live="polite" hidden></div>
+  <div class="chip">
   <div class="bar-n"><svg viewBox="4 4 16 16" aria-hidden="true"><path d="M10.92 12.31V13.18H4.78V15.06H10.92V17.52C10.92 17.75 10.82 17.82 10.49 17.82C10.16 17.82 8.9 17.82 7.9 17.79C8.23 18.31 8.62 19.21 8.76 19.8C10.13 19.8 11.18 19.77 11.96 19.47C12.78 19.17 13.03 18.63 13.03 17.57V15.06H19.22V13.18H13.03V12.92C14.43 12.11 15.74 11.03 16.71 10.03L15.39 9L14.93 9.1H7.6V10.94H12.93C12.31 11.45 11.6 11.96 10.92 12.31ZM10.41 4.79C10.64 5.11 10.85 5.5 11.03 5.88H4.84V9.68H6.79V7.75H17.06V9.68H19.11V5.88H13.39C13.16 5.36 12.78 4.7 12.39 4.2Z"/></svg><span id="countSub"></span></div>
   <button type="button" class="dc" id="dcBtn"></button>
   <div class="bar-n" id="stN"><svg viewBox="3.05 2.4 18 18" fill="currentColor" aria-hidden="true"><path d="M12.6 2.5c.4 3-1.3 4.6-2.8 6.2C8.2 10.4 6.8 12 6.8 14.6A5.2 5.2 0 0 0 12 20a5.2 5.2 0 0 0 5.2-5.3c0-2.4-1.3-4.1-2.3-5.2-.2 1.6-.9 2.7-2 3.2.6-3.3-.2-7.1-.3-10.2z"/></svg><span></span></div>
+  </div>
   <div class="bar-tools">
   <button id="quizBtn" title="Start quiz" aria-label="Start quiz"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></button>
   <button id="sortBtn" title="Sort" aria-label="Sort" data-tx-title="Sort"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 10.4 6 2.6l3.4 7.8M3.8 7.8h4.4M3 13.6h6l-6 7.8h6"/><path d="M17 2.6v18.8M12.8 17.2l4.2 4.2 4.2-4.2"/></svg></button>
@@ -5486,7 +5488,7 @@ function updateCountSub(){   // the row over the cards: how many are on show; in
   if(quizMode){
     let right = 0, wrong = 0;
     quizResults.forEach(ok => { if(ok) right++; else wrong++; });
-    qs.innerHTML = `<span class="bar-n"><svg class="qs-o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>${right}</span><span class="bar-n"><svg class="qs-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>${wrong}</span><button type="button" class="qs-end" id="qsEnd">${tx('End')}</button>`;
+    qs.innerHTML = `<span class="chip"><span class="bar-n"><svg class="qs-o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>${right}</span><span class="bar-n"><svg class="qs-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>${wrong}</span></span><button type="button" class="qs-end" id="qsEnd">${tx('End')}</button>`;
     document.getElementById('qsEnd').onclick = endQuiz;
   }else if(query.trim() && !document.body.classList.contains('bar-on')) setBarOpen(true, false);   // a search kept from last time: its box is open
 }
@@ -8287,8 +8289,8 @@ function lnRender(){
   const cur = list.findIndex(l => !s.done[l.key] && !l.write);   // the first lesson not done: the one open now (all before it are done; writing never holds you up)
   const today = s.days[lnDay()] || 0, starsGot = list.reduce((a, l) => a + (s.stars[l.key] || 0), 0);
   let html = `<div class="ln-head"><div class="ln-top">
-      <span class="ln-stat ln-allstars${starsGot >= list.length * 3 ? ' hot' : ''}" title="${escAttr(tx('Stars'))}">${lnIcon.star}<span>${starsGot}<span class="ln-tot">/${list.length * 3}</span></span></span>
-      <span class="ln-stat ln-goal${today >= LN_GOAL ? ' hot' : ''}" title="${escAttr(tx('Daily goal'))}">${lnIcon.goal}<span>${Math.min(today, LN_GOAL)}/${LN_GOAL}</span></span>
+      <span class="chip"><span class="ln-stat ln-allstars${starsGot >= list.length * 3 ? ' hot' : ''}" title="${escAttr(tx('Stars'))}">${lnIcon.star}<span>${starsGot}<span class="ln-tot">/${list.length * 3}</span></span></span>
+      <span class="ln-stat ln-goal${today >= LN_GOAL ? ' hot' : ''}" title="${escAttr(tx('Daily goal'))}">${lnIcon.goal}<span>${Math.min(today, LN_GOAL)}/${LN_GOAL}</span></span></span>
       <button type="button" class="ln-reset" id="lnReset" title="${escAttr(tx('Reset progress'))}">${tx('Reset')}</button>
       ${cur >= 0 ? `<button type="button" class="ln-jump" id="lnJump">${tx('My unit')}</button>` : ''}
     </div>`;
