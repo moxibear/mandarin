@@ -215,18 +215,18 @@
   .tools.action-row button:active{ opacity:.6; }
   /* at the left: how many cards are on show, how many people studied today and your days in a row, like the numbers over Path. The middle of the digits (.36em over
      their line) is at the middle of the row, whatever the font: the strut puts the line there, the icon goes round it */
-  .bar-n, .tools.action-row .dc{ flex:none; position:relative; width:auto; height:38px; padding:0 0 0 var(--nl, 8px); display:flex; align-items:baseline; justify-content:flex-start; gap:6px; border:0; background:none; color:var(--sub); font-size:.85rem; font-weight:400; line-height:1.3; font-variant-numeric:tabular-nums; }
-  .bar-n::before, .dc::before{ content:''; flex:none; width:0; height:calc(19px + .36em); margin-right:-6px; }
+  .bar-n, .tools.action-row .dc{ flex:none; position:relative; width:auto; height:30px; padding:0 var(--nl, 8px); display:flex; align-items:baseline; justify-content:flex-start; gap:5px; border:1px solid var(--border); border-radius:999px; background:var(--card-bg); color:var(--sub); font-size:.8rem; font-weight:400; line-height:1.3; font-variant-numeric:tabular-nums; }
+  .bar-n::before, .dc::before{ content:''; flex:none; width:0; height:calc(14px + .36em); margin-right:-5px; }   /* (14px: half of a chip's inside) */
   .bar-n svg, .dc svg{ flex:none; width:14px; height:14px; fill:var(--accent); transform:translateY(calc(7px - .36em)); }   /* 字 (Noto Sans TC, drawn) and a person, as large as the star over Path */
   #stN svg{ margin:0 -2px; }   /* (the flame is narrow in its box) */
-  @media (max-width:350px){ .tools.action-row{ --nl:2px; } }
-  #quizScore + .bar-n, .quiz-score .bar-n:first-child{ padding-left:0; }   /* the first one starts where the cards do */
+  @media (max-width:380px){ .tools.action-row{ --nl:6px; } .tools.action-row .qs-end{ margin-left:2px; } }
+  @media (max-width:350px){ .tools.action-row{ --nl:4px; } .tools.action-row .qs-end{ margin-left:0; padding:0 6px; } .bar-n, .tools.action-row .dc{ gap:3px; } .bar-n::before, .dc::before{ margin-right:-3px; } }
   #stN.hot span{ color:var(--accent); }   /* something done today */
   .tools.action-row button[hidden]{ display:none; }
   .tools.action-row button.on:not(.dc){ color:var(--accent); }   /* what is on now: a quiz, sorted or shuffled, every card open */
   body:not(.bar-on) .search-row{ display:none; }   /* the search box opens with the groups (the arrow) */
   .tools.search-row{ max-width:960px; margin-top:12px; }
-  .tools.action-row{ margin-top:0; }
+  .tools.action-row{ margin-top:0; justify-content:flex-start; }
   .grid + .pager{ margin-top:16px; }
   #toast{
     position:fixed; left:50%; bottom:calc(16px + var(--tabs)); z-index:90;
@@ -576,9 +576,9 @@
   .xm-wrap{ box-sizing:border-box; min-height:calc(100% + 1px); }   /* a pixel more than the screen, even when all of it fits: only then does an iPhone let the page give when pulled */
   .xm-wrap{ max-width:560px; margin:0 auto; padding:0 12px calc(12px + var(--tabs)); }
   #xmWrap{ padding-top:calc(19px + env(safe-area-inset-top,0px)); } #xmWrap .xm-kind{ margin:0 0 -1px; }   /* the first row of every page: its middle 39px down */
-  .dc-b{ position:absolute; left:-24px; top:calc(100% + 2px); z-index:5; padding:9px 13px; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:.88rem; font-weight:500; white-space:nowrap; text-align:left; line-height:1.4; box-shadow:0 6px 20px rgba(0,0,0,.35); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .15s, transform .15s, visibility .15s; }
+  .dc-b{ position:absolute; left:-24px; top:calc(100% + 8px); z-index:5; padding:9px 13px; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:.88rem; font-weight:500; white-space:nowrap; text-align:left; line-height:1.4; box-shadow:0 6px 20px rgba(0,0,0,.35); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .15s, transform .15s, visibility .15s; }
   .dc.on .dc-b{ opacity:1; visibility:visible; transform:none; }
-  .dc::after{ content:''; position:absolute; left:calc(50% - 4px); top:calc(100% - 4px); z-index:6; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); opacity:0; transition:opacity .15s; }   /* the bubble's arrow, under the middle of the count whatever its width */
+  .dc::after{ content:''; position:absolute; left:calc(50% - 5px); top:calc(100% + 3px); z-index:6; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); opacity:0; transition:opacity .15s; }   /* the bubble's arrow, under the middle of the count whatever its width */
   .dc.on::after{ opacity:1; }
   .xm-sec{ margin:18px 0 0; padding:14px; border-radius:16px; background:var(--card-bg); border:1px solid var(--border); }
   .xm-sec h3{ margin:0; font-size:1rem; }
@@ -1002,19 +1002,21 @@
   .ln-tl-p:active .md{ transform:scale(.9); }
   @media (hover:hover){ .ln-tl-p:hover .md{ transform:scale(1.08); } }
   .ln-top{ display:flex; align-items:center; gap:6px; height:calc(68px + env(safe-area-inset-top,0px)); padding:calc(20px + env(safe-area-inset-top,0px)) 0 10px; background:var(--bg); }
-  .ln-stat{ display:flex; align-items:baseline; gap:4px; font-size:.85rem; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .ln-stat{ display:flex; align-items:baseline; gap:4px; font-size:.8rem; line-height:1.3; color:var(--accent); font-variant-numeric:tabular-nums; }
   /* icon and number on one middle line, whatever the font: the icon sits on the text's baseline, lowered by half its height and raised by half the digits' height (.36em) */
   .ln-stat svg{ width:19px; height:19px; flex:none; transform:translateY(calc(9.5px - .36em + var(--ink, 0px))); }
   .ln-allstars svg{ --ink:.17px; } .ln-goal svg{ --ink:-.11px; }   /* each shape's own middle (its ink) on that line */
   .ln-stat:not(.hot) > span{ color:var(--sub); }   /* numbers grey: the stars until all are got, the day's goal until it is reached, the streak until something is done today */
-  .ln-top .ln-stat{ position:relative; top:-3px; }   /* its icon and number level with the buttons */
-  .ln-top .ln-allstars svg{ margin-left:-2px; } .ln-top .ln-goal svg{ margin-right:-1px; }   /* the room around the drawings, as over the cards */
-  .ln-top .ln-goal{ margin-left:3px; }   /* side by side, the same make */
+  .ln-top .ln-stat{ height:30px; padding:0 8px; border:1px solid var(--border); border-radius:999px; background:var(--card-bg); }   /* chips, as over the cards */
+  .ln-top .ln-stat::before{ content:''; flex:none; width:0; height:calc(14px + .36em); margin-right:-4px; }
+  .ln-top .ln-allstars svg{ margin:0 -1px 0 -2px; } .ln-top .ln-goal svg{ margin:0 -2px 0 -3px; }   /* the room around the drawings, as over the cards */
+  .ln-top .ln-goal{ margin-left:-2px; }
   @media (max-width:350px){ .ln-top .ln-tot{ display:none; } }   /* a narrow phone: the stars got, not the total */
   .ln-top .ln-reset{ margin-left:auto; }
   .ln-top .ln-reset + .ln-jump{ margin-left:-2px; }
   .ln-top .ln-jump{ height:30px; padding:0 11px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text);
     font-family:inherit; font-size:.8rem; font-weight:700; line-height:1; white-space:nowrap; cursor:pointer; flex:none; -webkit-tap-highlight-color:transparent; }
+  .ln-top .ln-reset, .ln-top .ln-jump{ padding-top:3px; font-size:.8rem; }   /* their words level with the numbers */
   .ln-top .ln-jump:active{ opacity:.6; }
   .ln-reset{ height:30px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:transparent; color:#d64545;
     font-family:inherit; font-size:.85rem; font-weight:700; line-height:1; cursor:pointer; flex:none; -webkit-tap-highlight-color:transparent; }   /* like End in a quiz */
@@ -1288,7 +1290,7 @@
     #levelBar button{ height:38px; padding:0 12px; font-size:.9rem; }
     #levelBar button.add-pill{ width:28px; padding:0; }
     .tools{ flex-wrap:nowrap; gap:6px; }
-    .tools.action-row{ gap:4px; } .tools.action-row .bar-tools button{ width:min(37px, 9.4vw); }
+    .tools.action-row{ gap:4px; } .tools.action-row .bar-tools{ gap:0; } .tools.action-row .bar-tools button{ width:min(35px, 8.7vw); }
     body.quiz-on .tools.action-row .bar-tools button{ width:min(35px, 8.4vw); }   /* room for hundreds of answers and "End" on a narrow phone */
     .tools input{ flex:1 1 0; padding:8px 12px; }
     .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
