@@ -56,8 +56,8 @@
   #levelBar{ flex-wrap:wrap; gap:7px; max-width:780px; margin:10px auto 0; }
   /* ▾ at the right end of the tools shows / hides the groups (remembered); hidden, the tools are the first thing on the page */
   #levelBar.closed{ display:none !important; }
-  .bar-chev{ flex:none; width:17px; height:17px; fill:none; stroke:var(--sub); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s; }
-  #barBtn[aria-expanded="true"] .bar-chev{ transform:rotate(180deg); }
+  .bar-chev{ flex:none; width:16px; height:16px; fill:none; stroke:var(--sub); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s; transform:translateY(calc(8px - .36em)); }
+  #barBtn[aria-expanded="true"] .bar-chev{ transform:translateY(calc(8px - .36em)) rotate(180deg); }
   #levelBar button{
     width:auto; height:38px; padding:0 14px; border-radius:999px; gap:5px; flex:none; max-width:none;   
     font-size:.9rem; font-weight:600; white-space:nowrap;
@@ -230,9 +230,12 @@
     background:none; color:var(--sub); border:0; border-radius:10px; font-size:1rem; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent;
   }
   .tools.action-row button:active{ opacity:.6; }
-  /* at the left: the levels on show; a tap opens the groups and the search box */
-  .tools.action-row #barBtn{ flex:0 1 auto; min-width:0; width:auto; margin-right:auto; padding:0 6px 0 4px; gap:5px; justify-content:flex-start; color:var(--text); font-size:1.15rem; font-weight:700; }
-  body.quiz-on .tools.action-row #barBtn{ font-size:.98rem; }   /* the quiz's name is longer */
+  /* at the left: how many cards are on show (a quiz: its name), like the numbers over Path; a tap opens the groups and the search box */
+  .tools.action-row #barBtn{ flex:0 1 auto; min-width:0; width:auto; margin-right:auto; padding:0 6px 0 4px; gap:5px; justify-content:flex-start; color:var(--sub); font-size:.85rem; font-variant-numeric:tabular-nums; }
+  /* the middle of the digits (.36em over their line) at the middle of the row, whatever the font: the strut puts the line there, the icons go round it */
+  .tools.action-row #barBtn{ align-items:baseline; }
+  #barBtn::before{ content:''; flex:none; width:0; height:calc(19px + .36em); margin-right:-5px; }
+  .bar-cards{ flex:none; width:18px; height:18px; fill:var(--accent); transform:translateY(calc(9px - .36em)); }
   .tools.action-row button[hidden]{ display:none; }
   .tools.action-row button.on{ color:var(--accent); }   /* what is on now: a quiz, sorted or shuffled, every card open */
   body:not(.bar-on):not(.quiz-on) .search-row{ display:none; }   /* the search box opens with the groups (the arrow); in a quiz its row shows the score */
@@ -1426,7 +1429,7 @@
 <script>(function(){ var l = document.getElementById("ldScreen"), r = document.getElementById("ldRing"), h = window.innerHeight; document.documentElement.classList.add("ld-on"); if(l && r && h > 200){ l.style.alignItems = "flex-start"; l.style.paddingBottom = "0"; r.style.marginTop = Math.round((h - (r.offsetHeight || 96)) / 2) + "px";   /* in the middle of the screen */ } })();</script>   <!-- the ring held where it starts: when the page behind is built and the browser's bars change the screen's height, it doesn't slide down --></div>
 
 <div class="tools action-row">
-  <button id="barBtn" title="Show search and groups" aria-expanded="false"><span id="countSub"></span><svg class="bar-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button id="barBtn" title="Show search and groups" aria-expanded="false"><svg class="bar-cards" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="12" height="14" rx="2.4"/><path d="M8.2 3h9.3a3 3 0 0 1 3 3v10.6a1.6 1.6 0 0 1-3.2 0V8.4a3.2 3.2 0 0 0-3.2-3.2H7.4A2.2 2.2 0 0 1 8.2 3z"/></svg><span id="countSub"></span><svg class="bar-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <button id="quizBtn" title="Start quiz" aria-label="Start quiz"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></button>
   <button id="sortBtn" title="Sort" aria-label="Sort" data-tx-title="Sort"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 10.4 6 2.6l3.4 7.8M3.8 7.8h4.4M3 13.6h6l-6 7.8h6"/><path d="M17 2.6v18.8M12.8 17.2l4.2 4.2 4.2-4.2"/></svg></button>
   <button id="shuffleBtn" title="Shuffle" aria-label="Shuffle" data-tx-title="Shuffle"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
@@ -1797,7 +1800,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"1 word": "1 kata", 
+const ID_TEXT = {
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today!": "1 orang belajar hari ini!", "{0} people studied today!": "{0} orang belajar hari ini!",
@@ -5484,15 +5487,11 @@ function alignScore(){
   const end = qs.querySelector('.qs-end');      // "End" sits level with the middle of the score digits
   if(end){ end.style.transform = ''; const e = end.getBoundingClientRect(); end.style.transform = `translateY(${(m.top + m.bottom) / 2 + t - (e.top + e.bottom) / 2}px)`; }   // m: before the score moved by t
 }
-// what the cards on show are: "N1", "N1–A2", "N1, B1–C1", your groups' names, "All"; while searching (or with nothing picked) how many
+// at the left over the cards: how many are on show; in a quiz, which quiz
 function showing(){
-  const n = list.length;
-  if(quizMode){ const ks = quizKinds(); return quizOnly ? tx('Often wrong ({0})', n) : ks.length > 1 ? tx('Mixed ({0})', ks.length) : tx(QUIZ_Q[ks[0]] || QUIZ_Q.pinyin); }
-  if(query.trim() || !active.size) return txN(n, '1 word', '{0} words');
-  if(active.size === LEVELS.length) return tx('All');
-  const own = LEVELS.map(l => l[0]).filter(c => !isCustomLv(c)), runs = [];
-  own.forEach((c, i) => { if(!active.has(c)) return; if(i && active.has(own[i - 1])) runs[runs.length - 1][1] = c; else runs.push([c, c]); });   // levels next to each other: one run
-  return runs.map(([a, b]) => a === b ? a : a + '–' + b).concat(LEVELS.filter(l => active.has(l[0]) && isCustomLv(l[0])).map(l => isLearnGroup(l[1]) ? tx('Path') : l[1])).join(', ');
+  if(!quizMode) return String(list.length);
+  const ks = quizKinds();
+  return quizOnly ? tx('Often wrong ({0})', list.length) : ks.length > 1 ? tx('Mixed ({0})', ks.length) : tx(QUIZ_Q[ks[0]] || QUIZ_Q.pinyin);
 }
 function updateCountSub(){
   document.getElementById('countSub').textContent = showing();
@@ -8038,7 +8037,7 @@ function setBarOpen(open, save){
   const bar = document.getElementById('levelBar'), btn = document.getElementById('barBtn');
   bar.classList.toggle('closed', !open); document.body.classList.toggle('bar-on', open); alignScore();
   btn.setAttribute('aria-expanded', open);
-  const t = tx(open ? 'Hide search and groups' : 'Show search and groups'); btn.title = t;   // (its words, the levels on show, stay its name)
+  const t = tx(open ? 'Hide search and groups' : 'Show search and groups'); btn.title = t; btn.setAttribute('aria-label', t);
   if(save) try{ localStorage.setItem(LS_BAR, open ? '1' : '0'); }catch(e){}
 }
 { let open = false; try{ open = localStorage.getItem(LS_BAR) === '1'; }catch(e){}
