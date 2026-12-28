@@ -54,7 +54,7 @@
   .controls button.active{ background:var(--accent); color:#fff; border-color:var(--accent); }
   .controls button small{ opacity:.75; margin-left:3px; font-size:.7rem; }
   /* level / group pills: label + small count, wrap onto more lines when needed */
-  #levelBar{ flex-wrap:wrap; gap:7px; max-width:780px; margin:16px auto 0; }
+  #levelBar{ flex-wrap:wrap; gap:7px; max-width:780px; margin:10px auto 0; }
   /* ▾ at the right end of the tools shows / hides the groups (remembered); hidden, the tools are the first thing on the page */
   #levelBar.closed{ display:none !important; }
   .bar-chev{ transition:transform .2s; }
@@ -206,7 +206,7 @@
     display:flex; align-items:baseline; justify-content:center; font-weight:600; white-space:nowrap; position:relative;   /* small side texts share the score's baseline */
   }
   .quiz-score .qs-main{ display:flex; align-items:baseline; gap:14px; flex:none; }
-  .quiz-score .qs-side{ flex:1 1 0; min-width:0; font-size:.8rem; font-weight:500; color:var(--sub); overflow:hidden; text-overflow:ellipsis; padding:0 6px; }
+  .quiz-score .qs-side{ flex:1 1 0; min-width:0; font-size:.8rem; font-weight:500; line-height:1.4; color:var(--sub); overflow:hidden; text-overflow:ellipsis; padding:0 6px; }
   .quiz-score .qs-side b{ color:var(--text); font-weight:600; }
   .quiz-score .qs-l{ text-align:left; }
   /* "End": a pill about as tall as the score digits, with the same 6px inset as the progress on the left */
@@ -234,7 +234,7 @@
   .tools.action-row button[hidden]{ display:none; }
   .tools.action-row button.on{ color:var(--accent); }   /* what is on now: a quiz, sorted or shuffled, every card open */
   body:not(.bar-on):not(.quiz-on) .search-row{ display:none; }   /* the search box opens with the groups (the arrow); in a quiz its row shows the score */
-  .tools.search-row{ max-width:960px; margin-top:10px; }
+  .tools.search-row{ max-width:960px; margin-top:12px; }
   .tools.action-row{ margin-top:0; }
   .grid + .pager{ margin-top:16px; }
   #toast{
@@ -1447,6 +1447,8 @@
   <input id="importFile" type="file" accept=".json,application/json" hidden>
 </div>
 
+<div class="controls" id="levelBar"></div>
+
 <div class="tools search-row">
   <div class="q-wrap">
   <input id="q" type="search" placeholder="漢字 / pīnyīn / meaning…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search by hanzi, pinyin or meaning">
@@ -1454,8 +1456,6 @@
   </div>
   <div class="quiz-score" id="quizScore" role="status" aria-live="polite" hidden></div>
 </div>
-
-<div class="controls" id="levelBar"></div>
 
 <div class="grid" id="grid"></div>
 
@@ -5581,7 +5581,7 @@ function alignScore(){
   parts.forEach(e => e.style.transform = '');
   const main = qs.querySelector('.qs-main'), bar = qs.querySelector('.qs-bar');
   if(!main || !bar) return;
-  const top = document.getElementById('countSub').getBoundingClientRect().bottom;
+  const lb = document.getElementById('levelBar'), top = (lb.offsetHeight ? lb : document.getElementById('countSub')).getBoundingClientRect().bottom;   // the groups, when open, are the row above
   const m = main.getBoundingClientRect(), b = bar.getBoundingClientRect().top;
   const t = ((b - m.bottom) - (m.top - top)) / 2;
   parts.forEach(e => e.style.transform = `translateY(${t}px)`);
@@ -8149,7 +8149,7 @@ if(FS_OK){
 const LS_BAR = 'tocfl-bar-v1';
 function setBarOpen(open, save){
   const bar = document.getElementById('levelBar'), btn = document.getElementById('barBtn');
-  bar.classList.toggle('closed', !open); document.body.classList.toggle('bar-on', open);
+  bar.classList.toggle('closed', !open); document.body.classList.toggle('bar-on', open); alignScore();
   btn.setAttribute('aria-expanded', open);
   const t = tx(open ? 'Hide search and groups' : 'Show search and groups'); btn.title = t; btn.setAttribute('aria-label', t);
   if(save) try{ localStorage.setItem(LS_BAR, open ? '1' : '0'); }catch(e){}
