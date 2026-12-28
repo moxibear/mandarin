@@ -207,7 +207,7 @@
   .tools.action-row{ margin-top:16px; align-items:center; max-width:960px; flex-wrap:nowrap; gap:6px; }
   /* tool icons: one line style, coloured like the text (theme-aware), the same as the ☆ / ⓘ icons */
   .tb-ic{ width:20px; height:20px; display:block; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-  .bar-tools{ flex:none; margin-left:auto; display:flex; gap:1px; margin-right:-11px; }   /* the buttons at the right, just their icons, the last one's drawing ending where the cards do; the numbers at the left */
+  .bar-tools{ flex:none; margin-left:auto; display:flex; gap:1px; }   /* the buttons at the right, just their icons, the last one as far in from the cards' edge as 字 at the left; the numbers at the left */
   .tools.action-row button{
     flex:none; width:40px; height:38px; padding:0; display:inline-flex; align-items:center; justify-content:center;
     background:none; color:var(--sub); border:0; border-radius:10px; font-size:1rem; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent;
@@ -221,7 +221,7 @@
   #stN svg{ margin:0 -2px; }   /* (the flame is narrow in its box) */
   .chip{ flex:none; display:flex; align-items:center; gap:11px; height:30px; padding:0 11px; border:1px solid var(--border); border-radius:999px; background:var(--card-bg); }   /* the numbers over the cards and over Path, in one chip */
   @media (max-width:380px){ .chip{ gap:9px; padding:0 9px; } .tools.action-row .qs-end{ margin-left:2px; } }
-  @media (max-width:350px){ .chip{ gap:7px; padding:0 8px; } .tools.action-row .qs-end{ margin-left:0; padding:0 6px; } .bar-n, .tools.action-row .dc{ gap:3px; } .bar-n::before, .dc::before{ margin-right:-3px; } }
+  @media (max-width:350px){ .bar-tools{ margin-right:-6px; } .chip{ gap:7px; padding:0 8px; } .tools.action-row .qs-end{ margin-left:0; padding:0 6px; } .bar-n, .tools.action-row .dc{ gap:3px; } .bar-n::before, .dc::before{ margin-right:-3px; } }
   #stN.hot span{ color:var(--accent); }   /* something done today */
   .tools.action-row button[hidden]{ display:none; }
   .tools.action-row button.on:not(.dc){ color:var(--accent); }   /* what is on now: a quiz, sorted or shuffled, every card open */
