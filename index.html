@@ -563,7 +563,7 @@
   #tabs button{ height:50px; padding:0; border:0; background:none; font-family:inherit; font-size:.72rem; font-weight:600; line-height:1.2; color:var(--sub); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   #tabs button[aria-current]{ color:var(--accent); }
   #tabs svg{ width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
-  #tabs .top{ fill:#1f1e1a; }   /* the card in front hides the two behind it (the bar's colour) */
+  #tabs .top{ fill:#1f1e1a; }   /* the card in front hides the one behind it (the bar's colour) */
   html:not([lang=id]) .t-id, html[lang=id] .t-en{ display:none; }
   /* a swipe moves two pages side by side: the cards (five parts of the body) go out as the other mode comes in */
   html.cd-off{ overflow-x:hidden; } html.cd-off body{ overflow-x:hidden; overflow-x:clip; }   /* cut at the body itself: else a phone widens the page to fit the cards going out */
@@ -1452,8 +1452,8 @@
 <nav id="tabs"><div>
   <button type="button" data-t="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M7.5 15l4-4 3 3 5-6.5"/></svg><span class="t-en">Report</span><span class="t-id">Rapor</span></button>
   <button type="button" data-t="l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h4.5v-5H12v-5h4.5v-5H21"/></svg><span>Path</span></button>
-  <button type="button" data-t="c" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><clipPath id="tcL"><path d="M-3-3h15v30h-15z"/></clipPath><clipPath id="tcR"><path d="M12-3h15v30H12z"/></clipPath><g clip-path="url(#tcL)"><rect x="7.2" y="4.6" width="9.6" height="14" rx="2.1" transform="rotate(-24 12 19.6)"/></g><g clip-path="url(#tcR)"><rect x="7.2" y="4.6" width="9.6" height="14" rx="2.1" transform="rotate(24 12 19.6)"/></g><rect class="top" x="7.2" y="2.4" width="9.6" height="15.8" rx="2.1"/></svg><span class="t-en">Cards</span><span class="t-id">Kartu</span></button>
-  <button type="button" data-t="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.1-4.4L16.3 4.4a2.3 2.3 0 0 1 3.3 3.3L8.4 18.9z"/><path d="M14 6.7l3.3 3.3"/></svg><span>TOCFL</span></button>
+  <button type="button" data-t="c" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.8" y="2.2" width="10.6" height="14.8" rx="2.3"/><rect class="top" x="3.5" y="6" width="10.8" height="15" rx="2.3" transform="rotate(-13 8.9 13.5)"/></svg><span class="t-en">Cards</span><span class="t-id">Kartu</span></button>
+  <button type="button" data-t="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5L1.8 9.5 12 14.5l10.2-5z"/><path d="M6 11.8v4.4c0 1.5 2.8 2.9 6 2.9s6-1.4 6-2.9v-4.4M22.2 9.5v5.5"/></svg><span>TOCFL</span></button>
   <button type="button" data-t="s"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.9) translate(-12 -12)"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g></svg><span class="t-en">Settings</span><span class="t-id">Atur</span></button>
 </div></nav>
 <div id="learn" aria-hidden="true"><div class="ln-wrap" id="lnWrap"></div></div>
