@@ -215,9 +215,11 @@
   .tools.action-row button:active{ opacity:.6; }
   /* at the left: how many cards are on show, how many people studied today and your days in a row, like the numbers over Path. The middle of the digits (.36em over
      their line) is at the middle of the row, whatever the font: the strut puts the line there, the icon goes round it */
-  .bar-n, .tools.action-row .dc{ flex:none; position:relative; width:auto; height:38px; padding:0 0 0 4px; display:flex; align-items:baseline; justify-content:flex-start; gap:5px; border:0; background:none; color:var(--sub); font-size:.85rem; font-weight:400; line-height:1.3; font-variant-numeric:tabular-nums; }
-  .bar-n::before, .dc::before{ content:''; flex:none; width:0; height:calc(19px + .36em); margin-right:-5px; }
+  .bar-n, .tools.action-row .dc{ flex:none; position:relative; width:auto; height:38px; padding:0 0 0 var(--nl, 8px); display:flex; align-items:baseline; justify-content:flex-start; gap:6px; border:0; background:none; color:var(--sub); font-size:.85rem; font-weight:400; line-height:1.3; font-variant-numeric:tabular-nums; }
+  .bar-n::before, .dc::before{ content:''; flex:none; width:0; height:calc(19px + .36em); margin-right:-6px; }
   .bar-n svg, .dc svg{ flex:none; width:14px; height:14px; fill:var(--accent); transform:translateY(calc(7px - .36em)); }   /* 字 (Noto Sans TC, drawn) and a person, as large as the star over Path */
+  #stN svg{ margin:0 -2px; }   /* (the flame is narrow in its box) */
+  @media (max-width:350px){ .tools.action-row{ --nl:2px; } }
   #quizScore + .bar-n, .quiz-score .bar-n:first-child{ padding-left:0; }   /* the first one starts where the cards do */
   #stN.hot span{ color:var(--accent); }   /* something done today */
   .tools.action-row button[hidden]{ display:none; }
@@ -537,7 +539,7 @@
   #lnDl .fg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:263.9;stroke-dashoffset:263.9;transition:stroke-dashoffset .2s}
   #lnDl .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
   #learn{ position:fixed; inset:0; z-index:50; background:var(--bg); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
-    visibility:hidden; transform:translate3d(-100%,0,0); will-change:transform; }   /* (no shadow at its edge; the cards under it darken: #lnShade) */
+    visibility:hidden; transform:translate3d(-100%,0,0); will-change:transform; }
   #learn.anim, #lesson.anim{ transition:transform .34s cubic-bezier(.22,.8,.24,1); }   /* a lesson open slides with Learn (to look a word up in the cards, and back) */
   #learn.still, #exam.still{ will-change:auto; }
   /* a phone: no scrollbar of their own (iPhone kept a scrollbar's room on the right, a little narrower, until a tap) */
@@ -560,9 +562,11 @@
   #tabs button[aria-current]{ color:var(--accent); }
   #tabs svg{ width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   html:not([lang=id]) .t-id, html[lang=id] .t-en{ display:none; }
-  #lnShade{ position:fixed; inset:0; z-index:49; background:#000; opacity:0; visibility:hidden; pointer-events:none; }
-  #lnShade.anim{ transition:opacity .34s cubic-bezier(.22,.8,.24,1); }
-  @media (prefers-reduced-motion:reduce){ #learn.anim, #lesson.anim, #lnShade.anim{ transition-duration:.01s; } }
+  /* a swipe moves two pages side by side: the cards (five parts of the body) go out as the other mode comes in */
+  html.cd-off{ overflow-x:hidden; } html.cd-off body{ overflow-x:hidden; overflow-x:clip; }   /* cut at the body itself: else a phone widens the page to fit the cards going out */
+  body.cd-anim > .action-row, body.cd-anim > #levelBar, body.cd-anim > .search-row, body.cd-anim > #grid, body.cd-anim > #pager{ transition:transform .34s cubic-bezier(.22,.8,.24,1); }
+  @media (prefers-reduced-motion:reduce){ body.cd-anim > *{ transition-duration:.01s !important; } }
+  @media (prefers-reduced-motion:reduce){ #learn.anim, #lesson.anim{ transition-duration:.01s; } }
   /* the TOCFL reading test: to the right of the cards (swipe left), practice with explanations and an adaptive simulation */
   #exam{ position:fixed; inset:0; z-index:50; background:var(--bg); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
     visibility:hidden; transform:translate3d(100%,0,0); will-change:transform; }
@@ -1008,6 +1012,7 @@
   .ln-allstars svg{ --ink:.17px; } .ln-goal svg{ --ink:-.11px; }   /* each shape's own middle (its ink) on that line */
   .ln-stat:not(.hot) > span{ color:var(--sub); }   /* numbers grey: the stars until all are got, the day's goal until it is reached, the streak until something is done today */
   .ln-top .ln-stat{ position:relative; top:-3px; }   /* its icon and number level with the buttons */
+  .ln-top .ln-allstars svg{ margin-left:-2px; } .ln-top .ln-goal svg{ margin-right:-1px; }   /* the room around the drawings, as over the cards */
   .ln-top .ln-goal{ margin-left:3px; }   /* side by side, the same make */
   @media (max-width:350px){ .ln-top .ln-tot{ display:none; } }   /* a narrow phone: the stars got, not the total */
   .ln-top .ln-reset{ margin-left:auto; }
@@ -2953,22 +2958,30 @@ function wireChart(box, days, groups, hist){
 // the report and the settings: one page each, 'r' or 's' ('' = none open), drawn when opened. The report lies to the left of
 // Path and the settings to the right of the TOCFL test, as in the bar: a swipe slides them in and out
 const pgEl = document.getElementById('pg'), pgBox = document.getElementById('pgBox');
-let pgNow = '', pgPos = 0, pgAnimT = null;
+let pgNow = '', pgPos = 0, pgAnimT = null, pgEnd = null;   // pgEnd: ends a slide still going
 function pgDraw(){ if(pgNow === 'r') drawReport(); else if(pgNow === 's') drawSettings(); }
 function pgSetPos(p, anim){
   pgPos = Math.max(0, Math.min(1, p)); pgEl.classList.toggle('anim', !!anim);
   pgEl.style.transform = pgPos >= 1 && !anim ? '' : `translate3d(${(pgNow === 'r' ? pgPos - 1 : 1 - pgPos) * 100}%,0,0)`;
 }
+function pgSide(rest, anim){   // Path (or TOCFL) beside it, pushed out as it comes in, with a lesson (practice) open there. rest: nothing moves any more
+  const m = modeNow(); if(m === 'c') return;
+  const [el, top] = m === 'l' ? [learnEl, lessonEl] : [examEl, xmRun], t = `translate3d(${(pgNow === 'r' ? pgPos : -pgPos) * 100}%,0,0)`;
+  el.classList.toggle('anim', !!anim); top.classList.toggle('anim', !!anim);
+  if(rest){ lnStill(el); if(!pgNow) top.style.transform = ''; }
+  else{ el.classList.remove('still'); el.style.transform = top.style.transform = t; }
+}
 function pgShow(which){ pgNow = which; pgEl.hidden = false; pgDraw(); pgEl.scrollTop = 0; }   // drawn, not yet slid in
 function pgSet(which){   // at once
-  clearTimeout(pgAnimT);
+  clearTimeout(pgAnimT); pgEnd = null;
   if(which) pgShow(which); else{ pgNow = ''; pgEl.hidden = true; pgBox.innerHTML = ''; }
-  pgSetPos(which ? 1 : 0); document.body.classList.toggle('pg-on', !!which); tabsNow();
+  pgSetPos(which ? 1 : 0); pgSide(true); document.body.classList.toggle('pg-on', !!which); tabsNow();
 }
 function pgSettle(open){   // slides the rest of the way
   clearTimeout(pgAnimT); const which = pgNow;
-  void pgEl.offsetWidth; pgSetPos(open ? 1 : 0, true); document.body.classList.toggle('pg-on', open); tabsNow(open ? which : modeNow());
-  pgAnimT = setTimeout(() => { if(open) pgSetPos(1); else pgSet(''); }, 360);
+  void pgEl.offsetWidth; pgSetPos(open ? 1 : 0, true); pgSide(false, true); document.body.classList.toggle('pg-on', open); tabsNow(open ? which : modeNow());
+  pgEnd = () => { clearTimeout(pgAnimT); pgEnd = null; if(open){ pgSetPos(1); pgSide(true); } else pgSet(''); };
+  pgAnimT = setTimeout(pgEnd, 360);
 }
 window.addEventListener('keydown', e => {   // Esc: back to the mode under it (a dialog or a card on top closes first: asked before they hear the key)
   if(e.key === 'Escape' && pgNow && !peekOn && !document.querySelector('.confirm-overlay.on')){ e.stopImmediatePropagation(); pgSet(''); }
@@ -3268,13 +3281,13 @@ const GP = [
   [6, '很多 / 不少 / 許多 + benda', '很多 / 不少 / 許多 + noun', 'banyak … (很多人 = banyak orang)', 'many / a lot of … (很多人 = many people)',
     t => t.some((w, i) => (w === '多' && /^(很|好)$/.test(t[i - 1] || '') || /^(不少|許多|很多)$/.test(w)) && i + 1 < t.length && !/^(了|的|嗎|吧|呢|啊|呀|倍|次|遍|久|不用|不必|還|就|所以|但是|可是|不過|因為)$/.test(t[i + 1]) && !GP_PRON.has(t[i + 1]) && !t.includes('比') && !gpVerb(t[i + 1]))],
   [6, 'S + 很少 + V', 0, 'jarang V (很少下雨 = jarang hujan)', 'seldom V (很少下雨 = it seldom rains)',
-    t => t.some((w, i) => w === '少' && /^(很|極|較|比較)$/.test(t[i - 1] || '') && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1])) || t.some((w, i) => /^(很少|極少)$/.test(w) && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1]))],
+</script>
+<script>__ldp(68)</script>
+<script type="text/plain" class="appSrc">    t => t.some((w, i) => w === '少' && /^(很|極|較|比較)$/.test(t[i - 1] || '') && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1])) || t.some((w, i) => /^(很少|極少)$/.test(w) && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1]))],
   [6, '第 + angka + 次 + V', '第 + number + 次 + V', 'V untuk yang ke-… kalinya (第一次來 = pertama kali datang)', 'V for the …th time (第一次來 = come for the first time)',
     (t, h) => /第[一二兩三四五六七八九十百幾\d]+次(?!$|[，。、的是]|世界)/.test(String(h).replace(/[。！？]+$/, ''))],
   [6, 'S + 花 + waktu / uang + V', 'S + 花 + time / money + V', 'menghabiskan waktu / uang untuk V (花一個小時做功課 = menghabiskan satu jam untuk mengerjakan PR)', 'spend time / money V-ing (花一個小時做功課 = spend an hour on homework)',
-</script>
-<script>__ldp(68)</script>
-<script type="text/plain" class="appSrc">    t => t.some((w, i) => w === '花' && i > 0 && i + 3 < t.length && (t[i + 1] === '了' || GP_NUM.test(t[i + 1]) || /^(很|好|不少|太|大|錢|時間|許多|那麼|這麼|多少|幾)$/.test(t[i + 1])) && !/^(朵|束|種|送|買|開|的|賞|澆|插|獻|一|些|這些|那些|這種|那種)$/.test(t[i - 1]) && !(t[i + 1] === '很' && t[i + 2] !== '多') && !(t[i + 1] === '好' && t[i + 2] !== '多') && t.slice(i + 2, i + 8).some(x => gpVerb(x)))],
+    t => t.some((w, i) => w === '花' && i > 0 && i + 3 < t.length && (t[i + 1] === '了' || GP_NUM.test(t[i + 1]) || /^(很|好|不少|太|大|錢|時間|許多|那麼|這麼|多少|幾)$/.test(t[i + 1])) && !/^(朵|束|種|送|買|開|的|賞|澆|插|獻|一|些|這些|那些|這種|那種)$/.test(t[i - 1]) && !(t[i + 1] === '很' && t[i + 2] !== '多') && !(t[i + 1] === '好' && t[i + 2] !== '多') && t.slice(i + 2, i + 8).some(x => gpVerb(x)))],
   [6, 'V + 成 + …', 0, 'V sampai menjadi … (分成兩半 = dibagi jadi dua; 翻譯成中文 = diterjemahkan ke bahasa Mandarin)', 'V into … (分成兩半 = split in two; 翻譯成中文 = translate into Chinese)',
     t => { const V = /^(分|做|變|圍|演變|翻譯|譯|換|寫|看|當|切|改|折|剪|染|畫|拍|排|捏|磨|煮|燒|凍|結|縮|長|想|說|讀|念|聽|弄|搞|打|拆|併|編|堆|疊|捲|摺|亂|曬|發展|轉變|轉換|改編|改造|培養|訓練|塑造|打造|設計|規劃|加工|製|裝|扮|裝扮|化|融|凝|組合|拼|湊|擠|壓|揉|搓|剁|撕|摔|砍|劈|劃)$/; return t.some((w, i) => i + 1 < t.length && (w === '成' && i > 0 && V.test(t[i - 1]) || w.length >= 2 && w.endsWith('成') && V.test(w.slice(0, -1)))); }],
   [6, '每 + satuan + …', '每 + unit + …', 'setiap … (每個人 = setiap orang; 每十分鐘 = tiap sepuluh menit)', 'every … (每個人 = everyone; 每十分鐘 = every ten minutes)',
@@ -8390,17 +8403,21 @@ let lnTlRaf = 0;
 learnEl.addEventListener('scroll', () => { if(!lnTlRaf) lnTlRaf = requestAnimationFrame(() => { lnTlRaf = 0; lnTlSpot(); }); }, {passive: true});
 // Learn lives to the left of the cards: swipe right to pull it in, swipe left to push it away. It follows the finger and
 // settles with the speed of the flick. A shade dims the cards under it. (Mouse: drag the same way; touchpad: two-finger swipe.)
-const lnShade = document.createElement('div'); lnShade.id = 'lnShade'; document.body.appendChild(lnShade);
+const cdParts = document.querySelectorAll('body > .action-row, #levelBar, body > .search-row, #grid, #pager');
+function cdSetPos(x, anim){   // the cards, x screens to the right (Path comes in) or to the left (TOCFL)
+  document.documentElement.classList.toggle('cd-off', !!x || !!anim); document.body.classList.toggle('cd-anim', !!anim);
+  cdParts.forEach(e => e.style.transform = x || anim ? `translate3d(${x * 100}vw,0,0)` : '');
+}
 let lnPos = 0, lnAnimT = null;   // 0 = closed, 1 = open
 // a page slid fully open: no transform and no layer kept for it any more (iPhone otherwise showed it stretched, from the
 // sliding layer, until a tap made it draw again)
-function lnStill(el){ el.style.transform = 'none'; el.classList.add('still'); el.style.overflowY = 'hidden'; void el.offsetWidth; el.style.overflowY = ''; }   // (and laid out again, at its full width)
+function lnStill(el){ cdSetPos(0); el.style.transform = 'none'; el.classList.add('still'); el.style.overflowY = 'hidden'; void el.offsetWidth; el.style.overflowY = ''; }   // (and laid out again, at its full width)
 function lnSetPos(p, anim){
   lnPos = Math.max(0, Math.min(1, p));
-  learnEl.classList.toggle('anim', !!anim); learnEl.classList.remove('still'); lnShade.classList.toggle('anim', !!anim);
+  learnEl.classList.toggle('anim', !!anim); learnEl.classList.remove('still');
   learnEl.style.transform = `translate3d(${(lnPos - 1) * 100}%,0,0)`;
-  lnShade.style.opacity = (lnPos * .45).toFixed(3);
-  lnShade.style.visibility = learnEl.style.visibility = lnPos > 0 || anim ? 'visible' : '';   // sliding out: seen until it is gone
+  cdSetPos(lnPos, anim);
+  learnEl.style.visibility = lnPos > 0 || anim ? 'visible' : '';   // sliding out: seen until it is gone
   lessonEl.classList.toggle('anim', !!anim);   // a lesson open goes along with it
   lessonEl.style.transform = lnPos >= 1 ? '' : learnEl.style.transform; lessonEl.style.visibility = lnPos > 0 || anim ? '' : 'hidden';
 }
@@ -8429,7 +8446,7 @@ function lnSettle(open){
     lessonEl.setAttribute('aria-hidden', open ? 'false' : 'true');
     if(!open && lessonEl.contains(document.activeElement)) document.activeElement.blur();
   }
-  lnAnimT = setTimeout(() => { learnEl.classList.remove('anim'); lnShade.classList.remove('anim'); lessonEl.classList.remove('anim'); if(!open) lnSetPos(0); else lnStill(learnEl); }, 360);
+  lnAnimT = setTimeout(() => { learnEl.classList.remove('anim'); lessonEl.classList.remove('anim'); if(!open) lnSetPos(0); else lnStill(learnEl); }, 360);
 }
 function openLearn(){ if(!learnEl.classList.contains('on') && lnPos === 0) lnShow(); lnSettle(true); }
 // Path on the website: its bear's moves are a part, fetched quietly after the app opens (lnDl covers Path with a ring if it is opened before that is done)
@@ -8472,14 +8489,15 @@ function lnGMove(x, y, ev){
   const dx = x - G.x, dy = y - G.y;
   if(!G.drag){
     if(Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+    if(pgEnd){ pgEnd(); G.pg = pgNow; }   // the next swipe before the last one was done
     const w = Math.abs(dx) > Math.abs(dy) * 1.3 ? lnGSide(dx > 0) : '';
     if(w){
       G.drag = true; G.x = x; G.t = Date.now(); G.lx = x; G.lt = G.t; G.v = 0;
       G.which = w;
-      clearTimeout(lnAnimT); clearTimeout(xmAnimT); learnEl.classList.remove('anim'); examEl.classList.remove('anim'); lnShade.classList.remove('anim');
+      clearTimeout(lnAnimT); clearTimeout(xmAnimT); learnEl.classList.remove('anim'); examEl.classList.remove('anim');
       if(w === 'l' && !G.open) lnShow();
       if(w === 'x' && !G.xopen) xmShowPanel();
-      if(w === 'r' || w === 's'){ clearTimeout(pgAnimT); if(G.pg) modeTo(w === 'r' ? 'l' : 'x'); else pgShow(w); pgSetPos(G.pg ? 1 : 0); }
+      if(w === 'r' || w === 's'){ clearTimeout(pgAnimT); if(G.pg) modeTo(w === 'r' ? 'l' : 'x'); else pgShow(w); pgSetPos(G.pg ? 1 : 0); pgSide(); }
       clearTimeout(pressTimer); pressTimer = null;   // no long-press preview of the card under the finger
     } else { G = null; return; }
   }
@@ -8487,8 +8505,7 @@ function lnGMove(x, y, ev){
   G.dx = x - G.x;
   const now = Date.now(); if(now > G.lt){ G.v = (x - G.lx) / (now - G.lt); G.lx = x; G.lt = now; }   // speed of the last bit of the move
   const w = innerWidth;
-  if(G.which === 'r') pgSetPos(G.pg ? 1 + G.dx / w : G.dx / w);
-  else if(G.which === 's') pgSetPos(G.pg ? 1 - G.dx / w : -G.dx / w);
+  if(G.which === 'r' || G.which === 's'){ const d = (G.which === 'r' ? G.dx : -G.dx) / w; pgSetPos(G.pg ? 1 + d : d); pgSide(); }
   else if(G.which === 'x') xmSetPos(G.xopen ? 1 - G.dx / w : -G.dx / w);
   else lnSetPos(G.open ? 1 + G.dx / w : G.dx / w);
 }
@@ -8526,10 +8543,11 @@ window.addEventListener('wheel', e => {
   const now = Date.now(); if(now - lnWT > 350) lnWAcc = 0; lnWT = now; lnWAcc += e.deltaX;
   if(Math.abs(lnWAcc) < 110) return;
   const right = lnWAcc < 0; lnWAcc = right ? -1e4 : 1e4;
+  if(pgEnd) pgEnd();
   G = {pg: pgNow, open: learnEl.classList.contains('on'), xopen: examEl.classList.contains('on')}; const w = lnGSide(right), pg = G.pg; G = null;
   if(w === 'l') right ? openLearn() : closeLearn();
   else if(w === 'x') right ? closeExam() : openExam();
-  else if(w){ if(pg) modeTo(w === 'r' ? 'l' : 'x'); else{ pgShow(w); pgSetPos(0); } pgSettle(!pg); }
+  else if(w){ if(pg) modeTo(w === 'r' ? 'l' : 'x'); else{ pgShow(w); pgSetPos(0); } pgSide(); pgSettle(!pg); }
 }, {passive: true});
 lnWrap.addEventListener('click', e => {
   if(e.target.closest('#lnReset')){ lnReset(); return; }
@@ -9544,10 +9562,10 @@ document.getElementById('xmClose').addEventListener('click', () => {
 let xmPos = 0, xmAnimT = null;
 function xmSetPos(p, anim){
   xmPos = Math.max(0, Math.min(1, p));
-  examEl.classList.toggle('anim', !!anim); examEl.classList.remove('still'); lnShade.classList.toggle('anim', !!anim);
+  examEl.classList.toggle('anim', !!anim); examEl.classList.remove('still');
   examEl.style.transform = `translate3d(${(1 - xmPos) * 100}%,0,0)`;
-  lnShade.style.opacity = (xmPos * .45).toFixed(3);
-  lnShade.style.visibility = examEl.style.visibility = xmPos > 0 || anim ? 'visible' : '';
+  cdSetPos(-xmPos, anim);
+  examEl.style.visibility = xmPos > 0 || anim ? 'visible' : '';
   xmRun.classList.toggle('anim', !!anim);   // a practice open goes along with it
   xmRun.style.transform = xmPos >= 1 ? '' : examEl.style.transform; xmRun.style.visibility = xmPos > 0 || anim ? '' : 'hidden';
 }
@@ -9602,7 +9620,7 @@ function xmSettle(open){
   examEl.setAttribute('aria-hidden', open ? 'false' : 'true');
   document.body.classList.toggle('exam-on', open); tabsNow();
   if(xmRun.classList.contains('on')) xmRun.setAttribute('aria-hidden', open ? 'false' : 'true');   // a practice open: hidden with the panel
-  xmAnimT = setTimeout(() => { examEl.classList.remove('anim'); lnShade.classList.remove('anim'); xmRun.classList.remove('anim'); if(!open) xmSetPos(0); else lnStill(examEl); }, 360);
+  xmAnimT = setTimeout(() => { examEl.classList.remove('anim'); xmRun.classList.remove('anim'); if(!open) xmSetPos(0); else lnStill(examEl); }, 360);
 }
 function openExam(){ if(!examEl.classList.contains('on') && xmPos === 0) xmShowPanel(); xmSettle(true); }
 rsScan();
@@ -10438,11 +10456,11 @@ const LS_HINT_MS = 2400;   // the 'tap Ollie' note: this long after the voice en
 function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
 function lsBearSet(m, who, say){
   if(LS && LS.medalHold && m !== 'talk') m = 'idle';   // a new medal on screen: the bear waits
+  lsBody.querySelectorAll('.ls-bear').forEach((b, i) => {
+    if(who != null && i !== who) return;
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  lsBody.querySelectorAll('.ls-bear').forEach((b, i) => {
-    if(who != null && i !== who) return;
-    if(b.dataset.m === 'talk' && m !== 'talk') lsHintLater(b);   // done talking: the 'tap me' note a while later (each time)
+<script type="text/plain" class="appSrc">    if(b.dataset.m === 'talk' && m !== 'talk') lsHintLater(b);   // done talking: the 'tap me' note a while later (each time)
     b.dataset.m = m;
     const mc = b.querySelector('tocfl-mascot');
     if(mc && m === 'talk') mc.dataset.say = say || '';   // the words: the mouth moves to them
