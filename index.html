@@ -1057,6 +1057,8 @@
   .ln-node.cur{ background:var(--card-bg); box-shadow:inset 0 0 0 1.5px var(--accent); }
   .ln-seal{ position:relative; z-index:1; flex:none; width:42px; height:42px; border-radius:11px; display:flex; align-items:center; justify-content:center;
     background:var(--bg); border:2px solid var(--border); color:var(--sub); font-weight:700; font-size:1rem; font-variant-numeric:tabular-nums; }
+  .ln-node.cur::before{ content:''; position:absolute; left:32px; top:1.5px; bottom:1.5px; width:2px; background:var(--border); }   /* the line goes on through the framed row, behind its seal */
+  .ln-node.cur:first-child::before{ top:50%; } .ln-node.cur:last-child::before{ bottom:50%; }   /* none above the first or under the last */
   .ln-node.cur .ln-seal{ background:var(--card-bg); }
   .ln-node.done .ln-seal{ background:var(--accent); border-color:var(--accent); color:#fff; }
   .ln-node.cur .ln-seal{ color:var(--text); }   /* the lesson open now: only its row is framed, the seal stays plain */
