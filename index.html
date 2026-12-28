@@ -512,6 +512,7 @@
   }
   .pager button.cur{ background:var(--accent); color:#fff; border-color:var(--accent); }
   .pager button:disabled{ opacity:.4; cursor:default; }
+  .pg-ar{ display:block; width:18px; height:18px; margin:0 4px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .pg-mid{ display:flex; flex:none; min-width:0; justify-content:center; align-items:center; gap:inherit; }   /* Prev and Next sit right against the page numbers */
   .pager button.dots{ min-width:24px; padding:0; background:transparent; border-color:transparent; color:var(--sub); }   /* compact, tap to jump */
   .pg-jump-wrap{ position:relative; display:block; flex:none; }
@@ -2902,11 +2903,11 @@ let reportKind = '';                       // the report page: '' = all quizzes,
 
 // Prev · 1 2 3 … N · Next, like the card pages (the … are not tappable here); the most page numbers that fit
 function miniPager(box, cur, total, go){
-  const btn = (txt, p, cls) => `<button type="button"${cls ? ` class="${cls}"` : ''}${p ? ` data-p="${p}"` : ' disabled'}>${txt}</button>`;
+  const btn = (txt, p, cls, name) => `<button type="button"${name ? ` aria-label="${escAttr(name)}"` : ''}${cls ? ` class="${cls}"` : ''}${p ? ` data-p="${p}"` : ' disabled'}>${txt}</button>`;
   for(let slots = 9; slots >= 5; slots -= 2){
-    box.innerHTML = btn(tx('Prev'), cur > 1 && cur - 1) +
+    box.innerHTML = btn(pgArrow(-1), cur > 1 && cur - 1, '', tx('Prev')) +
       `<div class="pg-mid">${pageList(cur, total, slots).map(x => x === '…' ? btn('…', 0, 'dots') : btn(x, x, x === cur ? 'cur' : '')).join('')}</div>` +
-      btn(tx('Next'), cur < total && cur + 1);
+      btn(pgArrow(1), cur < total && cur + 1, '', tx('Next'));
     if(box.scrollWidth <= box.clientWidth + 1) break;
   }
   box.querySelectorAll('button[data-p]').forEach(b => b.onclick = () => go(+b.dataset.p));
@@ -5541,6 +5542,8 @@ function pageList(cur, total, slots){
   return out;
 }
 // How many items fit between Prev and Next on this screen (measured from the real buttons, so it follows font/width).
+// the arrows to the page before (-1) and after (1)
+const pgArrow = d => `<svg class="pg-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M14.5 6l-6 6 6 6' : 'M9.5 6l6 6-6 6'}"/></svg>`;
 function pagerSlots(total){
   const pager = document.getElementById('pager');
   const W = pager.clientWidth;
@@ -5548,14 +5551,14 @@ function pagerSlots(total){
   const probe = (txt, cls) => {
     const b = document.createElement('button');
     if(cls) b.className = cls;
-    b.textContent = txt; b.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0';
+    b.innerHTML = txt; b.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0';
     pager.appendChild(b);
     const w = b.getBoundingClientRect().width;
     b.remove();
     return w;
   };
   const gap = parseFloat(getComputedStyle(pager).columnGap) || 6;
-  const prevW = probe(tx('Prev')), nextW = probe(tx('Next')), itemW = Math.max(probe(String(total)), 28);
+  const prevW = probe(pgArrow(-1)), nextW = prevW, itemW = Math.max(probe(String(total)), 28);
   const avail = W - prevW - nextW - 2 * gap;              // keep a gap between Prev / pages / Next
   let n = Math.floor((avail + gap) / (itemW + gap));
   if(n % 2 === 0){
@@ -5600,7 +5603,7 @@ function renderPager(){
   const total = Math.max(1, Math.ceil(VL / pageSize()));
   const slots = pagerSlots(total);
   const prev = document.createElement('button');
-  prev.textContent = tx('Prev'); prev.disabled = page <= 1;
+  prev.innerHTML = pgArrow(-1); prev.setAttribute('aria-label', tx('Prev')); prev.disabled = page <= 1;
   prev.addEventListener('click', () => goTo(page - 1));
   const mid = document.createElement('div');
   mid.className = 'pg-mid';
@@ -5670,7 +5673,7 @@ function renderPager(){
     }
   });
   const next = document.createElement('button');
-  next.textContent = tx('Next'); next.disabled = page >= total;
+  next.innerHTML = pgArrow(1); next.setAttribute('aria-label', tx('Next')); next.disabled = page >= total;
   next.addEventListener('click', () => goTo(page + 1));
   pager.append(prev, mid, next);                          // Prev pinned left, Next pinned right, pages in between
 }
