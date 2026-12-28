@@ -42,7 +42,6 @@
   html.hz-kai body{ font-family:"TOCFL Kai","Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif; }
   button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
   button:focus:not(:focus-visible){ outline:none; }
-  #countSub{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.3; }
   .controls{ display:flex; justify-content:center; gap:8px; margin:10px 0; flex-wrap:wrap; }
   .controls button{
     background:var(--card-bg); border:1px solid var(--border); color:var(--text);
@@ -56,8 +55,8 @@
   #levelBar{ flex-wrap:wrap; gap:7px; max-width:780px; margin:10px auto 0; }
   /* ▾ at the right end of the tools shows / hides the groups (remembered); hidden, the tools are the first thing on the page */
   #levelBar.closed{ display:none !important; }
-  .bar-chev{ flex:none; width:16px; height:16px; fill:none; stroke:var(--sub); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s; transform:translateY(calc(8px - .36em)); }
-  #barBtn[aria-expanded="true"] .bar-chev{ transform:translateY(calc(8px - .36em)) rotate(180deg); }
+  .bar-chev{ transition:transform .2s; }
+  #barBtn[aria-expanded="true"] .bar-chev{ transform:rotate(180deg); }
   #levelBar button{
     width:auto; height:38px; padding:0 14px; border-radius:999px; gap:5px; flex:none; max-width:none;   
     font-size:.9rem; font-weight:600; white-space:nowrap;
@@ -200,7 +199,7 @@
   .tools input::selection{ background:var(--accent); color:#fff; }
   /* quiz mode: the score and "End" take the card count's place at the left, with a thin progress line under the row */
   .quiz-score{ flex:1 1 auto; min-width:0; height:38px; padding-left:4px; display:flex; align-items:baseline; white-space:nowrap; font-size:1.15rem; font-weight:600; line-height:1.2; font-variant-numeric:tabular-nums; }
-  .quiz-score::before{ content:''; flex:none; width:0; height:calc(19px + .36em); }   /* the middle of the digits at the middle of the row (as in #barBtn) */
+  .quiz-score::before{ content:''; flex:none; width:0; height:calc(19px + .36em); }   /* the middle of the digits at the middle of the row (as in .bar-n) */
   .quiz-score[hidden]{ display:none; }
   .quiz-score .qs-main{ display:flex; gap:7px; }
   .quiz-score .qs-o{ color:#1e9e5a; font-weight:800; }
@@ -210,7 +209,7 @@
   .qs-bar{ position:absolute; left:0; right:0; bottom:-6px; height:3px; border-radius:2px; background:var(--border); overflow:hidden; }
   .qs-bar i{ display:block; height:100%; background:var(--accent); border-radius:2px; transition:width .3s; }
   body.quiz-on .tools.action-row{ position:relative; }
-  body.quiz-on #barBtn, body.quiz-on #levelBar, body.quiz-on .search-row{ display:none !important; }   /* no changing groups in the middle of a quiz */
+  body.quiz-on .bar-n, body.quiz-on #barBtn, body.quiz-on #levelBar, body.quiz-on .search-row{ display:none !important; }   /* no changing groups in the middle of a quiz */
   /* tool row: centred, the same gap between all buttons and around the dividers */
   .tools.action-row{ margin-top:16px; align-items:center; max-width:960px; flex-wrap:nowrap; justify-content:flex-end; gap:2px; }
   /* tool icons: one line style, coloured like the text (theme-aware), the same as the ☆ / ⓘ icons */
@@ -220,11 +219,10 @@
     background:none; color:var(--sub); border:0; border-radius:10px; font-size:1rem; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent;
   }
   .tools.action-row button:active{ opacity:.6; }
-  /* at the left: how many cards are on show (a quiz: its name), like the numbers over Path; a tap opens the groups and the search box */
-  .tools.action-row #barBtn{ flex:0 1 auto; min-width:0; width:auto; margin-right:auto; padding:0 6px 0 4px; gap:5px; justify-content:flex-start; color:var(--sub); font-size:.85rem; font-variant-numeric:tabular-nums; }
-  /* the middle of the digits (.36em over their line) at the middle of the row, whatever the font: the strut puts the line there, the icons go round it */
-  .tools.action-row #barBtn{ align-items:baseline; }
-  #barBtn::before{ content:''; flex:none; width:0; height:calc(19px + .36em); margin-right:-5px; }
+  /* at the left: how many cards are on show, like the numbers over Path. The middle of the digits (.36em over their line) is at the middle of
+     the row, whatever the font: the strut puts the line there, the icon goes round it */
+  .bar-n{ flex:none; margin-right:auto; height:38px; padding-left:4px; display:flex; align-items:baseline; gap:5px; color:var(--sub); font-size:.85rem; line-height:1.3; font-variant-numeric:tabular-nums; }
+  .bar-n::before{ content:''; flex:none; width:0; height:calc(19px + .36em); margin-right:-5px; }
   .bar-cards{ flex:none; width:14px; height:14px; fill:var(--accent); transform:translateY(calc(7px - .36em)); }   /* 字 (Noto Sans TC, drawn), as large as the star over Path */
   .tools.action-row button[hidden]{ display:none; }
   .tools.action-row button.on{ color:var(--accent); }   /* what is on now: a quiz, sorted or shuffled, every card open */
@@ -1417,11 +1415,12 @@
 
 <div class="tools action-row">
   <div class="quiz-score" id="quizScore" role="status" aria-live="polite" hidden></div>
-  <button id="barBtn" title="Show search and groups" aria-expanded="false"><svg class="bar-cards" viewBox="4 4 16 16" aria-hidden="true"><path d="M10.92 12.31V13.18H4.78V15.06H10.92V17.52C10.92 17.75 10.82 17.82 10.49 17.82C10.16 17.82 8.9 17.82 7.9 17.79C8.23 18.31 8.62 19.21 8.76 19.8C10.13 19.8 11.18 19.77 11.96 19.47C12.78 19.17 13.03 18.63 13.03 17.57V15.06H19.22V13.18H13.03V12.92C14.43 12.11 15.74 11.03 16.71 10.03L15.39 9L14.93 9.1H7.6V10.94H12.93C12.31 11.45 11.6 11.96 10.92 12.31ZM10.41 4.79C10.64 5.11 10.85 5.5 11.03 5.88H4.84V9.68H6.79V7.75H17.06V9.68H19.11V5.88H13.39C13.16 5.36 12.78 4.7 12.39 4.2Z"/></svg><span id="countSub"></span><svg class="bar-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="bar-n"><svg class="bar-cards" viewBox="4 4 16 16" aria-hidden="true"><path d="M10.92 12.31V13.18H4.78V15.06H10.92V17.52C10.92 17.75 10.82 17.82 10.49 17.82C10.16 17.82 8.9 17.82 7.9 17.79C8.23 18.31 8.62 19.21 8.76 19.8C10.13 19.8 11.18 19.77 11.96 19.47C12.78 19.17 13.03 18.63 13.03 17.57V15.06H19.22V13.18H13.03V12.92C14.43 12.11 15.74 11.03 16.71 10.03L15.39 9L14.93 9.1H7.6V10.94H12.93C12.31 11.45 11.6 11.96 10.92 12.31ZM10.41 4.79C10.64 5.11 10.85 5.5 11.03 5.88H4.84V9.68H6.79V7.75H17.06V9.68H19.11V5.88H13.39C13.16 5.36 12.78 4.7 12.39 4.2Z"/></svg><span id="countSub"></span></div>
   <button id="quizBtn" title="Start quiz" aria-label="Start quiz"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></button>
   <button id="sortBtn" title="Sort" aria-label="Sort" data-tx-title="Sort"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 10.4 6 2.6l3.4 7.8M3.8 7.8h4.4M3 13.6h6l-6 7.8h6"/><path d="M17 2.6v18.8M12.8 17.2l4.2 4.2 4.2-4.2"/></svg></button>
   <button id="shuffleBtn" title="Shuffle" aria-label="Shuffle" data-tx-title="Shuffle"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
   <button id="revealBtn" title="Reveal / hide all" aria-label="Reveal / hide all" data-tx-title="Reveal / hide all"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button id="barBtn" title="Show search and groups" aria-label="Show search and groups" aria-expanded="false"><svg class="tb-ic bar-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <input id="importFile" type="file" accept=".json,application/json" hidden>
 </div>
 
