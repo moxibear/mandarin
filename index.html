@@ -454,8 +454,8 @@
   .rp-empty{ font-size:.8rem; color:var(--sub); text-align:center; padding:14px 0; }
   .rp-actions{ display:flex; flex-direction:column; gap:8px; margin-top:20px; }
   .rp-actions .cf-btn{ flex:none; padding:11px 4px; font-size:.85rem; }
-  #peek.over-form{ z-index:78; }   /* a card opened from the report shows above it */
-  #peek.over-form:not(.can-back) .pk-fav, #peek.over-form:not(.can-back) .pk-tools{ display:none; }   /* their dialogs would replace the report; a dialog that can be reopened (photo, sentences) keeps them */
+  #peek.over-form{ z-index:78; }   /* a card opened from a dialog shows above it */
+  #peek.over-form:not(.can-back) .pk-fav, #peek.over-form:not(.can-back) .pk-tools{ display:none; }   /* their dialogs would replace the one below; a dialog that can be reopened (photo, sentences) keeps them */
   /* quiz settings */
   .qs-row{ margin-bottom:14px; text-align:left; }
   .qs-row[hidden]{ display:none; }
@@ -551,6 +551,13 @@
   @media (hover:none) and (pointer:coarse){ #learn, #exam{ scrollbar-width:none; } #learn::-webkit-scrollbar, #exam::-webkit-scrollbar{ display:none; width:0; height:0; } }
   /* and the cards' page the same, so every page scrolls alike (no scroll bar) */
   @media (hover:none) and (pointer:coarse){ html, body{ scrollbar-width:none; } html::-webkit-scrollbar, body::-webkit-scrollbar{ display:none; width:0; height:0; } }
+  /* the report and the settings: pages of their own, over the mode they were opened from (it stays as it was) */
+  #pg{ position:fixed; inset:0; z-index:51; background:var(--bg); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; scrollbar-width:none; }
+  #pg[hidden]{ display:none; } #pg::-webkit-scrollbar{ display:none; }
+  body.pg-on{ overflow:hidden; }
+  #pg .xm-head{ margin-bottom:18px; }
+  #pg .qs-row{ margin-bottom:18px; } #pg .qs-label{ font-size:.8rem; }
+  #pg .rp-kind{ margin-top:-4px; }
   /* the bar at the bottom: over Path and the TOCFL panel (50), under a lesson, a test (58) and the dialogs */
   :root{ --tabs:calc(62px + env(safe-area-inset-bottom,0px)); }
   #tabs{ position:fixed; left:0; right:0; bottom:0; z-index:55; background:#1f1e1a; border-top:1px solid var(--border); padding:5px 6px calc(6px + env(safe-area-inset-bottom,0px)); }
@@ -1466,13 +1473,14 @@
 
 <div class="inst-w" id="instW" hidden><button type="button" class="inst" id="instBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg><span data-tx="Install app">Install app</span></button></div>
 <footer>TOCFL · CC-CEDICT (CC BY-SA)<br>筆順 Hanzi Writer · 字形 Make Me a Hanzi (LGPL)</footer>
+<div id="pg" hidden><div class="xm-wrap" id="pgBox"></div></div>
 <!-- the bar at the bottom: the three modes, the report and the settings (lessons, tests and dialogs cover it) -->
 <nav id="tabs"><div>
   <button type="button" data-t="c" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="11" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v11"/></svg><span class="t-en">Cards</span><span class="t-id">Kartu</span></button>
   <button type="button" data-t="l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h9a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h9"/><circle cx="4.5" cy="19" r="1.5"/><circle cx="19.5" cy="5" r="1.5"/></svg><span>Path</span></button>
   <button type="button" data-t="x"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2.2 2.2L15.5 11"/></svg><span>TOCFL</span></button>
-  <button type="button" id="reportBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V6M17 16V9.5"/></svg><span class="t-en">Report</span><span class="t-id">Rapor</span></button>
-  <button type="button" id="settingsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="t-en">Settings</span><span class="t-id">Atur</span></button>
+  <button type="button" data-t="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V6M17 16V9.5"/></svg><span class="t-en">Report</span><span class="t-id">Rapor</span></button>
+  <button type="button" data-t="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="t-en">Settings</span><span class="t-id">Atur</span></button>
 </div></nav>
 <div id="learn" aria-hidden="true"><div class="ln-wrap" id="lnWrap"></div></div>
 <div id="exam" aria-hidden="true"><div class="xm-wrap" id="xmWrap"></div></div>
@@ -2973,7 +2981,18 @@ function wireChart(box, days, groups, hist){
   box.onpointermove = ev => { if(ev.pointerType === 'mouse' || ev.buttons) show(ev); };
   box.onpointerleave = ev => { if(ev.pointerType === 'mouse'){ tip.hidden = true; guide.setAttribute('visibility', 'hidden'); } };
 }
-function openReport(){
+// the report and the settings: one page each, 'r' or 's' ('' = none open), drawn when opened
+const pgEl = document.getElementById('pg'), pgBox = document.getElementById('pgBox');
+let pgNow = '';
+function pgDraw(){ if(pgNow === 'r') drawReport(); else if(pgNow === 's') drawSettings(); }
+function pgSet(which){
+  pgNow = which; pgEl.hidden = !which; document.body.classList.toggle('pg-on', !!which); tabsNow();
+  if(which){ pgDraw(); pgEl.scrollTop = 0; } else pgBox.innerHTML = '';
+}
+window.addEventListener('keydown', e => {   // Esc: back to the mode under it (a dialog or a card on top closes first: asked before they hear the key)
+  if(e.key === 'Escape' && pgNow && !peekOn && !document.querySelector('.confirm-overlay.on')){ e.stopImmediatePropagation(); pgSet(''); }
+}, true);
+function drawReport(){
   const rows = new Map(D.map(r => [keyOf(r), r]));   // card key -> card
   const views = ['', ...Object.keys(QUIZ_Q)];        // ‹ › pages: all quizzes, then each question type
   if(!views.includes(reportKind)) reportKind = '';
@@ -2995,9 +3014,8 @@ function openReport(){
   const PER = 10, pages = Math.ceil(wrong.length / PER);   // the list grows over time: 10 cards per page
   const rowOf = k => rows.get(k);
   const empty = !all;
-  openForm(`
-    <div class="fm-title">${tx('Report')}</div>
-    <div class="fm-sub">${tx(!anyAtAll ? 'No results yet. Answer a few cards in quiz mode or Path, then come back here.' : 'Your learning progress, day by day.')}</div>
+  pgBox.innerHTML = `
+    <div class="xm-head"><b>${tx('Report')}</b><span>${tx(!anyAtAll ? 'No results yet. Answer a few cards in quiz mode or Path, then come back here.' : 'Your learning progress, day by day.')}</span></div>
     ${anyAtAll ? `<div class="rp-kind">
       <button type="button" class="rp-karr" data-d="-1" aria-label="${tx('Previous quiz')}"${vi ? '' : ' disabled'}>‹</button>
       <span>${tx(reportKind === 'tone' ? 'Listening' : reportKind ? QUIZ_Q[reportKind] : 'All')}</span>
@@ -3022,7 +3040,7 @@ function openReport(){
         : `<div class="rp-empty">${tx('No wrong answers yet.')}</div>`}
       ${wrong.length ? `<div class="rp-note">${tx('A card leaves this list after {0} right answers in a row.', MASTER_STREAK)}</div>` : ''}
     </div>`}
-    ${!anyAtAll ? '' : `<div class="rp-actions"><button type="button" class="cf-btn cf-danger" id="rpClear">${tx('Clear history')}</button></div>`}`);
+    ${!anyAtAll ? '' : `<div class="rp-actions"><button type="button" class="cf-btn cf-danger" id="rpClear">${tx('Clear history')}</button></div>`}`;
   const box = document.getElementById('rpChart');
   const draw = () => {
     const shown = groups.filter(g => reportSel.has(g.code));
@@ -3031,7 +3049,7 @@ function openReport(){
   };
   if(box){
     draw();
-    fmBox.querySelectorAll('.rp-chip').forEach(b => b.onclick = () => {
+    pgBox.querySelectorAll('.rp-chip').forEach(b => b.onclick = () => {
       const c = b.dataset.c, on = !reportSel.has(c);
       if(on) reportSel.add(c); else reportSel.delete(c);
       const g = groups.find(x => x.code === c);
@@ -3043,23 +3061,22 @@ function openReport(){
   let pg = 0;
   const showList = () => {
     listEl.innerHTML = wrong.slice(pg * PER, pg * PER + PER).map(([k, a]) => { const r = rowOf(k); return `<button type="button" class="rp-row" data-k="${escAttr(k)}"><span class="rp-hz">${esc(fullWord(r[0]))}</span><span class="rp-py">${esc(pyOf(r))}</span><span class="rp-bad">${tx('Wrong {0}× of {1}', a[1], a[0] + a[1])}<span class="rp-dots" title="${escAttr(tx('Right {0} of {1} times in a row', a[3] || 0, MASTER_STREAK))}">${[...Array(MASTER_STREAK)].map((_, i) => `<i class="${i < (a[3] || 0) ? 'on' : ''}"></i>`).join('')}</span></span></button>`; }).join('');
-    listEl.querySelectorAll('.rp-row').forEach(b => b.onclick = () => {   // the card, above the report
+    listEl.querySelectorAll('.rp-row').forEach(b => b.onclick = () => {   // the card, over the report
       const r = rowOf(b.dataset.k); if(!r) return;
       // its ‹ › go through the "Often wrong" list only (all of its pages); the list below turns to the card's page
       peekScope = {rows: wrong.map(([k]) => rowOf(k)).filter(Boolean), move: x => { const p = Math.floor(wrong.findIndex(([k]) => k === keyOf(x)) / PER); if(p >= 0 && p !== pg){ pg = p; showList(); } }};
       showPeek(r);
-      peekEl.classList.add('over-form', 'stay');
+      peekEl.classList.add('stay');
       peekHeld = false; suppressUntil = Date.now() + 150;
     });
     if(pages > 1) miniPager(document.getElementById('rpPager'), pg + 1, pages, p => { pg = p - 1; showList(); });
   };
   if(listEl) showList();
-  fmBox.querySelectorAll('.rp-karr').forEach(b => b.onclick = () => { reportKind = views[vi + +b.dataset.d] ?? reportKind; openReport(); });
+  pgBox.querySelectorAll('.rp-karr').forEach(b => b.onclick = () => { reportKind = views[vi + +b.dataset.d] ?? reportKind; drawReport(); });
   const cb = document.getElementById('rpClear');
   if(cb) cb.onclick = () => askConfirm(tx('Clear quiz history?'), tx('All quiz results in the report will be deleted. This cannot be undone.'), tx('Clear'), true, LN_RESET_CODE)
-    .then(ok => { if(ok){ HIST = readHist(null); saveHist(); reportSel = null; reportKind = ''; openReport(); } });
+    .then(ok => { if(ok){ HIST = readHist(null); saveHist(); reportSel = null; reportKind = ''; drawReport(); } });
 }
-document.getElementById('reportBtn').addEventListener('click', () => openReport());
 
 // ---- the quiz itself ----
 let pendingQuizCard = null, pendingQuizKey = null;
@@ -3274,11 +3291,11 @@ const GP = [
   [6, '第 + angka + 次 + V', '第 + number + 次 + V', 'V untuk yang ke-… kalinya (第一次來 = pertama kali datang)', 'V for the …th time (第一次來 = come for the first time)',
     (t, h) => /第[一二兩三四五六七八九十百幾\d]+次(?!$|[，。、的是]|世界)/.test(String(h).replace(/[。！？]+$/, ''))],
   [6, 'S + 花 + waktu / uang + V', 'S + 花 + time / money + V', 'menghabiskan waktu / uang untuk V (花一個小時做功課 = menghabiskan satu jam untuk mengerjakan PR)', 'spend time / money V-ing (花一個小時做功課 = spend an hour on homework)',
-    t => t.some((w, i) => w === '花' && i > 0 && i + 3 < t.length && (t[i + 1] === '了' || GP_NUM.test(t[i + 1]) || /^(很|好|不少|太|大|錢|時間|許多|那麼|這麼|多少|幾)$/.test(t[i + 1])) && !/^(朵|束|種|送|買|開|的|賞|澆|插|獻|一|些|這些|那些|這種|那種)$/.test(t[i - 1]) && !(t[i + 1] === '很' && t[i + 2] !== '多') && !(t[i + 1] === '好' && t[i + 2] !== '多') && t.slice(i + 2, i + 8).some(x => gpVerb(x)))],
-  [6, 'V + 成 + …', 0, 'V sampai menjadi … (分成兩半 = dibagi jadi dua; 翻譯成中文 = diterjemahkan ke bahasa Mandarin)', 'V into … (分成兩半 = split in two; 翻譯成中文 = translate into Chinese)',
 </script>
 <script>__ldp(68)</script>
-<script type="text/plain" class="appSrc">    t => { const V = /^(分|做|變|圍|演變|翻譯|譯|換|寫|看|當|切|改|折|剪|染|畫|拍|排|捏|磨|煮|燒|凍|結|縮|長|想|說|讀|念|聽|弄|搞|打|拆|併|編|堆|疊|捲|摺|亂|曬|發展|轉變|轉換|改編|改造|培養|訓練|塑造|打造|設計|規劃|加工|製|裝|扮|裝扮|化|融|凝|組合|拼|湊|擠|壓|揉|搓|剁|撕|摔|砍|劈|劃)$/; return t.some((w, i) => i + 1 < t.length && (w === '成' && i > 0 && V.test(t[i - 1]) || w.length >= 2 && w.endsWith('成') && V.test(w.slice(0, -1)))); }],
+<script type="text/plain" class="appSrc">    t => t.some((w, i) => w === '花' && i > 0 && i + 3 < t.length && (t[i + 1] === '了' || GP_NUM.test(t[i + 1]) || /^(很|好|不少|太|大|錢|時間|許多|那麼|這麼|多少|幾)$/.test(t[i + 1])) && !/^(朵|束|種|送|買|開|的|賞|澆|插|獻|一|些|這些|那些|這種|那種)$/.test(t[i - 1]) && !(t[i + 1] === '很' && t[i + 2] !== '多') && !(t[i + 1] === '好' && t[i + 2] !== '多') && t.slice(i + 2, i + 8).some(x => gpVerb(x)))],
+  [6, 'V + 成 + …', 0, 'V sampai menjadi … (分成兩半 = dibagi jadi dua; 翻譯成中文 = diterjemahkan ke bahasa Mandarin)', 'V into … (分成兩半 = split in two; 翻譯成中文 = translate into Chinese)',
+    t => { const V = /^(分|做|變|圍|演變|翻譯|譯|換|寫|看|當|切|改|折|剪|染|畫|拍|排|捏|磨|煮|燒|凍|結|縮|長|想|說|讀|念|聽|弄|搞|打|拆|併|編|堆|疊|捲|摺|亂|曬|發展|轉變|轉換|改編|改造|培養|訓練|塑造|打造|設計|規劃|加工|製|裝|扮|裝扮|化|融|凝|組合|拼|湊|擠|壓|揉|搓|剁|撕|摔|砍|劈|劃)$/; return t.some((w, i) => i + 1 < t.length && (w === '成' && i > 0 && V.test(t[i - 1]) || w.length >= 2 && w.endsWith('成') && V.test(w.slice(0, -1)))); }],
   [6, '每 + satuan + …', '每 + unit + …', 'setiap … (每個人 = setiap orang; 每十分鐘 = tiap sepuluh menit)', 'every … (每個人 = everyone; 每十分鐘 = every ten minutes)',
     t => t.some((w, i) => /^(每|每個|每次|每人|每當|每逢|每一|每隔)$/.test(w) && i + 1 < t.length)],
   [6, 'S + 很 + V (perasaan)', 'S + 很 + V (feeling)', 'kata derajat + kata kerja perasaan / sikap: sangat … (很喜歡 = suka sekali, 很怕 = takut sekali)', 'degree word + a feeling / attitude verb: … very much (很喜歡 = like a lot, 很怕 = be very afraid of)',
@@ -5431,7 +5448,7 @@ function playSfx(kind){   // 'right' | 'wrong' | 'medal'; returns how long it pl
 
 // ---- choose the voice (from Settings) ----
 const REGION = {'zh-tw':'Taiwan', 'zh-cn':'China', 'zh-sg':'Singapore'};
-function openVoicePicker(back, cur){   // opened from Settings with its draft voice; Done takes the voice back to Settings (saved there), ✕ / Esc / outside goes back unchanged
+function openVoicePicker(back, cur){   // opened from Settings; Done takes the voice back there (saved there), ✕ / Esc / outside goes back unchanged
   cur = cur || ''; const cur0 = cur;
   const vs = chineseVoices();
   const region = v => { const r = REGION[(v.lang || '').replace('_','-').toLowerCase()]; return r ? tx(r) : v.lang; };
@@ -7922,7 +7939,7 @@ function backupData(){
   };
 }
 // export asks for a file name first; only the name can be changed, ".json" stays
-function openExportDialog(back){   // back: return to Settings instead of closing
+function openExportDialog(){
   const d = new Date(), pad = n => String(n).padStart(2, '0');
   const def = `ollie-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   openForm(`
@@ -7934,7 +7951,7 @@ function openExportDialog(back){   // back: return to Settings instead of closin
     <div class="fm-actions">
       <button type="button" class="cf-btn" id="fmCancel">${tx('Cancel')}</button>
       <button type="button" class="cf-btn cf-yes" id="fmOk">${tx('Export')}</button>
-    </div>`, !!back);
+    </div>`);
   const inp = document.getElementById('fmFile');
   if(inp.contentEditable !== 'plaintext-only') inp.contentEditable = 'true';   // older browsers
   const val = () => inp.textContent.replace(/[\r\n]+/g, ' ');
@@ -7955,11 +7972,10 @@ function openExportDialog(back){   // back: return to Settings instead of closin
     if(sent) return; sent = true;
     let n = val().replace(/\.json$/i, '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').trim().replace(/^\.+/, '');
     if(!n) n = def;
-    if(back) back(); else closeForm();
+    closeForm();
     exportBackup(n + '.json');
   };
-  document.getElementById('fmCancel').onclick = () => { if(back) back(); else closeForm(); };
-  fmBack = back || null;
+  document.getElementById('fmCancel').onclick = closeForm;
   document.getElementById('fmOk').onclick = go;
   inp.addEventListener('keydown', e => { if(e.key === 'Enter' && !isIME(e)){ e.preventDefault(); go(); } });
   setTimeout(() => { if(!fmBox.contains(document.activeElement) || document.activeElement === inp){ inp.focus(); placeEnd(); } }, 60);
@@ -8054,16 +8070,13 @@ function importBackup(data){
       order = order.filter(i => i < BASE_N);              // your old cards are gone; the new ones are appended
       if(!active.size) LEVELS.forEach(l => active.add(l[0]));
       applyCustomChange();                                 // rebuilds the bar, the list and the bookmark, saves everything
-      window.scrollTo(0, 0);
+      window.scrollTo(0, 0); pgDraw();
       toast(tx('Imported {0}, {1}', plural(nG, 'group'), plural(nC, 'card')) + (skipped ? tx(' ({0} skipped)', plural(skipped, 'card')) : ''));
     });
 }
 const importFile = document.getElementById('importFile');
-// ---- settings: theme, voice, export, import in one dialog ----
-// each choice is kept right away; Voice and Export open their own page with Cancel
-// Settings: every choice takes effect at once, so you see / hear it; Save keeps them, Cancel (or ✕, Esc, tapping outside)
-// puts back what was there when Settings opened. Voice opens its own page and comes back with the voice picked.
-// Export and Import are actions, not settings: they happen at once.
+// ---- settings: a page of its own (the bar at the bottom). Every choice takes effect, and is kept, at once;
+// Voice and Export open a dialog over it ----
 const curSettings = () => ({lang: LANG, fs: FS_ON, sound: SOUND_ON, voice: chosenVoice || '', py: PY_MODE, font: HZ_FONT});
 function applySettings(v){                               // each one only if it differs from now
   if(FS_OK && v.fs !== FS_ON) setFullscreen(v.fs);       // inside a tap, so the browser allows it
@@ -8073,15 +8086,13 @@ function applySettings(v){                               // each one only if it 
   if(v.font !== HZ_FONT) setHzFont(v.font);
   if(v.lang !== LANG) setLang(v.lang);
 }
-function openSettings(orig){
-  if(!orig || orig.lang == null) orig = curSettings();   // as when Settings opened (kept through Voice / Export and back)
+function drawSettings(){
   const d = curSettings();
   const go = (id, text) => `<div class="seg"><button type="button" id="${id}" class="st-go"><span class="st-txt">${esc(text)}</span><span class="st-chev" aria-hidden="true">›</span></button></div>`;
   const seg = (id, val, opts) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${v === val ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   const onOff = v => v ? 'on' : 'off';
-  openForm(`
-    <div class="fm-title">${tx('Settings')}</div>
-    <div class="fm-sub">${tx('Change how the app looks and sounds.')}</div>
+  pgBox.innerHTML = `
+    <div class="xm-head"><b>${tx('Settings')}</b><span>${tx('Change how the app looks and sounds.')}</span></div>
     <div class="qs-row"><div class="qs-label">${tx('Language')}</div>${seg('stLang', d.lang, [['en', 'English'], ['id', 'Indonesia']])}</div>
     ${FS_OK ? `<div class="qs-row"><div class="qs-label">${tx('Fullscreen')}</div>${seg('stFs', onOff(d.fs), [['on', tx('On')], ['off', tx('Off')]])}</div>` : ''}
     ${HAS_TTS ? `<div class="qs-row"><div class="qs-label">${tx('Sound')}</div>${seg('stSound', onOff(d.sound), [['on', tx('On')], ['off', tx('Off')]])}</div>` : ''}
@@ -8089,32 +8100,24 @@ function openSettings(orig){
     <div class="qs-row"><div class="qs-label">${tx('Pinyin tones')}</div>${seg('stPy', d.py, [['spoken', tx('As spoken')], ['dict', tx('Dictionary')]])}</div>
     <div class="qs-row"><div class="qs-label">${tx('Hanzi font')}</div>${seg('stFont', d.font, [['hei', '黑體'], ['kai', '楷體']])}</div>
     <div class="qs-row"><div class="qs-label">${tx('Backup')}</div><div class="seg">
-      <button type="button" id="stExport">${tx('Export')}</button><button type="button" id="stImport">${tx('Import')}</button></div></div>
-    <div class="fm-actions">
-      <button type="button" class="cf-btn" id="fmCancel">${tx('Cancel')}</button>
-      <button type="button" class="cf-btn cf-yes" id="fmOk" data-st="1">${tx('Save')}</button>
-    </div>`);
+      <button type="button" id="stExport">${tx('Export')}</button><button type="button" id="stImport">${tx('Import')}</button></div></div>`;
   const pick = (id, f, redraw) => document.getElementById(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
     f(b.dataset.v); applySettings(d);
-    if(redraw) openSettings(orig);                       // Language: the dialog in that language; Sound: shows / hides the Voice row
+    if(redraw) drawSettings();                           // Sound: shows / hides the Voice row (Language: drawn again by setLang)
     else document.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b));
   });
-  pick('stLang', v => { d.lang = v; }, true);
+  pick('stLang', v => { d.lang = v; });
   if(FS_OK) pick('stFs', v => { d.fs = v === 'on'; });
   if(HAS_TTS) pick('stSound', v => { d.sound = v === 'on'; }, true);
   pick('stPy', v => { d.py = v; });
   pick('stFont', v => { d.font = v; });
   { const h = document.querySelector('#stFont [data-v="hei"]'); if(h) h.style.fontFamily = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'; }   // each name in its own font
   hzKaiLoad().then(() => { const k = document.querySelector('#stFont [data-v="kai"]'); if(k) k.style.fontFamily = '"TOCFL Kai","Noto Sans TC",sans-serif'; });
-  if(HAS_TTS && d.sound) document.getElementById('stVoice').onclick = () => { stopSpeech(); openVoicePicker(v => { d.voice = v; applySettings(d); openSettings(orig); }, d.voice); };
-  document.getElementById('stExport').onclick = () => openExportDialog(() => openSettings(orig));
-  const undo = () => { closeForm(); applySettings(orig); };
-  document.getElementById('stImport').onclick = () => { undo(); importFile.value = ''; importFile.click(); };
-  document.getElementById('fmCancel').onclick = fmBack = undo;   // Cancel, ✕, Esc, tapping outside
-  document.getElementById('fmOk').onclick = closeForm;           // already in effect: Save keeps it
+  if(HAS_TTS && d.sound) document.getElementById('stVoice').onclick = () => { stopSpeech(); openVoicePicker(v => { d.voice = v; applySettings(d); closeForm(); }, d.voice); };
+  document.getElementById('stExport').onclick = () => openExportDialog();
+  document.getElementById('stImport').onclick = () => { importFile.value = ''; importFile.click(); };
 }
-document.getElementById('settingsBtn').addEventListener('click', () => openSettings());
 // ---- fullscreen: only the setting decides. On: full screen now; leaving it any other way (Esc, back gesture, browser
 // button) keeps it On, and the next tap anywhere goes full screen again; opened again / reloaded, the last choice is kept
 // (first tap). Off: leaves full screen. The browser's own full screen (F11 / its menu) is left alone and changes nothing.
@@ -8148,7 +8151,7 @@ if(FS_OK){
   // On but not full screen (left in any way, or the page opened again): the next tap / key goes full screen again
   const again = e => {
     if(!FS_ON || inFullscreen() || (e.type === 'keydown' && e.key === 'Escape')) return;
-    if(e.target && e.target.closest && e.target.closest('#stFs, #fmOk[data-st]')) return;   // the Settings choice decides (On / Off, then Save)
+    if(e.target && e.target.closest && e.target.closest('#stFs')) return;   // the Settings choice decides (On / Off)
     setFullscreen(true);
   };
   ['pointerup', 'keydown'].forEach(ev => document.addEventListener(ev, again, true));
@@ -8191,6 +8194,7 @@ function setLang(l){
   updateBookmarkUI();
   if(peekR && peekOn) showPeek(peekR);
   if(examEl.classList.contains('on')) xmRender();
+  pgDraw();
 }
 applyLangStatic();
 importFile.addEventListener('change', () => {
@@ -8601,7 +8605,7 @@ function closeLearn(){ lnSettle(false); }
 // may a swipe start now? Not over a dialog, a card's details, the TOCFL test, the quiz, or a text box (a lesson: yes, it goes with Learn)
 function lnCanSwipe(t){
   // the timed TOCFL test: no swiping off (its practice and results: yes, they go with the panel)
-  if((xmRun.classList.contains('on') && XR && XR.sim && !XR.done) || document.querySelector('.confirm-overlay.on, #peek.on, #formOverlay.on')) return false;
+  if(pgNow || (xmRun.classList.contains('on') && XR && XR.sim && !XR.done) || document.querySelector('.confirm-overlay.on, #peek.on, #formOverlay.on')) return false;
   const fv = document.getElementById('phFullView'); if(fv && fv.offsetParent) return false;
   return !(t && t.closest && t.closest('input, textarea, [contenteditable], .ls-bank, .xr-table, .qz-wbox, .qz-wscrub'));
 }
@@ -8685,6 +8689,7 @@ lnWrap.addEventListener('keydown', e => {   // a unit's header from the keyboard
   if(uh){ e.preventDefault(); lnToggleUnit(uh); }
 });
 document.addEventListener('keydown', e => {
+  if(pgNow) return;   // the report or the settings on top: what is under them stays
   if(e.key === 'Escape' && examEl.classList.contains('on') && !xmRun.classList.contains('on') && !fmOverlay.classList.contains('on') && !cfOverlay.classList.contains('on')){ closeExam(); return; }
   if(e.key === 'Escape' && learnEl.classList.contains('on') && !lessonEl.classList.contains('on') && !fmOverlay.classList.contains('on') && !cfOverlay.classList.contains('on') && !peekOn) closeLearn(document.getElementById('lnClose'));
 });
@@ -9748,14 +9753,17 @@ function closeExam(){ xmSettle(false); }
 // the bar at the bottom: a mode opens at once (a swipe slides to it); the one open now, tapped again, goes back to its top
 const tabsEl = document.getElementById('tabs');
 function tabsNow(){
-  const now = learnEl.classList.contains('on') ? 'l' : examEl.classList.contains('on') ? 'x' : 'c';
+  const under = learnEl.classList.contains('on') ? 'l' : examEl.classList.contains('on') ? 'x' : 'c', now = pgNow || under;
   tabsEl.querySelectorAll('[data-t]').forEach(b => { if(b.dataset.t === now) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  return now;
+  return under;
 }
 function tabGo(to){
-  const now = tabsNow();
-  if(to === now){ (to === 'l' ? learnEl : to === 'x' ? examEl : window).scrollTo({top: 0, behavior: 'smooth'}); return; }
+  if(to === pgNow){ pgEl.scrollTo({top: 0, behavior: 'smooth'}); return; }
   if(document.activeElement) document.activeElement.blur();   // the search box's keyboard goes
+  if(to === 'r' || to === 's'){ pgSet(to); return; }
+  const now = tabsNow(), back = !!pgNow;
+  if(back) pgSet('');
+  if(to === now){ if(!back) (to === 'l' ? learnEl : to === 'x' ? examEl : window).scrollTo({top: 0, behavior: 'smooth'}); else if(to === 'l'){ lnRender(); lnTlFit(); lnTlSpot(); } return; }   // (the language may have changed meanwhile)
   if(now === 'l'){ lnSettle(false); clearTimeout(lnAnimT); lnSetPos(0); }
   if(now === 'x'){ xmSettle(false); clearTimeout(xmAnimT); xmSetPos(0); }
   if(to === 'l'){ lnShow(); lnSettle(true); clearTimeout(lnAnimT); lnSetPos(1); lnStill(learnEl); }
@@ -10567,13 +10575,13 @@ function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classLi
 function lsBearSet(m, who, say){
   if(LS && LS.medalHold && m !== 'talk') m = 'idle';   // a new medal on screen: the bear waits
   lsBody.querySelectorAll('.ls-bear').forEach((b, i) => {
-    if(who != null && i !== who) return;
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">    if(who != null && i !== who) return;
     if(b.dataset.m === 'talk' && m !== 'talk') lsHintLater(b);   // done talking: the 'tap me' note a while later (each time)
     b.dataset.m = m;
     const mc = b.querySelector('tocfl-mascot');
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">    if(mc && m === 'talk') mc.dataset.say = say || '';   // the words: the mouth moves to them
+    if(mc && m === 'talk') mc.dataset.say = say || '';   // the words: the mouth moves to them
     // the lesson's moods as poses; the end of a lesson, happy: celebrating
     if(mc){ const st = LS && LS.done && m === 'happy' ? LS.stars : 0; if(st >= 2){ mc.dataset.hops = 3; mc.dataset.fire = st >= 3 ? '1' : ''; } else { delete mc.dataset.hops; delete mc.dataset.fire; } }   // at the end: 2 stars, three hops; 3 stars, the third on fire
     if(mc) mc.setAttribute('pose', m === 'talk' ? 'talking' : m === 'happy' ? (LS && LS.done && LS.stars === 1 ? 'waving' : lsCheer() ? 'celebrating' : 'happy') : m === 'sad' ? 'sad' : 'idle');   // one star: a wave
