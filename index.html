@@ -23,7 +23,7 @@
     padding-top:env(safe-area-inset-top,0px);   /* (the room at the bottom: in the body, with the bar's) */
   }
   html{ scroll-padding-top:env(safe-area-inset-top,0px); background:var(--bg); }
-  @media (display-mode:standalone){ html{ overscroll-behavior-y:none; } }   /* installed: no bouncing past the ends (in a browser it stays: pulling down reloads) */
+  @media (display-mode:standalone){ html{ overscroll-behavior-y:contain; } }   /* installed: the cards give at the ends like the other pages, but pulling down does not reload (in a browser it does) */
   /* a dialog open: the page's own colour (shown by Safari in its bar at the bottom, where no layer reaches) dims too, to the
      dialog's shade (.45 black over --bg) */
   html:has(.confirm-overlay.on, #peek.on){ background:#0f0e0d; }
