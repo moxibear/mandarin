@@ -574,7 +574,7 @@
   @media (prefers-reduced-motion:reduce){ #exam.anim, #xmRun.anim{ transition-duration:.01s; } }
   body.exam-on{ overflow:hidden; }
   .xm-wrap{ max-width:560px; margin:0 auto; padding:0 12px calc(12px + var(--tabs)); }
-  #xmWrap{ padding-top:calc(19px + env(safe-area-inset-top,0px)); } #xmWrap .xm-kind{ margin-top:0; }   /* the first row of every page: its middle 39px down */
+  #xmWrap{ padding-top:calc(19px + env(safe-area-inset-top,0px)); } #xmWrap .xm-kind{ margin:0 0 -1px; }   /* the first row of every page: its middle 39px down */
   .xm-head{ padding:calc(20px + env(safe-area-inset-top,0px)) 0 4px; }
   .xm-head{ position:relative; }
   .xm-head b{ display:block; font-size:1.45rem; line-height:38px; }
@@ -1284,7 +1284,7 @@
   .card.quiz-fixed .plaster{ display:block; }
   .card.quiz-wrong .face{ border-color:#d64545; box-shadow:inset 0 0 0 1px #d64545; }   /* wrong quiz answer: red border, front and back; gone when quiz mode is left */
   @media (max-width: 600px){
-    body{ padding:20px 12px calc(2px + var(--tabs)); }   /* 12 cards and the page buttons exactly fill the screen: nothing to scroll */
+    body{ padding:20px 12px calc(6px + var(--tabs)); } #grid{ margin-top:18px; }   /* 12 cards and the page buttons exactly fill the screen: nothing to scroll */
     .pager{ gap:4px; }
     .pager button{ min-width:28px; height:30px; padding:0 5px; font-size:.78rem; }
     .pager button.dots{ min-width:20px; padding:0; }
@@ -1298,7 +1298,7 @@
     .tools input{ flex:1 1 0; padding:8px 12px; }
     .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
     /* 4 rows and the page buttons fill the screen down to the bar, also with the browser's own bars */
-    .card{ height:124px; height:clamp(104px, calc((100svh - var(--tabs) - env(safe-area-inset-top,0px) - 158px) / 4), 172px); }
+    .card{ height:124px; height:clamp(104px, calc((100svh - var(--tabs) - env(safe-area-inset-top,0px) - 164px) / 4), 172px); }
     .face{ padding:6px 5px; }
     .back{ padding-bottom:34px; }
     .play{ height:26px; bottom:8px; }
