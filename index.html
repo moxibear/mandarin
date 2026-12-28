@@ -1415,7 +1415,7 @@
 <div class="tools action-row">
   <div class="quiz-score" id="quizScore" role="status" aria-live="polite" hidden></div>
   <div class="bar-n"><svg viewBox="4 4 16 16" aria-hidden="true"><path d="M10.92 12.31V13.18H4.78V15.06H10.92V17.52C10.92 17.75 10.82 17.82 10.49 17.82C10.16 17.82 8.9 17.82 7.9 17.79C8.23 18.31 8.62 19.21 8.76 19.8C10.13 19.8 11.18 19.77 11.96 19.47C12.78 19.17 13.03 18.63 13.03 17.57V15.06H19.22V13.18H13.03V12.92C14.43 12.11 15.74 11.03 16.71 10.03L15.39 9L14.93 9.1H7.6V10.94H12.93C12.31 11.45 11.6 11.96 10.92 12.31ZM10.41 4.79C10.64 5.11 10.85 5.5 11.03 5.88H4.84V9.68H6.79V7.75H17.06V9.68H19.11V5.88H13.39C13.16 5.36 12.78 4.7 12.39 4.2Z"/></svg><span id="countSub"></span></div>
-  <button type="button" class="dc" id="dcBtn" hidden></button>
+  <button type="button" class="dc" id="dcBtn"></button>
   <button id="quizBtn" title="Start quiz" aria-label="Start quiz"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></button>
   <button id="sortBtn" title="Sort" aria-label="Sort" data-tx-title="Sort"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 10.4 6 2.6l3.4 7.8M3.8 7.8h4.4M3 13.6h6l-6 7.8h6"/><path d="M17 2.6v18.8M12.8 17.2l4.2 4.2 4.2-4.2"/></svg></button>
   <button id="shuffleBtn" title="Shuffle" aria-label="Shuffle" data-tx-title="Shuffle"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
@@ -1786,7 +1786,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {
+const ID_TEXT = {"Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today!": "1 orang belajar hari ini!", "{0} people studied today!": "{0} orang belajar hari ini!",
@@ -9527,7 +9527,7 @@ function xmSetPos(p, anim){
   xmRun.style.transform = xmPos >= 1 ? '' : examEl.style.transform; xmRun.style.visibility = xmPos > 0 || anim ? '' : 'hidden';
 }
 // how many devices opened the app today (Taiwan's date), over the cards: a free counter (Abacus), each device added once a day.
-// Asked from a sealed frame, so the site's address is not sent along; only a number is taken back. No answer: nothing is shown
+// Asked from a sealed frame, so the site's address is not sent along; only a number is taken back. Until it is there: 0
 const DC_URL = 'https://abacus.jasoncameron.dev/', DC_NS = 'k7qz3vxm9t2w', DC_LS = 'tocfl-day-v1';
 let dcN = 0, dcAt = 0, dcDay = '', dcBusy = false;
 const dcToday = () => new Date(Date.now() + 288e5).toISOString().slice(0, 10);
@@ -9556,8 +9556,7 @@ async function dcLoad(){
 }
 function dcPaint(){
   const b = document.getElementById('dcBtn');
-  b.hidden = !dcN; if(!dcN) return;
-  const say = dcN === 1 ? tx('1 person studied today!') : tx('{0} people studied today!', dcN.toLocaleString('en-US'));
+  const say = !dcN ? tx('Counting…') : dcN === 1 ? tx('1 person studied today!') : tx('{0} people studied today!', dcN.toLocaleString('en-US'));
   b.innerHTML = `<svg viewBox="3.3 3.3 17.4 18.2" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.8 20.5c0-4.4 3.6-7.2 8.2-7.2s8.2 2.8 8.2 7.2c0 .6-.4 1-1 1H4.8c-.6 0-1-.4-1-1z"/></svg>${dcN > 9999 ? '9999+' : dcN}<span class="dc-b" aria-hidden="true">${esc(say)}</span>`;
   b.setAttribute('aria-label', say);
 }
@@ -9568,7 +9567,7 @@ document.addEventListener('click', e => {   // a tap: its words in a bubble, gon
   if(b.contains(e.target) && !b.classList.contains('on')){ b.classList.add('on'); dcT = setTimeout(() => b.classList.remove('on'), 3500); }
   else b.classList.remove('on');
 }, true);
-setTimeout(dcLoad, 2500);
+dcPaint(); setTimeout(dcLoad, 300);
 document.addEventListener('visibilitychange', () => { if(!document.hidden) dcLoad(); });
 function xmShowPanel(){ xmRender(); examEl.style.visibility = 'visible'; examEl.scrollTop = 0; }
 function xmSettle(open){
