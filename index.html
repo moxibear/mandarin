@@ -20,10 +20,10 @@
     /* report chart: one fixed colour per group (validated categorical palette, dark steps) */
     --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
     box-sizing:border-box;
-    padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:env(safe-area-inset-bottom,0px);
+    padding-top:env(safe-area-inset-top,0px);   /* (the room at the bottom: in the body, with the bar's) */
   }
   html{ scroll-padding-top:env(safe-area-inset-top,0px); background:var(--bg); }
+  @media (display-mode:standalone){ html{ overscroll-behavior-y:none; } }   /* installed: no bouncing past the ends (in a browser it stays: pulling down reloads) */
   /* a dialog open: the page's own colour (shown by Safari in its bar at the bottom, where no layer reaches) dims too, to the
      dialog's shade (.45 black over --bg) */
   html:has(.confirm-overlay.on, #peek.on){ background:#0f0e0d; }
@@ -33,9 +33,9 @@
   /* ...except inside text boxes (search, page number, dialog fields) */
   input, textarea, [contenteditable]{ -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; }
   body{
-    margin:0; min-height:100vh; background:var(--bg); color:var(--text);   /* the whole screen, even with few cards (under a dialog it is all one shade) */
+    margin:0; min-height:calc(100vh - env(safe-area-inset-top,0px)); min-height:calc(100dvh - env(safe-area-inset-top,0px)); background:var(--bg); color:var(--text);   /* the whole screen, even with few cards (under a dialog it is all one shade) */
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif;
-    padding:24px 14px calc(24px + var(--tabs));
+    padding:24px 14px calc(8px + var(--tabs));
   }
   /* Settings › Hanzi font: 楷書 (cwTeX Q Kai, like the 標楷體 of Taiwan's textbooks and test papers). It holds only hanzi and
      their punctuation, so the Latin letters and pinyin keep the usual font */
@@ -1276,7 +1276,7 @@
   .card.quiz-fixed .plaster{ display:block; }
   .card.quiz-wrong .face{ border-color:#d64545; box-shadow:inset 0 0 0 1px #d64545; }   /* wrong quiz answer: red border, front and back; gone when quiz mode is left */
   @media (max-width: 600px){
-    body{ padding:20px 10px calc(16px + var(--tabs)); }
+    body{ padding:20px 10px calc(2px + var(--tabs)); }   /* 12 cards and the page buttons exactly fill the screen: nothing to scroll */
     .pager{ gap:4px; }
     .pager button{ min-width:28px; height:30px; padding:0 5px; font-size:.78rem; }
     .pager button.dots{ min-width:20px; padding:0; }
@@ -1290,7 +1290,7 @@
     .tools input{ flex:1 1 0; padding:8px 12px; }
     .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
     /* 4 rows and the page buttons fill the screen down to the bar, also with the browser's own bars */
-    .card{ height:124px; height:clamp(104px, calc((100svh - var(--tabs) - env(safe-area-inset-top,0px) - 158px) / 4), 150px); }
+    .card{ height:124px; height:clamp(104px, calc((100svh - var(--tabs) - env(safe-area-inset-top,0px) - 158px) / 4), 172px); }
     .face{ padding:6px 5px; }
     .back{ padding-bottom:34px; }
     .play{ height:26px; bottom:8px; }
