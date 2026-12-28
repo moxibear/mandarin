@@ -201,16 +201,16 @@
   .quiz-score{ flex:none; display:flex; align-items:center; gap:4px; white-space:nowrap; }
   .quiz-score[hidden]{ display:none; }
   .bar-n svg.qs-o, .bar-n svg.qs-x{ fill:none; stroke:#1e9e5a; stroke-width:3.4; stroke-linecap:round; } .bar-n svg.qs-x{ stroke:#d64545; }
-  .tools.action-row .qs-end{ width:auto; height:27px; margin-left:7px; padding:0 9px; border-radius:999px; background:none; color:#d64545; font-size:.76rem; font-weight:700; }
+  .tools.action-row .qs-end{ width:auto; height:27px; margin-left:7px; padding:0 9px; border:1px solid var(--border); border-radius:999px; color:#d64545; font-size:.76rem; font-weight:700; }
   body.quiz-on .action-row > .bar-n, body.quiz-on .tools.action-row .dc, body.quiz-on .search-row{ display:none; }   /* (the arrow still opens the groups) */
   /* tool row: centred, the same gap between all buttons and around the dividers */
   .tools.action-row{ margin-top:16px; align-items:center; max-width:960px; flex-wrap:nowrap; gap:6px; }
   /* tool icons: one line style, coloured like the text (theme-aware), the same as the ☆ / ⓘ icons */
   .tb-ic{ width:20px; height:20px; display:block; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-  .bar-tools{ flex:none; margin-left:auto; display:flex; gap:5px; }   /* the buttons at the right, the numbers at the left */
+  .bar-tools{ flex:none; margin-left:auto; display:flex; padding:0 3px; background:var(--card-bg); border:1px solid var(--border); border-radius:13px; }   /* the buttons, in one box at the right; the numbers at the left */
   .tools.action-row button{
-    flex:none; width:38px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center;
-    background:var(--card-bg); color:var(--sub); border:1px solid var(--border); border-radius:11px; font-size:1rem; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent;
+    flex:none; width:37px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+    background:none; color:var(--sub); border:0; border-radius:10px; font-size:1rem; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent;
   }
   .tools.action-row button:active{ opacity:.6; }
   /* at the left: how many cards are on show, how many people studied today and your days in a row, like the numbers over Path. The middle of the digits (.36em over
@@ -1287,8 +1287,7 @@
     #levelBar button{ height:38px; padding:0 12px; font-size:.9rem; }
     #levelBar button.add-pill{ width:28px; padding:0; }
     .tools{ flex-wrap:nowrap; gap:6px; }
-    .tools.action-row{ gap:4px; } .tools.action-row .bar-tools button{ width:min(35px, 8.9vw); }
-    @media (max-width:350px){ .bar-tools{ gap:3px; } }
+    .tools.action-row{ gap:4px; } .tools.action-row .bar-tools button{ width:min(35px, 9.1vw); }
     body.quiz-on .tools.action-row .bar-tools button{ width:min(35px, 8.4vw); }   /* room for hundreds of answers and "End" on a narrow phone */
     .tools input{ flex:1 1 0; padding:8px 12px; }
     .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
