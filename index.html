@@ -198,34 +198,35 @@
   .tools input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); caret-color:var(--accent); }
   .tools input::selection{ background:var(--accent); color:#fff; }
   /* quiz mode: the score and "End" take the card count's place at the left, with a thin progress line under the row */
-  .quiz-score{ flex:1 1 auto; min-width:0; height:38px; padding-left:4px; display:flex; align-items:baseline; white-space:nowrap; font-size:1.15rem; font-weight:600; line-height:1.2; font-variant-numeric:tabular-nums; }
+  .quiz-score{ flex:1 1 auto; min-width:0; height:38px; padding-left:4px; display:flex; align-items:baseline; white-space:nowrap; font-size:1rem; font-weight:600; line-height:1.2; font-variant-numeric:tabular-nums; }
   .quiz-score::before{ content:''; flex:none; width:0; height:calc(19px + .36em); }   /* the middle of the digits at the middle of the row (as in .bar-n) */
   .quiz-score[hidden]{ display:none; }
-  .quiz-score .qs-main{ display:flex; gap:7px; }
+  .quiz-score .qs-main{ display:flex; gap:5px; }
   .quiz-score .qs-o{ color:#1e9e5a; font-weight:800; }
   .quiz-score .qs-x{ color:#d64545; font-weight:800; }
-  .tools.action-row .qs-end{ align-self:center; width:auto; height:28px; margin-left:12px; padding:0 12px; border-radius:999px; border:1px solid var(--border); color:#d64545; font-size:.8rem; font-weight:700; }
-  .quiz-score.long{ font-size:.9rem; } .quiz-score.long .qs-main{ gap:4px; } .tools.action-row .long .qs-end{ margin-left:7px; padding:0 8px; font-size:.74rem; }   /* hundreds of answers: room for them on a narrow phone */
+  .tools.action-row .qs-end{ align-self:center; width:auto; height:27px; margin-left:9px; padding:0 9px; border-radius:999px; background:none; color:#d64545; font-size:.76rem; font-weight:700; }
+  .quiz-score.long{ font-size:.82rem; } .quiz-score.long .qs-main{ gap:3px; } .tools.action-row .long .qs-end{ margin-left:6px; padding:0 7px; font-size:.7rem; }   /* hundreds of answers: room for them on a narrow phone */
   .qs-bar{ position:absolute; left:0; right:0; bottom:-6px; height:3px; border-radius:2px; background:var(--border); overflow:hidden; }
   .qs-bar i{ display:block; height:100%; background:var(--accent); border-radius:2px; transition:width .3s; }
   body.quiz-on .tools.action-row{ position:relative; }
-  body.quiz-on .bar-n, body.quiz-on #barBtn, body.quiz-on #levelBar, body.quiz-on .search-row{ display:none !important; }   /* no changing groups in the middle of a quiz */
+  body.quiz-on .bar-n, body.quiz-on .tools.action-row .dc, body.quiz-on .search-row{ display:none; }   /* (the arrow still opens the groups) */
   /* tool row: centred, the same gap between all buttons and around the dividers */
-  .tools.action-row{ margin-top:16px; align-items:center; max-width:960px; flex-wrap:nowrap; justify-content:flex-end; gap:2px; }
+  .tools.action-row{ margin-top:16px; align-items:center; max-width:960px; flex-wrap:nowrap; gap:6px; }
   /* tool icons: one line style, coloured like the text (theme-aware), the same as the ☆ / ⓘ icons */
   .tb-ic{ width:20px; height:20px; display:block; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
   .tools.action-row button{
-    flex:none; width:40px; height:38px; padding:0; display:inline-flex; align-items:center; justify-content:center;
-    background:none; color:var(--sub); border:0; border-radius:10px; font-size:1rem; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent;
+    flex:none; width:38px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+    background:var(--card-bg); color:var(--sub); border:1px solid var(--border); border-radius:11px; font-size:1rem; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent;
   }
+  #quizBtn{ margin-left:auto; }   /* the buttons at the right, the numbers at the left */
   .tools.action-row button:active{ opacity:.6; }
-  /* at the left: how many cards are on show, like the numbers over Path. The middle of the digits (.36em over their line) is at the middle of
-     the row, whatever the font: the strut puts the line there, the icon goes round it */
-  .bar-n{ flex:none; margin-right:auto; height:38px; padding-left:4px; display:flex; align-items:baseline; gap:5px; color:var(--sub); font-size:.85rem; line-height:1.3; font-variant-numeric:tabular-nums; }
-  .bar-n::before{ content:''; flex:none; width:0; height:calc(19px + .36em); margin-right:-5px; }
-  .bar-cards{ flex:none; width:14px; height:14px; fill:var(--accent); transform:translateY(calc(7px - .36em)); }   /* 字 (Noto Sans TC, drawn), as large as the star over Path */
+  /* at the left: how many cards are on show, and how many people studied today, like the numbers over Path. The middle of the digits (.36em over
+     their line) is at the middle of the row, whatever the font: the strut puts the line there, the icon goes round it */
+  .bar-n, .tools.action-row .dc{ flex:none; position:relative; width:auto; height:38px; padding:0 0 0 4px; display:flex; align-items:baseline; justify-content:flex-start; gap:5px; border:0; background:none; color:var(--sub); font-size:.85rem; font-weight:400; line-height:1.3; font-variant-numeric:tabular-nums; }
+  .bar-n::before, .dc::before{ content:''; flex:none; width:0; height:calc(19px + .36em); margin-right:-5px; }
+  .bar-n svg, .dc svg{ flex:none; width:14px; height:14px; fill:var(--accent); transform:translateY(calc(7px - .36em)); }   /* 字 (Noto Sans TC, drawn) and a person, as large as the star over Path */
   .tools.action-row button[hidden]{ display:none; }
-  .tools.action-row button.on{ color:var(--accent); }   /* what is on now: a quiz, sorted or shuffled, every card open */
+  .tools.action-row button.on:not(.dc){ color:var(--accent); }   /* what is on now: a quiz, sorted or shuffled, every card open */
   body:not(.bar-on) .search-row{ display:none; }   /* the search box opens with the groups (the arrow) */
   .tools.search-row{ max-width:960px; margin-top:12px; }
   .tools.action-row{ margin-top:0; }
@@ -573,16 +574,13 @@
   @media (prefers-reduced-motion:reduce){ #exam.anim, #xmRun.anim{ transition-duration:.01s; } }
   body.exam-on{ overflow:hidden; }
   .xm-wrap{ max-width:560px; margin:0 auto; padding:0 16px calc(24px + var(--tabs)); }
+  #xmWrap{ padding-top:calc(18px + env(safe-area-inset-top,0px)); }
   .xm-head{ padding:calc(18px + env(safe-area-inset-top,0px)) 0 4px; }
   .xm-head{ position:relative; }
   .xm-head b{ display:block; font-size:1.45rem; }
-  .xm-head:has(.dc:not([hidden])) b{ padding-right:68px; }
-  .dc{ position:absolute; right:4px; top:calc(17px + env(safe-area-inset-top,0px)); padding:8px; display:flex; align-items:center; gap:5px; border:0; background:none; font:inherit; font-size:.92rem; line-height:20px; font-weight:600; color:var(--text); text-shadow:0 0 6px rgba(255,255,255,.75),0 0 14px rgba(255,255,255,.45); cursor:pointer; -webkit-tap-highlight-color:transparent; }   /* level with the title's hanzi; the figure as tall as they are, the number a little less, on its middle */
-  .dc[hidden]{ display:none; }
-  .dc svg{ flex:none; width:12px; height:12.6px; fill:var(--sub); }
-  .xm-head .dc-b{ position:absolute; right:-4px; top:calc(100% + 2px); z-index:5; padding:9px 13px; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:.88rem; font-weight:500; text-shadow:none; white-space:nowrap; text-align:left; line-height:1.4; box-shadow:0 6px 20px rgba(0,0,0,.35); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .15s, transform .15s, visibility .15s; }
+  .dc-b{ position:absolute; left:-24px; top:calc(100% + 2px); z-index:5; padding:9px 13px; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:.88rem; font-weight:500; white-space:nowrap; text-align:left; line-height:1.4; box-shadow:0 6px 20px rgba(0,0,0,.35); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .15s, transform .15s, visibility .15s; }
   .dc.on .dc-b{ opacity:1; visibility:visible; transform:none; }
-  .dc::after{ content:''; position:absolute; left:calc(50% - 6px); top:calc(100% - 4px); z-index:6; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); opacity:0; transition:opacity .15s; }   /* the bubble's arrow, under the middle of the count whatever its width */
+  .dc::after{ content:''; position:absolute; left:calc(50% - 4px); top:calc(100% - 4px); z-index:6; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); opacity:0; transition:opacity .15s; }   /* the bubble's arrow, under the middle of the count whatever its width */
   .dc.on::after{ opacity:1; }
   .xm-head span{ color:var(--sub); font-size:.85rem; }
   .xm-sec{ margin:18px 0 0; padding:14px; border-radius:16px; background:var(--card-bg); border:1px solid var(--border); }
@@ -1293,7 +1291,8 @@
     #levelBar button{ height:38px; padding:0 12px; font-size:.9rem; }
     #levelBar button.add-pill{ width:28px; padding:0; }
     .tools{ flex-wrap:nowrap; gap:6px; }
-    .tools.action-row{ gap:1px; } .tools.action-row button{ width:37px; }
+    .tools.action-row{ gap:5px; } .tools.action-row button{ width:35px; }
+    body.quiz-on .tools.action-row{ gap:4px; } body.quiz-on .tools.action-row > button{ width:min(35px, 8.9vw); }   /* the score needs more room on a narrow phone */
     .tools input{ flex:1 1 0; padding:8px 12px; }
     .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
     /* 4 rows and the page buttons fill the screen down to the bar, also with the browser's own bars */
@@ -1415,7 +1414,8 @@
 
 <div class="tools action-row">
   <div class="quiz-score" id="quizScore" role="status" aria-live="polite" hidden></div>
-  <div class="bar-n"><svg class="bar-cards" viewBox="4 4 16 16" aria-hidden="true"><path d="M10.92 12.31V13.18H4.78V15.06H10.92V17.52C10.92 17.75 10.82 17.82 10.49 17.82C10.16 17.82 8.9 17.82 7.9 17.79C8.23 18.31 8.62 19.21 8.76 19.8C10.13 19.8 11.18 19.77 11.96 19.47C12.78 19.17 13.03 18.63 13.03 17.57V15.06H19.22V13.18H13.03V12.92C14.43 12.11 15.74 11.03 16.71 10.03L15.39 9L14.93 9.1H7.6V10.94H12.93C12.31 11.45 11.6 11.96 10.92 12.31ZM10.41 4.79C10.64 5.11 10.85 5.5 11.03 5.88H4.84V9.68H6.79V7.75H17.06V9.68H19.11V5.88H13.39C13.16 5.36 12.78 4.7 12.39 4.2Z"/></svg><span id="countSub"></span></div>
+  <div class="bar-n"><svg viewBox="4 4 16 16" aria-hidden="true"><path d="M10.92 12.31V13.18H4.78V15.06H10.92V17.52C10.92 17.75 10.82 17.82 10.49 17.82C10.16 17.82 8.9 17.82 7.9 17.79C8.23 18.31 8.62 19.21 8.76 19.8C10.13 19.8 11.18 19.77 11.96 19.47C12.78 19.17 13.03 18.63 13.03 17.57V15.06H19.22V13.18H13.03V12.92C14.43 12.11 15.74 11.03 16.71 10.03L15.39 9L14.93 9.1H7.6V10.94H12.93C12.31 11.45 11.6 11.96 10.92 12.31ZM10.41 4.79C10.64 5.11 10.85 5.5 11.03 5.88H4.84V9.68H6.79V7.75H17.06V9.68H19.11V5.88H13.39C13.16 5.36 12.78 4.7 12.39 4.2Z"/></svg><span id="countSub"></span></div>
+  <button type="button" class="dc" id="dcBtn" hidden></button>
   <button id="quizBtn" title="Start quiz" aria-label="Start quiz"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></button>
   <button id="sortBtn" title="Sort" aria-label="Sort" data-tx-title="Sort"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 10.4 6 2.6l3.4 7.8M3.8 7.8h4.4M3 13.6h6l-6 7.8h6"/><path d="M17 2.6v18.8M12.8 17.2l4.2 4.2 4.2-4.2"/></svg></button>
   <button id="shuffleBtn" title="Shuffle" aria-label="Shuffle" data-tx-title="Shuffle"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
@@ -2534,6 +2534,16 @@ const CHECK_ICON = '<span class="gp-check" aria-hidden="true"><svg viewBox="0 0 
 // line icons (star, info) share one look: same 24-unit box, same stroke on screen at every size
 const STAR_PATH = 'M12 2.8l2.75 5.9 6.45.75-4.78 4.4 1.27 6.38L12 17.05l-5.69 3.18 1.27-6.38-4.78-4.4 6.45-.75z';
 const starIcon = size => `<svg class="ln" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="${STAR_PATH}" transform="translate(12 3.2) scale(1.0098) translate(-12 -2.8)"/></svg>`;
+// the small numbers on the level / group buttons: all their cards, or in an "often wrong" quiz just those
+function syncBarCounts(){
+  const only = quizMode && quizOnly, n = {};
+  if(only){
+    D.forEach(r => { const k = keyOf(r); if(!quizOnly.has(k)) return;
+      if(!isCustomLv(r[4])) n[r[4]] = (n[r[4]] || 0) + 1;
+      (GROUPS_OF.get(k) || []).forEach(g => { n[g] = (n[g] || 0) + 1; }); });
+  }
+  document.querySelectorAll('#levelBar button[data-l] .cnt').forEach(el => { const c = el.parentNode.dataset.l; el.textContent = only ? (n[c] || 0) : (C[c] || 0); });
+}
 function syncAll(){ document.getElementById('allBtn').classList.toggle('active', active.size === LEVELS.length); }
 
 let pressTimer = null, sx = 0, sy = 0, peekOn = false, peekHeld = false, suppressUntil = 0;
@@ -3253,11 +3263,11 @@ const GP = [
   [6, 'V + 成 + …', 0, 'V sampai menjadi … (分成兩半 = dibagi jadi dua; 翻譯成中文 = diterjemahkan ke bahasa Mandarin)', 'V into … (分成兩半 = split in two; 翻譯成中文 = translate into Chinese)',
     t => { const V = /^(分|做|變|圍|演變|翻譯|譯|換|寫|看|當|切|改|折|剪|染|畫|拍|排|捏|磨|煮|燒|凍|結|縮|長|想|說|讀|念|聽|弄|搞|打|拆|併|編|堆|疊|捲|摺|亂|曬|發展|轉變|轉換|改編|改造|培養|訓練|塑造|打造|設計|規劃|加工|製|裝|扮|裝扮|化|融|凝|組合|拼|湊|擠|壓|揉|搓|剁|撕|摔|砍|劈|劃)$/; return t.some((w, i) => i + 1 < t.length && (w === '成' && i > 0 && V.test(t[i - 1]) || w.length >= 2 && w.endsWith('成') && V.test(w.slice(0, -1)))); }],
   [6, '每 + satuan + …', '每 + unit + …', 'setiap … (每個人 = setiap orang; 每十分鐘 = tiap sepuluh menit)', 'every … (每個人 = everyone; 每十分鐘 = every ten minutes)',
-    t => t.some((w, i) => /^(每|每個|每次|每人|每當|每逢|每一|每隔)$/.test(w) && i + 1 < t.length)],
-  [6, 'S + 很 + V (perasaan)', 'S + 很 + V (feeling)', 'kata derajat + kata kerja perasaan / sikap: sangat … (很喜歡 = suka sekali, 很怕 = takut sekali)', 'degree word + a feeling / attitude verb: … very much (很喜歡 = like a lot, 很怕 = be very afraid of)',
 </script>
 <script>__ldp(68)</script>
-<script type="text/plain" class="appSrc">    t => t.some((w, i) => /^(很|非常|最|太|真|好|特別|十分|挺|比較|更|蠻|滿|相當|超級|萬分)$/.test(w) && i + 1 < t.length && /^(喜歡|愛|想|討厭|怕|希望|擔心|了解|同意|注意|需要|習慣|像|適合|相信|關心|感謝|羨慕|佩服|欣賞|尊重|重視|後悔|懂|懂得|在乎|照顧|支持|想念|思念|懷念|享受|期待|害怕|在意|講究|珍惜|同情|感激|疼|疼愛|喜愛|熱愛|痛恨|恨|嫉妒|崇拜|敬佩|依賴|信任|看重|愛惜|捨不得|受不了|受歡迎|受)$/.test(t[i + 1]) && !(w === '好' && /^(習慣|像|注意|受|需要|照顧|支持)$/.test(t[i + 1])) && !(w === '太' && t[i - 1] === '不') && !(w === '最' && t[i + 1] === '後'))],
+<script type="text/plain" class="appSrc">    t => t.some((w, i) => /^(每|每個|每次|每人|每當|每逢|每一|每隔)$/.test(w) && i + 1 < t.length)],
+  [6, 'S + 很 + V (perasaan)', 'S + 很 + V (feeling)', 'kata derajat + kata kerja perasaan / sikap: sangat … (很喜歡 = suka sekali, 很怕 = takut sekali)', 'degree word + a feeling / attitude verb: … very much (很喜歡 = like a lot, 很怕 = be very afraid of)',
+    t => t.some((w, i) => /^(很|非常|最|太|真|好|特別|十分|挺|比較|更|蠻|滿|相當|超級|萬分)$/.test(w) && i + 1 < t.length && /^(喜歡|愛|想|討厭|怕|希望|擔心|了解|同意|注意|需要|習慣|像|適合|相信|關心|感謝|羨慕|佩服|欣賞|尊重|重視|後悔|懂|懂得|在乎|照顧|支持|想念|思念|懷念|享受|期待|害怕|在意|講究|珍惜|同情|感激|疼|疼愛|喜愛|熱愛|痛恨|恨|嫉妒|崇拜|敬佩|依賴|信任|看重|愛惜|捨不得|受不了|受歡迎|受)$/.test(t[i + 1]) && !(w === '好' && /^(習慣|像|注意|受|需要|照顧|支持)$/.test(t[i + 1])) && !(w === '太' && t[i - 1] === '不') && !(w === '最' && t[i + 1] === '後'))],
   [6, '多 / 少 + V', 0, '多 + V = perbanyak V, 少 + V = kurangi V (多喝水 = banyak-banyak minum air)', '多 + V = V more, 少 + V = V less (多喝水 = drink more water)',
     t => t.some((w, i) => /^(多|少)$/.test(w) && i + 1 < t.length && !/^(很|太|好|這麼|那麼|不|最|更|比較|有|許|差不|非常|真|特別|挺|蠻|還|較|極|過|有點|一樣|越來越|愈來愈|得)$/.test(t[i - 1] || '') && (gpVerb(t[i + 1]) || /^(喝|吃|穿|帶|說|聽|看|讀|寫|練|練習|運動|休息|睡|走|動|問|想|買|用|加|放|做|學|笑|陪|花|存|賺|出去|出門|發問)$/.test(t[i + 1])) && !/^(了|的|久|少|大|遠|高|重|長|麼|到|努力|磨)$/.test(t[i + 1]) && !/^(人家|得|說得)$/.test(t[i - 1] || ''))],
   [6, 'V1 + 來 + V2', 0, '來 = untuk: V1 dilakukan supaya V2 (拍照來紀念 = memotret untuk kenang-kenangan)', '來 = in order to: do V1 to V2 (拍照來紀念 = take photos to remember it)',
@@ -5449,6 +5459,7 @@ function makeCard(r){
 
 function updateCountSub(){   // the row over the cards: how many are on show; in a quiz, its score
   document.getElementById('countSub').textContent = list.length;
+  syncBarCounts();
   const qs = document.getElementById('quizScore'); qs.hidden = !quizMode;
   if(quizMode){
     let right = 0, wrong = 0;
@@ -7921,7 +7932,7 @@ function drawSettings(){
     <div class="qs-row"><div class="qs-label">${tx('Hanzi font')}</div>${seg('stFont', d.font, [['hei', '黑體'], ['kai', '楷體']])}</div>
     <div class="qs-row"><div class="qs-label">${tx('Backup')}</div><div class="seg">
       <button type="button" id="stExport">${tx('Export')}</button><button type="button" id="stImport">${tx('Import')}</button></div></div>
-    <footer>TOCFL · ${a('https://cc-cedict.org/', 'CC-CEDICT')} (${a('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA')})<br>筆順 ${a('https://hanziwriter.org/', 'Hanzi Writer')} · 字形 ${a('https://github.com/skishore/makemeahanzi', 'Make Me a Hanzi')} (LGPL)</footer>`;
+    <footer>TOCFL (SC-TOP) · ${a('https://cc-cedict.org/', 'CC-CEDICT')} (${a('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA')})<br>筆順 ${a('https://hanziwriter.org/', 'Hanzi Writer')} · 字形 ${a('https://github.com/skishore/makemeahanzi', 'Make Me a Hanzi')} (LGPL)</footer>`;
   const pick = (id, f, redraw) => document.getElementById(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
     f(b.dataset.v); applySettings(d);
@@ -8019,7 +8030,7 @@ function setLang(l){
   refresh(true);
   if(peekR && peekOn) showPeek(peekR);
   if(examEl.classList.contains('on')) xmRender();
-  pgDraw();
+  dcPaint(); pgDraw();
 }
 applyLangStatic();
 importFile.addEventListener('change', () => {
@@ -8556,7 +8567,7 @@ const XM_SIM_N = 35, XM_SIM_MIN_N = 25, XL_ANS_S = 10;   // listening: no clock 
 let XM_KIND = 'r', XM_K = XM_KINDS.r, XM_DATA_K = XM_DATA, XM_LS = '', XM_RUN = '', XM_BOOKS = [], XM_SIM_BOOKS = [], XM_SIM_MIN = 60, XM_PART = {}, XM_ASK = {};
 // correct answers out of 50 → scaled score
 const XM_SCALE = [0, 10, 10, 10, 13, 16, 19, 21, 23, 25, 27, 29, 31, 32, 34, 35, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 58, 59, 60, 61, 62, 63, 64, 66, 68, 70, 71, 72, 73, 74, 76, 78, 79, 80];
-Object.assign(ID_TEXT, { "Mock tests from SC-TOP, with explanations": "Soal latihan resmi SC-TOP, lengkap dengan pembahasan", "Test simulation": "Simulasi ujian",
+Object.assign(ID_TEXT, { "Test simulation": "Simulasi ujian",
   "Practice with explanations": "Latihan dengan pembahasan",
   "Answer one question at a time; the explanation comes right after.": "Jawab satu per satu; pembahasan langsung muncul setelahnya.", "Vol. {0}": "Vol. {0}", "All parts": "Semua bagian", "Part {0}": "Bagian {0}",
   "Sentence → picture": "Kalimat → gambar", "Picture → sentence": "Gambar → kalimat", "Picture and gaps": "Gambar & isian", "Complete the paragraph": "Melengkapi paragraf", "Reading": "Bacaan", "Fill in the gaps": "Isian rumpang", "Reading comprehension": "Pemahaman bacaan",
@@ -8564,7 +8575,7 @@ Object.assign(ID_TEXT, { "Mock tests from SC-TOP, with explanations": "Soal lati
   "Correct!": "Benar!", "Not quite": "Kurang tepat", "Continue": "Lanjut", "Results": "Hasil", "Reading score (estimate)": "Skor membaca (perkiraan)", "Below Novice 1": "Belum mencapai Novice 1", "Passing scores: Novice 1 = {0}, Novice 2 = {1} (out of 80).": "Batas lulus: Novice 1 = {0}, Novice 2 = {1} (dari 80).", "What you heard": "Yang diperdengarkan",
   "No voice for Chinese on this device": "Tidak ada suara bahasa Mandarin di perangkat ini",
   "Download failed. Check your connection and try again.": "Download gagal. Cek koneksi lalu coba lagi.", "{0} files saved": "{0} file tersimpan", "Not enough space on this device": "Memori perangkat tidak cukup", "These are not the test’s audio files": "Ini bukan file audio tes", "Download": "Download", "All downloaded": "Semua sudah terunduh", "Choose files from this device": "Pilih file dari perangkat", "Manage": "Kelola", "Reading text": "Teks bacaan", "Character shape": "Bentuk hanzi", "No notes on this character yet": "Belum ada catatan untuk hanzi ini",  "Delete the question images?": "Hapus gambar soal?", "They are removed from this device. Tests can start again once they are downloaded.": "Gambar soal dihapus dari perangkat ini. Tes bisa dimulai lagi setelah diunduh ulang.", "Images not downloaded yet.": "Gambar soal belum diunduh.", "Images ready, {0}/{1} audio downloaded.": "Gambar soal siap, {0}/{1} audio terunduh.", "{0}/{1} audio downloaded.": "{0}/{1} audio terunduh.", "Question images": "Gambar soal", "Download all ({0})": "Download semua ({0})", "Downloading…": "Mengunduh…", "Test resources": "Bahan tes", "Ready, works offline.": "Siap, bisa dipakai offline.", "Question images, {0}.": "Gambar soal, {0}.", "Download the test resources first": "Unduh dulu bahan tesnya", "Delete the audio of {0}?": "Hapus audio {0}?", "It is removed from this device. You can download it again later.": "Audionya dihapus dari perangkat ini. Kamu bisa download lagi nanti.", "Kept on this device, works offline.": "Tersimpan di perangkat ini, bisa dipakai offline.",
-  "TOCFL mock test": "Latihan ujian TOCFL", "Listening score": "Skor mendengar", "Listening score (estimate)": "Skor mendengar (perkiraan)", "reading": "membaca", "listening": "mendengar",
+  "Listening score": "Skor mendengar", "Listening score (estimate)": "Skor mendengar (perkiraan)", "reading": "membaca", "listening": "mendengar",
   "On the scale of the TOCFL {0} CAT (0–700; {1}). An estimate from the mock tests, which go up to B2: close, not exact.": "Pakai skala TOCFL CAT {0} (0–700; {1}). Ini perkiraan dari soal latihan yang hanya sampai B2: mendekati, bukan pasti.",
   "Short dialogue": "Dialog pendek", "Picture description": "Deskripsi gambar", "Dialogue → picture": "Dialog → gambar", "Dialogue": "Dialog", "Monologue": "Monolog",
   "Which picture matches what you hear?": "Gambar mana yang sesuai dengan yang kamu dengar?", "Choose the right answer.": "Pilih jawaban yang benar.", "Choose the answer that fits the picture.": "Pilih jawaban yang sesuai dengan gambar.",
@@ -8747,15 +8758,13 @@ function xmRender(){
   const simH = rsReady(XM_KIND) ? sim : sim.replace(/data-(sim|resume)="1"/g, m => m + ' disabled');
   const LI = XM_KIND === 'l', sec = (h, b) => b ? `<div class="xm-bk-h">${h}</div>${b}` : '';
   const off = rsReady(XM_KIND) ? '' : ' disabled';   // no test until its resources are downloaded
-  xmWrap.innerHTML = `<div class="xm-head"><b>${tx('TOCFL mock test')} <span lang="zh-TW">模擬測驗</span></b><span>${tx('Mock tests from SC-TOP, with explanations')}</span><button type="button" class="dc" id="dcBtn" hidden></button></div>
-    <div class="seg xm-kind" role="tablist"><button type="button" role="tab" data-kind="r" class="${LI ? '' : 'on'}" aria-selected="${!LI}">${tx('Reading')} <span lang="zh-TW">閱讀</span></button><button type="button" role="tab" data-kind="l" class="${LI ? 'on' : ''}" aria-selected="${LI}">${tx('Listening')} <span lang="zh-TW">聽力</span></button></div>${LI ? xaCard() : rsCard('r')}
+  xmWrap.innerHTML = `<div class="seg xm-kind" role="tablist"><button type="button" role="tab" data-kind="r" class="${LI ? '' : 'on'}" aria-selected="${!LI}">${tx('Reading')} <span lang="zh-TW">閱讀</span></button><button type="button" role="tab" data-kind="l" class="${LI ? 'on' : ''}" aria-selected="${LI}">${tx('Listening')} <span lang="zh-TW">聽力</span></button></div>${LI ? xaCard() : rsCard('r')}
     <div class="xm-sec"><div class="xm-sh"><span class="xm-num">1</span><div><h3>${tx('Test simulation')}</h3><p>${tx('Like the real test: the explanations come at the end, with your score (0–700) and level.')}</p></div></div>
       <div class="xm-chips"><span>⏱ ${XM_KIND === 'l' ? tx('audio + {0} s', XL_ANS_S) : XM_SIM_MIN + ' ' + tx('min')}</span><span>${XM_SIM_N} ${tx('questions')}</span><span>Novice → B2</span></div>
       ${simH}${last ? `<div class="xm-last">${last.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div>
     <div class="xm-sec"><div class="xm-sh"><span class="xm-num">2</span><div><h3>${tx('Practice with explanations')}</h3><p>${tx('Pick a volume. Answer one question at a time; the explanation comes right after.')}</p></div></div>
       ${sec('NOVICE · N1–N2', books('N'))}${sec('BAND A · A1–A2', books('A'))}${sec('BAND B · B1–B2', books('B'))}</div>
     <div class="xm-note">TOCFL ${LI ? 'Listening' : 'Reading'} Mock Test · 國家華語測驗推動工作委員會 (SC-TOP)</div>`;
-  dcPaint();
 }
 xmWrap.addEventListener('click', e => {
   const kb = e.target.closest('[data-kind]');
@@ -9517,7 +9526,7 @@ function xmSetPos(p, anim){
   xmRun.classList.toggle('anim', !!anim);   // a practice open goes along with it
   xmRun.style.transform = xmPos >= 1 ? '' : examEl.style.transform; xmRun.style.visibility = xmPos > 0 || anim ? '' : 'hidden';
 }
-// how many devices opened the app today (Taiwan's date), by the TOCFL panel's title: a free counter (Abacus), each device added once a day.
+// how many devices opened the app today (Taiwan's date), over the cards: a free counter (Abacus), each device added once a day.
 // Asked from a sealed frame, so the site's address is not sent along; only a number is taken back. No answer: nothing is shown
 const DC_URL = 'https://abacus.jasoncameron.dev/', DC_NS = 'k7qz3vxm9t2w', DC_LS = 'tocfl-day-v1';
 let dcN = 0, dcAt = 0, dcDay = '', dcBusy = false;
@@ -9546,7 +9555,7 @@ async function dcLoad(){
   dcBusy = false; dcPaint();
 }
 function dcPaint(){
-  const b = document.getElementById('dcBtn'); if(!b) return;
+  const b = document.getElementById('dcBtn');
   b.hidden = !dcN; if(!dcN) return;
   const say = dcN === 1 ? tx('1 person studied today!') : tx('{0} people studied today!', dcN.toLocaleString('en-US'));
   b.innerHTML = `<svg viewBox="3.3 3.3 17.4 18.2" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.8 20.5c0-4.4 3.6-7.2 8.2-7.2s8.2 2.8 8.2 7.2c0 .6-.4 1-1 1H4.8c-.6 0-1-.4-1-1z"/></svg>${dcN > 9999 ? '9999+' : dcN}<span class="dc-b" aria-hidden="true">${esc(say)}</span>`;
@@ -9554,14 +9563,14 @@ function dcPaint(){
 }
 let dcT = 0;
 document.addEventListener('click', e => {   // a tap: its words in a bubble, gone by itself or with a tap anywhere
-  const b = document.getElementById('dcBtn'); if(!b) return;
+  const b = document.getElementById('dcBtn');
   clearTimeout(dcT);
   if(b.contains(e.target) && !b.classList.contains('on')){ b.classList.add('on'); dcT = setTimeout(() => b.classList.remove('on'), 3500); }
   else b.classList.remove('on');
 }, true);
 setTimeout(dcLoad, 2500);
 document.addEventListener('visibilitychange', () => { if(!document.hidden) dcLoad(); });
-function xmShowPanel(){ dcLoad(); xmRender(); examEl.style.visibility = 'visible'; examEl.scrollTop = 0; }
+function xmShowPanel(){ xmRender(); examEl.style.visibility = 'visible'; examEl.scrollTop = 0; }
 function xmSettle(open){
   clearTimeout(xmAnimT);
   xmSetPos(open ? 1 : 0, true);
@@ -9579,6 +9588,7 @@ function closeExam(){ xmSettle(false); }
 const tabsEl = document.getElementById('tabs');
 function tabsNow(){
   const under = learnEl.classList.contains('on') ? 'l' : examEl.classList.contains('on') ? 'x' : 'c', now = pgNow || under;
+  if(now === 'c') dcLoad();   // the people who studied today, over the cards: asked again, at most once a minute
   tabsEl.querySelectorAll('[data-t]').forEach(b => { if(b.dataset.t === now) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   return under;
 }
@@ -10400,14 +10410,14 @@ function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classLi
 function lsBearSet(m, who, say){
   if(LS && LS.medalHold && m !== 'talk') m = 'idle';   // a new medal on screen: the bear waits
   lsBody.querySelectorAll('.ls-bear').forEach((b, i) => {
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">    if(who != null && i !== who) return;
+    if(who != null && i !== who) return;
     if(b.dataset.m === 'talk' && m !== 'talk') lsHintLater(b);   // done talking: the 'tap me' note a while later (each time)
     b.dataset.m = m;
     const mc = b.querySelector('tocfl-mascot');
     if(mc && m === 'talk') mc.dataset.say = say || '';   // the words: the mouth moves to them
-    // the lesson's moods as poses; the end of a lesson, happy: celebrating
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">    // the lesson's moods as poses; the end of a lesson, happy: celebrating
     if(mc){ const st = LS && LS.done && m === 'happy' ? LS.stars : 0; if(st >= 2){ mc.dataset.hops = 3; mc.dataset.fire = st >= 3 ? '1' : ''; } else { delete mc.dataset.hops; delete mc.dataset.fire; } }   // at the end: 2 stars, three hops; 3 stars, the third on fire
     if(mc) mc.setAttribute('pose', m === 'talk' ? 'talking' : m === 'happy' ? (LS && LS.done && LS.stars === 1 ? 'waving' : lsCheer() ? 'celebrating' : 'happy') : m === 'sad' ? 'sad' : 'idle');   // one star: a wave
   });
