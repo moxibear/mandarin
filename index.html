@@ -42,8 +42,7 @@
   html.hz-kai body{ font-family:"TOCFL Kai","Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif; }
   button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
   button:focus:not(:focus-visible){ outline:none; }
-  #countSub{ flex:1 1 0; min-width:0; padding-left:4px; font-size:.95rem; color:var(--sub); white-space:nowrap; overflow:hidden; }   /* made smaller in code when it would not fit (a long quiz name) */
-  #countSub b{ color:var(--text); font-weight:600; }
+  #countSub{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.3; }
   .controls{ display:flex; justify-content:center; gap:8px; margin:10px 0; flex-wrap:wrap; }
   .controls button{
     background:var(--card-bg); border:1px solid var(--border); color:var(--text);
@@ -57,7 +56,7 @@
   #levelBar{ flex-wrap:wrap; gap:7px; max-width:780px; margin:10px auto 0; }
   /* ▾ at the right end of the tools shows / hides the groups (remembered); hidden, the tools are the first thing on the page */
   #levelBar.closed{ display:none !important; }
-  .bar-chev{ transition:transform .2s; }
+  .bar-chev{ flex:none; width:17px; height:17px; fill:none; stroke:var(--sub); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s; }
   #barBtn[aria-expanded="true"] .bar-chev{ transform:rotate(180deg); }
   #levelBar button{
     width:auto; height:38px; padding:0 14px; border-radius:999px; gap:5px; flex:none; max-width:none;   
@@ -231,6 +230,9 @@
     background:none; color:var(--sub); border:0; border-radius:10px; font-size:1rem; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent;
   }
   .tools.action-row button:active{ opacity:.6; }
+  /* at the left: the levels on show; a tap opens the groups and the search box */
+  .tools.action-row #barBtn{ flex:0 1 auto; min-width:0; width:auto; margin-right:auto; padding:0 6px 0 4px; gap:5px; justify-content:flex-start; color:var(--text); font-size:1.15rem; font-weight:700; }
+  body.quiz-on .tools.action-row #barBtn{ font-size:.98rem; }   /* the quiz's name is longer */
   .tools.action-row button[hidden]{ display:none; }
   .tools.action-row button.on{ color:var(--accent); }   /* what is on now: a quiz, sorted or shuffled, every card open */
   body:not(.bar-on):not(.quiz-on) .search-row{ display:none; }   /* the search box opens with the groups (the arrow); in a quiz its row shows the score */
@@ -1424,12 +1426,11 @@
 <script>(function(){ var l = document.getElementById("ldScreen"), r = document.getElementById("ldRing"), h = window.innerHeight; document.documentElement.classList.add("ld-on"); if(l && r && h > 200){ l.style.alignItems = "flex-start"; l.style.paddingBottom = "0"; r.style.marginTop = Math.round((h - (r.offsetHeight || 96)) / 2) + "px";   /* in the middle of the screen */ } })();</script>   <!-- the ring held where it starts: when the page behind is built and the browser's bars change the screen's height, it doesn't slide down --></div>
 
 <div class="tools action-row">
-  <span id="countSub"></span>
+  <button id="barBtn" title="Show search and groups" aria-expanded="false"><span id="countSub"></span><svg class="bar-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <button id="quizBtn" title="Start quiz" aria-label="Start quiz"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></button>
   <button id="sortBtn" title="Sort" aria-label="Sort" data-tx-title="Sort"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 10.4 6 2.6l3.4 7.8M3.8 7.8h4.4M3 13.6h6l-6 7.8h6"/><path d="M17 2.6v18.8M12.8 17.2l4.2 4.2 4.2-4.2"/></svg></button>
   <button id="shuffleBtn" title="Shuffle" aria-label="Shuffle" data-tx-title="Shuffle"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
   <button id="revealBtn" title="Reveal / hide all" aria-label="Reveal / hide all" data-tx-title="Reveal / hide all"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
-  <button id="barBtn" title="Show search and groups" aria-label="Show search and groups" aria-expanded="false"><svg class="tb-ic bar-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <input id="importFile" type="file" accept=".json,application/json" hidden>
 </div>
 
@@ -1796,7 +1797,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"cards": "kartu", "card": "kartu", 
+const ID_TEXT = {"1 word": "1 kata", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today!": "1 orang belajar hari ini!", "{0} people studied today!": "{0} orang belajar hari ini!",
@@ -3272,10 +3273,10 @@ const GP = [
     t => t.some((w, i) => w === '花' && i > 0 && i + 3 < t.length && (t[i + 1] === '了' || GP_NUM.test(t[i + 1]) || /^(很|好|不少|太|大|錢|時間|許多|那麼|這麼|多少|幾)$/.test(t[i + 1])) && !/^(朵|束|種|送|買|開|的|賞|澆|插|獻|一|些|這些|那些|這種|那種)$/.test(t[i - 1]) && !(t[i + 1] === '很' && t[i + 2] !== '多') && !(t[i + 1] === '好' && t[i + 2] !== '多') && t.slice(i + 2, i + 8).some(x => gpVerb(x)))],
   [6, 'V + 成 + …', 0, 'V sampai menjadi … (分成兩半 = dibagi jadi dua; 翻譯成中文 = diterjemahkan ke bahasa Mandarin)', 'V into … (分成兩半 = split in two; 翻譯成中文 = translate into Chinese)',
     t => { const V = /^(分|做|變|圍|演變|翻譯|譯|換|寫|看|當|切|改|折|剪|染|畫|拍|排|捏|磨|煮|燒|凍|結|縮|長|想|說|讀|念|聽|弄|搞|打|拆|併|編|堆|疊|捲|摺|亂|曬|發展|轉變|轉換|改編|改造|培養|訓練|塑造|打造|設計|規劃|加工|製|裝|扮|裝扮|化|融|凝|組合|拼|湊|擠|壓|揉|搓|剁|撕|摔|砍|劈|劃)$/; return t.some((w, i) => i + 1 < t.length && (w === '成' && i > 0 && V.test(t[i - 1]) || w.length >= 2 && w.endsWith('成') && V.test(w.slice(0, -1)))); }],
+  [6, '每 + satuan + …', '每 + unit + …', 'setiap … (每個人 = setiap orang; 每十分鐘 = tiap sepuluh menit)', 'every … (每個人 = everyone; 每十分鐘 = every ten minutes)',
 </script>
 <script>__ldp(68)</script>
-<script type="text/plain" class="appSrc">  [6, '每 + satuan + …', '每 + unit + …', 'setiap … (每個人 = setiap orang; 每十分鐘 = tiap sepuluh menit)', 'every … (每個人 = everyone; 每十分鐘 = every ten minutes)',
-    t => t.some((w, i) => /^(每|每個|每次|每人|每當|每逢|每一|每隔)$/.test(w) && i + 1 < t.length)],
+<script type="text/plain" class="appSrc">    t => t.some((w, i) => /^(每|每個|每次|每人|每當|每逢|每一|每隔)$/.test(w) && i + 1 < t.length)],
   [6, 'S + 很 + V (perasaan)', 'S + 很 + V (feeling)', 'kata derajat + kata kerja perasaan / sikap: sangat … (很喜歡 = suka sekali, 很怕 = takut sekali)', 'degree word + a feeling / attitude verb: … very much (很喜歡 = like a lot, 很怕 = be very afraid of)',
     t => t.some((w, i) => /^(很|非常|最|太|真|好|特別|十分|挺|比較|更|蠻|滿|相當|超級|萬分)$/.test(w) && i + 1 < t.length && /^(喜歡|愛|想|討厭|怕|希望|擔心|了解|同意|注意|需要|習慣|像|適合|相信|關心|感謝|羨慕|佩服|欣賞|尊重|重視|後悔|懂|懂得|在乎|照顧|支持|想念|思念|懷念|享受|期待|害怕|在意|講究|珍惜|同情|感激|疼|疼愛|喜愛|熱愛|痛恨|恨|嫉妒|崇拜|敬佩|依賴|信任|看重|愛惜|捨不得|受不了|受歡迎|受)$/.test(t[i + 1]) && !(w === '好' && /^(習慣|像|注意|受|需要|照顧|支持)$/.test(t[i + 1])) && !(w === '太' && t[i - 1] === '不') && !(w === '最' && t[i + 1] === '後'))],
   [6, '多 / 少 + V', 0, '多 + V = perbanyak V, 少 + V = kurangi V (多喝水 = banyak-banyak minum air)', '多 + V = V more, 少 + V = V less (多喝水 = drink more water)',
@@ -5483,16 +5484,18 @@ function alignScore(){
   const end = qs.querySelector('.qs-end');      // "End" sits level with the middle of the score digits
   if(end){ end.style.transform = ''; const e = end.getBoundingClientRect(); end.style.transform = `translateY(${(m.top + m.bottom) / 2 + t - (e.top + e.bottom) / 2}px)`; }   // m: before the score moved by t
 }
-// the count line always stays on one line: its font shrinks just enough to fit (down to 9px)
-function fitCountSub(){
-  const el = document.getElementById('countSub');
-  el.style.fontSize = '';
-  const max = parseFloat(getComputedStyle(el).fontSize);
-  if(el.scrollWidth > el.clientWidth) el.style.fontSize = Math.max(9, Math.floor(max * el.clientWidth / el.scrollWidth * 10) / 10) + 'px';
+// what the cards on show are: "N1", "N1–A2", "N1, B1–C1", your groups' names, "All"; while searching (or with nothing picked) how many
+function showing(){
+  const n = list.length;
+  if(quizMode){ const ks = quizKinds(); return quizOnly ? tx('Often wrong ({0})', n) : ks.length > 1 ? tx('Mixed ({0})', ks.length) : tx(QUIZ_Q[ks[0]] || QUIZ_Q.pinyin); }
+  if(query.trim() || !active.size) return txN(n, '1 word', '{0} words');
+  if(active.size === LEVELS.length) return tx('All');
+  const own = LEVELS.map(l => l[0]).filter(c => !isCustomLv(c)), runs = [];
+  own.forEach((c, i) => { if(!active.has(c)) return; if(i && active.has(own[i - 1])) runs[runs.length - 1][1] = c; else runs.push([c, c]); });   // levels next to each other: one run
+  return runs.map(([a, b]) => a === b ? a : a + '–' + b).concat(LEVELS.filter(l => active.has(l[0]) && isCustomLv(l[0])).map(l => isLearnGroup(l[1]) ? tx('Path') : l[1])).join(', ');
 }
 function updateCountSub(){
-  const el = document.getElementById('countSub');
-  const n = list.length, base = `<b>${n}</b> `;
+  document.getElementById('countSub').textContent = showing();
   syncBarCounts();
   const qIn = document.getElementById('q'), qs = document.getElementById('quizScore');
   if(!qIn.hidden && qIn.offsetHeight) qs.style.height = qIn.offsetHeight + 'px';   // exactly the search box's height, so the cards never move
@@ -5501,17 +5504,13 @@ function updateCountSub(){
   if(quizMode){
     let quizRight = 0, quizWrong = 0;
     quizResults.forEach(ok => { if(ok) quizRight++; else quizWrong++; });
-    const ks = quizKinds();
-    el.innerHTML = quizOnly ? esc(tx('Often wrong ({0})', n)) : base + esc(ks.length > 1 ? tx('Mixed ({0})', ks.length) : tx(QUIZ_Q[ks[0]] || QUIZ_Q.pinyin));
     const total = list.length, done = list.reduce((n, i) => n + quizResults.has(keyOf(D[i])), 0);
     const prog = total ? done / total * 100 : 0;
     qs.innerHTML = `<span class="qs-side qs-l"><b>${done}</b> / ${total}</span><span class="qs-main"><span class="qs-item"><span class="qs-o">O</span>${quizRight}</span><span class="qs-dot">-</span><span class="qs-item">${quizWrong}<span class="qs-x">X</span></span></span><span class="qs-side qs-r"><button type="button" class="qs-end" id="qsEnd">${tx('End')}</button></span><span class="qs-bar"><i style="width:${prog}%"></i></span>`;
     document.getElementById('qsEnd').onclick = endQuiz;
   } else {
-    el.innerHTML = base + tx(n === 1 ? 'card' : 'cards');
     if(query.trim() && !document.body.classList.contains('bar-on')) setBarOpen(true, false);   // a search kept from last time: its box is open
   }
-  fitCountSub();
   alignScore();                                  // (does nothing outside quiz mode)
 }
 // The cards a selection of levels/groups shows, in the given order. Sorted by Group (the original order) that is
@@ -5710,7 +5709,6 @@ let pagerResizeT = null, lastPageSize = pageSize(), lastW = innerWidth;
 window.addEventListener('resize', () => {
   if(innerWidth === lastW) return;          // height only (phone address bar, keyboard): nothing to re-lay out
   lastW = innerWidth;
-  fitCountSub();
   alignScore();
   setTimeout(relayoutBar, 50);
   clearTimeout(pagerResizeT);
@@ -8040,7 +8038,7 @@ function setBarOpen(open, save){
   const bar = document.getElementById('levelBar'), btn = document.getElementById('barBtn');
   bar.classList.toggle('closed', !open); document.body.classList.toggle('bar-on', open); alignScore();
   btn.setAttribute('aria-expanded', open);
-  const t = tx(open ? 'Hide search and groups' : 'Show search and groups'); btn.title = t; btn.setAttribute('aria-label', t);
+  const t = tx(open ? 'Hide search and groups' : 'Show search and groups'); btn.title = t;   // (its words, the levels on show, stay its name)
   if(save) try{ localStorage.setItem(LS_BAR, open ? '1' : '0'); }catch(e){}
 }
 { let open = false; try{ open = localStorage.getItem(LS_BAR) === '1'; }catch(e){}
