@@ -1019,7 +1019,8 @@
     font-family:inherit; font-size:.8rem; font-weight:700; line-height:1; white-space:nowrap; cursor:pointer; flex:none; -webkit-tap-highlight-color:transparent; }
   .ln-top .ln-reset, .ln-top .ln-jump, .tools.action-row .qs-end{ display:inline-flex; align-items:baseline; justify-content:center; padding-top:0; padding-bottom:0; font-size:.8rem; }
   .ln-top .ln-reset::before, .ln-top .ln-jump::before, .qs-end::before{ content:''; flex:none; width:0; height:calc(var(--in, 14px) + .36em); }   /* the middle of the capitals at the middle of the button, whatever the font (--in: half of its inside) */
-  .qs-end{ --in:12.5px; }
+  .qs-end, .ln-top .ln-reset, .ln-top .ln-jump{ --in:12.5px; }
+  .ln-top .ln-reset, .ln-top .ln-jump{ height:27px; padding-left:9px; padding-right:9px; }   /* as large as End in a quiz */
   .ln-top .ln-jump:active{ opacity:.6; }
   .ln-reset{ height:30px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:transparent; color:#d64545;
     font-family:inherit; font-size:.85rem; font-weight:700; line-height:1; cursor:pointer; flex:none; -webkit-tap-highlight-color:transparent; }   /* like End in a quiz */
