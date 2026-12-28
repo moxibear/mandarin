@@ -219,7 +219,9 @@
   .bar-n::before, .dc::before{ content:''; flex:none; width:0; height:calc(19px + .36em); margin-right:-6px; }
   .bar-n svg, .dc svg{ flex:none; width:14px; height:14px; fill:var(--accent); transform:translateY(calc(7px - .36em)); }   /* 字 (Noto Sans TC, drawn) and a person, as large as the star over Path */
   #stN svg{ margin:0 -2px; }   /* (the flame is narrow in its box) */
-  @media (max-width:350px){ .bar-tools{ margin-right:-6px; } .tools.action-row{ --nl:2px; } }
+  .tools.action-row{ padding-left:11px; } .ln-top .ln-allstars{ margin-left:11px; }   /* the first number as far in as the arrow at the right */
+  @media (max-width:380px){ .tools.action-row .qs-end{ margin-left:2px; } }
+  @media (max-width:350px){ .bar-tools{ margin-right:-6px; } .tools.action-row{ --nl:2px; padding-left:5px; } .tools.action-row .qs-end{ margin-left:0; padding:0 6px; } }
   #quizScore + .bar-n, .quiz-score .bar-n:first-child{ padding-left:0; }   /* the first one starts where the cards do */
   #stN.hot span{ color:var(--accent); }   /* something done today */
   .tools.action-row button[hidden]{ display:none; }
@@ -1289,7 +1291,7 @@
     #levelBar button{ height:38px; padding:0 12px; font-size:.9rem; }
     #levelBar button.add-pill{ width:28px; padding:0; }
     .tools{ flex-wrap:nowrap; gap:6px; }
-    .tools.action-row{ gap:4px; } .tools.action-row .bar-tools button{ width:min(37px, 9.4vw); }
+    .tools.action-row{ gap:4px; } .tools.action-row .bar-tools button{ width:min(36px, 9vw); } @media (max-width:380px){ .tools.action-row .bar-tools button{ width:8.5vw; } }
     body.quiz-on .tools.action-row .bar-tools button{ width:min(35px, 8.4vw); }   /* room for hundreds of answers and "End" on a narrow phone */
     .tools input{ flex:1 1 0; padding:8px 12px; }
     .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
