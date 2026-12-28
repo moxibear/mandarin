@@ -957,6 +957,7 @@
   @media (max-width:380px){ .ln-dayrow .ln-seal{ display:none; } .ln-dayrow .ln-t{ white-space:normal; } }   /* a narrow phone: no room for the seal */
   .ln-ses{ font-variant-numeric:tabular-nums; }   /* the day's reviews: done / all, part of the title */   /* narrower next to the medal: the line may wrap, not be cut */
   .ln-head .ln-dayrow{ margin-bottom:8px; }
+  .ln-head + .ln-dayrow{ margin-top:0; }   /* the daily review and Review practice as far apart as the units (10px, under the first one) */
   .ln-prac .ln-seal{ background:var(--bg); }
   .ln-daily.ln-prac.lit .ln-seal{ background:var(--accent); border-color:var(--accent); color:#fff; }   /* done today: lit, until tomorrow (as the daily review's) */
   .ln-prac{ cursor:default; }
