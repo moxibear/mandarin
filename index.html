@@ -597,12 +597,11 @@
   body.exam-on{ overflow:hidden; }
   .xm-wrap{ box-sizing:border-box; min-height:calc(100% + 1px); }   /* a pixel more than the screen, even when all of it fits: only then does an iPhone let the page give when pulled */
   .xm-wrap{ max-width:560px; margin:0 auto; padding:0 12px calc(12px + var(--tabs)); }
-  #xmWrap{ padding-top:calc(19px + env(safe-area-inset-top,0px)); } #xmWrap .xm-kind{ margin:0 0 -1px; }   /* the first row of every page: its middle 39px down */
+  #xmWrap{ padding-top:calc(19px + env(safe-area-inset-top,0px)); } #xmWrap .xm-kind{ margin:0; }   /* the first row of every page: its middle 39px down */
   .dc-b{ position:absolute; left:-24px; top:calc(100% + 2px); z-index:5; padding:9px 13px; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:.88rem; font-weight:500; white-space:nowrap; text-align:left; line-height:1.4; box-shadow:0 6px 20px rgba(0,0,0,.35); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .15s, transform .15s, visibility .15s; }
   .dc.on .dc-b{ opacity:1; visibility:visible; transform:none; }
   .dc::after{ content:''; position:absolute; left:calc(50% - 4px); top:calc(100% - 4px); z-index:6; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); opacity:0; transition:opacity .15s; }   /* the bubble's arrow, under the middle of the count whatever its width */
   .dc.on::after{ opacity:1; }
-  #xmWrap .xm-kind + *{ margin-top:18px; }   /* (the rest 10px apart, as the path's units) */
   .xm-sec{ margin:10px 0 0; padding:14px; border-radius:16px; background:var(--card-bg); border:1px solid var(--border); }
   .xm-sh{ display:flex; gap:12px; align-items:center; } .xm-sh > div:first-child{ flex:1; min-width:0; }
   .xm-sec h3{ margin:0; font-size:1.05rem; }
@@ -8829,7 +8828,7 @@ function xmRender(){
   const bands = ['N', 'A', 'B'].filter(b => XM_BOOKS.some(k => k[0] === b)), cur = bands.includes(xmTab) ? xmTab : bands[0];
   const books = XM_BOOKS.filter(b => b[0] === cur).map(bk => {
     const [done, right, all] = xmDone(s, bk);
-    return `<button type="button" class="xm-book" data-bk="${bk}"${off}>${xmRing(done, right, all, 'V' + bk[1])}<span class="xm-bt"><b>${tx('Practice Volume {0}', bk[1])}</b><small>${done ? tx('{0} right · {1}/{2}', right, done, all) : tx('{0} questions', all)}</small></span><span class="xm-pill${done < all ? ' on' : ''}">${tx(!done ? 'Start' : done < all ? 'Continue' : 'Repeat')}</span></button>`;
+    return `<button type="button" class="xm-book" data-bk="${bk}"${off}>${xmRing(done, right, all, 'V' + bk[1])}<span class="xm-bt"><b>${tx('Practice Volume {0}', bk[1])}</b><small>${done ? tx('{0} right · {1}/{2}', right, done, all) : tx('{0} questions', all)}</small></span><span class="xm-pill${done < all ? ' on' : ''}">${tx(done < all ? 'Start' : 'Repeat')}</span></button>`;
   }).join('');
   const sim = saved
     ? `<button type="button" class="cf-btn cf-yes xm-cta" data-resume="1">${tx('Continue the test')}<small>${XM_KIND === 'l' ? tx('{0}/{1} answered', saved.resp.length, XM_SIM_N) : tx('{0}/{1} answered · {2} left', saved.resp.length, XM_SIM_N, xmClock(saved.left))}</small></button>
@@ -8866,7 +8865,7 @@ function xmPickPart(bk){
   const sum = [right ? `<i>${tx('{0} right', right)}</i>` : '', done > right ? `<u>${tx('{0} wrong', done - right)}</u>` : '', done && done < all ? tx('{0} left', all - done) : ''].filter(Boolean).join(' · ') || tx('{0} questions', all);
   openForm(`<div class="fm-title">${esc(xmBand(bk))} · ${tx('Volume {0}', bk[1])}</div><div class="xm-sum">${sum}</div>
     <div class="xm-parts">${parts.map(pt => { const [d, c, a] = xmDone(s, bk, pt); return `<button type="button" data-part="${pt}">${xmRing(d, c, a, pt)}<span class="xm-bt"><b>${esc(xmPartName(bk, pt))}</b><small>${d ? tx('{0} right · {1}/{2}', c, d, a) : tx('{0} questions', a)}</small></span><svg class="xm-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join('')}</div>
-    <button type="button" class="cf-btn cf-yes xm-go" data-part="0">${!done ? tx('Start') : done < all ? tx('Continue') : tx('Repeat')}</button>
+    <button type="button" class="cf-btn cf-yes xm-go" data-part="0">${tx(done < all ? 'Start' : 'Repeat')}</button>
     ${done ? `<button type="button" class="cf-btn cf-danger xm-rs" id="xmBkReset">${tx('Reset')}</button>` : ''}`);
   fmBox.classList.add('narrow');
   const rb = document.getElementById('xmBkReset');
