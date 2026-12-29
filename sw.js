@@ -28,5 +28,6 @@ self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if(r.method !== 'GET' || u.origin !== location.origin || /\/(audio|parts)\//.test(u.pathname)) return;
   if(r.mode === 'navigate'){ e.respondWith(page(e)); return; }
+  if(u.pathname.endsWith('.webmanifest')){ e.respondWith(fetch(r).then(res => keep(r, res, e)).catch(() => caches.match(r, {ignoreSearch: true}).then(k => k || Response.error()))); return; }   // the app's name and icons: always the newest
   e.respondWith(caches.match(r, {ignoreSearch: true}).then(kept => kept || fetch(r).then(res => keep(r, res, e))));
 });
