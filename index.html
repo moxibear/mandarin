@@ -3040,7 +3040,7 @@ function drawReport(){
       }
       o += '</div>';
       const bs = ['N', 'A', 'B'].filter(b => XM_BOOKS.some(k => k[0] === b)).map(b => { const t = [0, 0, 0]; XM_BOOKS.filter(k => k[0] === b).forEach(k => xmDone(ex, k).forEach((n, i) => t[i] += n)); return [b, ...t]; });
-      o += rpH(tx('Practice')) + card(bs.map(([b, d, ok, all]) => rpRow(rpRing(rpPct(d, all) || (d ? 1 : 0), b === 'N' ? 'Nov' : b, RP_C[2]), xmBand(b), d ? tx('{0} right · {1}/{2}', ok, d, all) : tx('{0} questions', all), d ? rpPct(ok, d) + '%' : '–')));
+      o += rpH(tx('Practice')) + card(bs.map(([b, d, ok, all]) => rpRow(xmRing(d, ok, all, b === 'N' ? 'Nov' : b), xmBand(b), d ? tx('{0} right · {1}/{2}', ok, d, all) : tx('{0} questions', all), d ? Math.max(1, rpPct(d, all)) + '%' : '–')));
       const ps = []; bs.forEach(([b, d]) => { if(d) XM_PART[b].forEach((_, i) => { const t = [0, 0]; XM_BOOKS.filter(k => k[0] === b).forEach(k => { const [n, ok] = xmDone(ex, k, i + 1); t[0] += n; t[1] += ok; }); if(t[0] >= 5) ps.push([b, i + 1, ...t]); }); });
       const wk = ps.sort((x, y) => x[3] / x[2] - y[3] / y[2]).filter(x => x[3] < x[2]).slice(0, 2);   // at least 5 answers, and not all of them right
       if(wk.length) o += rpH(tx('Weakest parts')) + card(wk.map(([b, p, n, ok]) => rpRow(rpRing(rpPct(ok, n), p, RP_C[2]), esc(xmPartName(b, p)), `${xmBand(b)} · ${tx('{0} answers', n)}`, rpPct(ok, n) + '%')));
