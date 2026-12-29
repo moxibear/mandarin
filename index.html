@@ -652,6 +652,7 @@
   .xm-timer.low{ color:#d64545; }
   .xm-body{ flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; width:100%; max-width:640px; margin:0 auto; padding:6px 16px 10px; }
   .xm-tag{ color:var(--accent); font-weight:700; font-size:.75rem; letter-spacing:.04em; margin:6px 0 8px; }
+  .xm-at{ display:flex; justify-content:space-between; align-items:baseline; font-size:.82rem; letter-spacing:0; margin-bottom:10px; } .xm-at small{ color:var(--sub); font-size:inherit; font-weight:600; font-variant-numeric:tabular-nums; }
   .xm-psg{ font-size:1.08rem; line-height:1.85; padding:12px 14px; border-radius:14px; background:var(--card-bg); border:1px solid var(--border); margin-bottom:12px; white-space:pre-wrap; }
   .xm-img{ display:block; max-width:100%; margin:0 auto 12px; border-radius:10px; background:#fff; }
   .xm-bk{ display:inline-block; min-width:2.2em; padding:0 5px; margin:0 2px; border-bottom:2px solid var(--sub); color:var(--sub); text-align:center; font-size:.8em; line-height:1.5; font-variant-numeric:tabular-nums; }
@@ -1817,7 +1818,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today!": "1 orang belajar hari ini!", "{0} people studied today!": "{0} orang belajar hari ini!",
@@ -8910,7 +8911,8 @@ function xmText(t, cur){
 // one question: its text or pictures, the question, the choices; reveal = show right / wrong (sel = the choice made)
 function xmQHTML(bk, i, sel, reveal){
   const it = xmIt(bk, i), g = xmGrp(bk, it), band = bk[0], part = it[1], opts = xmOpts(bk, it);
-  let h = `<div class="xm-tag">${tx('Part {0}', part)} · ${esc(xmPartName(bk, part))}${XR && XR.sim ? '' : ` · ${xmBand(bk)} V${bk[1]} #${it[0]}`}</div>`;
+  let h = XR && XR.sim ? `<div class="xm-tag">${tx('Part {0}', part)} · ${esc(xmPartName(bk, part))}</div>`
+    : `<div class="xm-tag xm-at"><span>${xmBand(bk)} · ${tx('Volume {0}', bk[1])}</span><small>${tx('Question {0}/{1}', it[0], XM_DATA_K[bk].i.length)}</small></div>`;
   if(XM_KIND === 'l') {
     const sk = !(XR && XR.sim && !XR.done) && xaHas(bk);   // back and forward: with the recording, not while a test runs
     h += `<div class="xl-bar">${sk ? xlReBtn() + xlSkBtn(-1) : ''}<button type="button" class="xl-pb" data-xlplay aria-label="${tx('Play')}">${W_IC.play}</button>${sk ? xlSkBtn(1) + xlRateBtn() : ''}</div>`;
@@ -10492,11 +10494,11 @@ function lsDropHearing(){
 const lsHearQ = q => q.k === 'a' || q.k === 'l' || (q.k === 'x' && q.it && q.it.t === 'l');
 // yours now: the lesson's bears and the Learn heads change at once
 function bpPick(v){
-  if(v === mascotMineV) return;
-  mascotMineV = v;
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  try{ localStorage.setItem(LS_MASCOT, v === 'brown' ? 'teddy' : 'ollie'); }catch(e){}
+<script type="text/plain" class="appSrc">  if(v === mascotMineV) return;
+  mascotMineV = v;
+  try{ localStorage.setItem(LS_MASCOT, v === 'brown' ? 'teddy' : 'ollie'); }catch(e){}
   if(v === 'brown') mascotBrownWarm();
   document.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => m.setAttribute('variant', m.closest('.ls-bear.b') ? mascotOther() : v));
   document.querySelectorAll('.ls-hint span').forEach(h => h.textContent = tx('Tap {0} to hear it again', mascotName()));
