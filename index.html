@@ -18,7 +18,13 @@
 (function(){
   if(!navigator.standalone) return;
   function fit(){ var d = screen.height - innerHeight; document.documentElement.style.setProperty('--scr', innerHeight + 'px');   // (its svh can stay the shorter one)
-    document.documentElement.classList.toggle('short', innerHeight > innerWidth && d >= 20 && d <= 70); }
+    var c = document.documentElement.classList, s = innerHeight > innerWidth && d >= 20 && d <= 70; c.toggle('short', s);
+    if(!s) c.remove('tall'); return s; }
+  // it mends that itself once the page is scrolled: so a page a little too tall at first, and a small scroll, both under the loading screen
+  function nudge(){ if(document.documentElement.classList.contains('tall') && fit()){ scrollTo(0, 2); requestAnimationFrame(function(){ requestAnimationFrame(function(){ scrollTo(0, 0); fit(); }); }); } }
+  if(fit()) document.documentElement.classList.add('tall');
+  addEventListener('DOMContentLoaded', nudge); addEventListener('load', nudge); [150, 500, 1000, 2000].forEach(function(t){ setTimeout(nudge, t); });
+  setTimeout(function(){ document.documentElement.classList.remove('tall'); }, 4000);   // not mended: no empty scroll left behind
   fit(); addEventListener('resize', fit); addEventListener('pageshow', fit); setTimeout(fit, 300); setTimeout(fit, 1200); addEventListener('orientationchange', function(){ setTimeout(fit, 400); });
 })();
 </script>
@@ -568,6 +574,7 @@
   /* the bar at the bottom: over Path and the TOCFL panel (50), under a lesson, a test (58) and the dialogs */
   :root{ --dn:min(9px, var(--sab) * .3);   /* the icons that much lower, into the room of the home bar: not tight under the bar's line */
     --sab:env(safe-area-inset-bottom,0px); --tabs:calc(62px + var(--sab)); }   /* --sab: the room of the iPhone's home bar */
+  html.tall{ min-height:calc(100% + env(safe-area-inset-top,0px)); }
   html.short{ --sab:0px; }   /* an installed app that iOS gives a page shorter than the screen (by the status bar): it ends over the home bar already */
   html.short #tabs::after{ content:''; position:absolute; left:0; right:0; top:100%; height:60px; background:inherit; }   /* the bar's colour down to the edge of the screen */
   #tabs{ position:fixed; left:0; right:0; bottom:0; z-index:55; background:#1f1e1a; border-top:1px solid var(--border); padding:calc(5px + var(--dn)) 6px calc(6px + var(--sab) - var(--dn)); }
