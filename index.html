@@ -1819,7 +1819,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today": "1 orang belajar hari ini", "{0} people studied today": "{0} orang belajar hari ini",
@@ -8836,7 +8836,7 @@ function xmRender(){
   const bands = ['N', 'A', 'B'].filter(b => XM_BOOKS.some(k => k[0] === b)), cur = bands.includes(xmTab) ? xmTab : bands[0];
   const books = XM_BOOKS.filter(b => b[0] === cur).map(bk => {
     const [done, right, all] = xmDone(s, bk);
-    return `<button type="button" class="xm-book" data-bk="${bk}"${off}>${xmRing(done, right, all, 'V' + bk[1])}<span class="xm-bt"><b>${tx('Practice Volume {0}', bk[1])}</b><small>${done ? tx('{0} right · {1}/{2}', right, done, all) : tx('{0} questions', all)}</small></span><span class="xm-pill${done < all ? ' on' : ''}">${tx(done < all ? 'Start' : 'Repeat')}</span></button>`;
+    return `<button type="button" class="xm-book" data-bk="${bk}"${off}>${xmRing(done, right, all, 'V' + bk[1])}<span class="xm-bt"><b>${tx('Practice Volume {0}', bk[1])}</b><small>${done ? tx('{0} right · {1}/{2}', right, done, all) : tx('{0} questions', all)}</small></span><span class="xm-pill${done < all ? ' on' : ''}">${tx(done < all ? 'Start' : 'Retry')}</span></button>`;
   }).join('');
   const sim = saved
     ? `<button type="button" class="cf-btn cf-yes xm-cta" data-resume="1">${tx('Continue the test')}<small>${XM_KIND === 'l' ? tx('{0}/{1} answered', saved.resp.length, XM_SIM_N) : tx('{0}/{1} answered · {2} left', saved.resp.length, XM_SIM_N, xmClock(saved.left))}</small></button>
@@ -8873,7 +8873,7 @@ function xmPickPart(bk){
   const sum = [right ? `<i>${tx('{0} right', right)}</i>` : '', done > right ? `<u>${tx('{0} wrong', done - right)}</u>` : '', done && done < all ? tx('{0} left', all - done) : ''].filter(Boolean).join(' · ') || tx('{0} questions', all);
   openForm(`<div class="fm-title">${esc(xmBand(bk))} · ${tx('Volume {0}', bk[1])}</div><div class="xm-sum">${sum}</div>
     <div class="xm-parts">${parts.map(pt => { const [d, c, a] = xmDone(s, bk, pt); return `<button type="button" data-part="${pt}">${xmRing(d, c, a, pt)}<span class="xm-bt"><b>${esc(xmPartName(bk, pt))}</b><small>${d ? tx('{0} right · {1}/{2}', c, d, a) : tx('{0} questions', a)}</small></span><svg class="xm-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join('')}</div>
-    <button type="button" class="cf-btn cf-yes xm-go" data-part="0">${tx(done < all ? 'Start' : 'Repeat')}</button>
+    <button type="button" class="cf-btn cf-yes xm-go" data-part="0">${tx(done < all ? 'Start' : 'Retry')}</button>
     ${done ? `<button type="button" class="cf-btn cf-danger xm-rs" id="xmBkReset">${tx('Reset')}</button>` : ''}`);
   fmBox.classList.add('narrow');
   const rb = document.getElementById('xmBkReset');
