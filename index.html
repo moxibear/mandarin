@@ -1003,14 +1003,13 @@
   .ln-top .ln-allstars svg{ margin-left:-2px; } .ln-top .ln-goal svg{ margin-right:-1px; }   /* the room around the drawings, as over the cards */
   .ln-top .ln-goal{ margin-left:3px; }   /* side by side, the same make */
   @media (max-width:350px){ .ln-top .ln-tot{ display:none; } }   /* a narrow phone: the stars got, not the total */
-  .ln-top .ln-jump{ --in:18px; margin-left:auto; display:flex; align-items:baseline; gap:7px; height:38px; padding:0 12px 0 0; border-radius:12px; border:1px solid var(--border); background:var(--card-bg); color:var(--text);
-    font-family:inherit; font-size:.88rem; font-weight:600; line-height:1; white-space:nowrap; cursor:pointer; flex:none; -webkit-tap-highlight-color:transparent; }   /* the unit's number, and which way it is (lnJumpDir) */
-  .ln-jump b{ --in:12px; display:inline-flex; align-items:baseline; justify-content:center; box-sizing:border-box; min-width:24px; height:24px; padding:0 5px; border-radius:7px; background:var(--accent); color:#fff; font-size:.82rem; font-weight:700; }
+  .ln-top .ln-jump{ --in:18px; margin-left:auto; display:flex; align-items:baseline; gap:7px; height:38px; padding:0 12px 0 7px; border-radius:12px; border:1px solid var(--border); background:var(--card-bg); color:var(--text);
+    font-family:inherit; font-size:.88rem; font-weight:600; line-height:1; white-space:nowrap; cursor:pointer; flex:none; -webkit-tap-highlight-color:transparent; }   /* and which way it is (lnJumpDir) */
   .ln-jump svg{ align-self:center; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s; }
   .ln-jump.up svg{ transform:rotate(180deg); }
-  .ln-jump .dot, .ln-jump.here .arr{ display:none; } .ln-jump.here .dot{ display:inline; }   /* on screen already: a target in place of the arrow */
+  .ln-jump .pin, .ln-jump.here .arr{ display:none; } .ln-jump.here .pin{ display:inline; }   /* on screen already: a map pin in place of the arrow */
   .tools.action-row .qs-end{ display:inline-flex; align-items:baseline; justify-content:center; padding-top:0; padding-bottom:0; font-size:.8rem; }
-  .ln-jump::before, .ln-jump b::before, .qs-end::before{ content:''; flex:none; width:0; height:calc(var(--in, 14px) + .36em); }   /* the middle of the capitals at the middle of the button, whatever the font (--in: half of its inside) */
+  .ln-jump::before, .qs-end::before{ content:''; flex:none; width:0; height:calc(var(--in, 14px) + .36em); }   /* the middle of the capitals at the middle of the button, whatever the font (--in: half of its inside) */
   .qs-end{ --in:12.5px; }
   .ln-top .ln-jump:active{ opacity:.6; }
   .ln-lv{ margin:18px 0 4px; }
@@ -7791,7 +7790,7 @@ function lnRender(){
   let html = `<div class="ln-head"><div class="ln-top">
       <span class="ln-stat ln-allstars${starsGot >= list.length * 3 ? ' hot' : ''}" title="${escAttr(tx('Stars'))}">${lnIcon.star}<span>${starsGot}<span class="ln-tot">/${list.length * 3}</span></span></span>
       <span class="ln-stat ln-goal${today >= LN_GOAL ? ' hot' : ''}" title="${escAttr(tx('Daily goal'))}">${lnIcon.goal}<span>${Math.min(today, LN_GOAL)}/${LN_GOAL}</span></span>
-      ${cur >= 0 ? `<button type="button" class="ln-jump" id="lnJump"><b>${list[cur].test || list[cur].exam || list[cur].tryout ? list[cur].lv : list[cur].ui + 1}</b>${tx('My unit')}<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arr" d="M12 5v14M6 13l6 6 6-6"/><path class="dot" d="M12 5a7 7 0 1 0 0 14 7 7 0 1 0 0-14M12 12v.01"/></svg></button>` : ''}
+      ${cur >= 0 ? `<button type="button" class="ln-jump" id="lnJump">${tx('My unit')}<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arr" d="M12 5v14M6 13l6 6 6-6"/><path class="pin" d="M12 21.5s-7-6.3-7-11.7a7 7 0 0 1 14 0c0 5.4-7 11.7-7 11.7zM12 9.8v.01"/></svg></button>` : ''}
     </div>`;
   if(lnSrsTidy(s) | lnSpread(s)) lnSave(s);   // both run
   const due = lnDue(s).length, learned = Object.keys(s.srs).length;
@@ -7844,7 +7843,7 @@ function lnTimelineGo(lv){   // a level in the card: up or down to its level's h
   const y = lv === LN_LEVELS[0] ? 0 : Math.max(0, learnEl.scrollTop + h.getBoundingClientRect().top - top - 20);   // as much air over it as over N1's; N1: all the way to the top
   learnEl.scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
-// the "My unit" button's arrow: down or up to the lesson open now (its unit closed: the unit's head), a target when it is on screen
+// the "My unit" button's arrow: down or up to the lesson open now (its unit closed: the unit's head), a map pin when it is on screen
 function lnJumpDir(){
   const b = document.getElementById('lnJump'); let c = b && lnWrap.querySelector('.ln-node.cur'); if(!c) return;
   if(c.closest('.ln-path.shut')) c = c.closest('.ln-path').previousElementSibling;
@@ -7892,11 +7891,11 @@ function lnStill(el){ cdSetPos(0); el.style.transform = 'none'; el.classList.add
 function lnSetPos(p, anim){
   lnPos = Math.max(0, Math.min(1, p));
   learnEl.classList.toggle('anim', !!anim); learnEl.classList.remove('still');
+  learnEl.style.transform = `translate3d(${(lnPos - 1) * 100}%,0,0)`;
+  cdSetPos(lnPos, anim);
 </script>
 <script>__ldp(75)</script>
-<script type="text/plain" class="appSrc">  learnEl.style.transform = `translate3d(${(lnPos - 1) * 100}%,0,0)`;
-  cdSetPos(lnPos, anim);
-  learnEl.style.visibility = lnPos > 0 || anim ? 'visible' : '';   // sliding out: seen until it is gone
+<script type="text/plain" class="appSrc">  learnEl.style.visibility = lnPos > 0 || anim ? 'visible' : '';   // sliding out: seen until it is gone
   lessonEl.classList.toggle('anim', !!anim);   // a lesson open goes along with it
   lessonEl.style.transform = lnPos >= 1 ? '' : learnEl.style.transform; lessonEl.style.visibility = lnPos > 0 || anim ? '' : 'hidden';
 }
