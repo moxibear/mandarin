@@ -1317,7 +1317,7 @@
     .tools input{ flex:1 1 0; padding:8px 12px; }
     .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
     /* 4 rows and the page buttons fill the screen down to the bar, also with the browser's own bars */
-    .card{ height:124px; height:clamp(104px, calc((var(--scr, 100svh) - var(--tabs) - env(safe-area-inset-top,0px) - 164px) / 4), 172px); }
+    .card{ height:124px; height:clamp(104px, min(calc((100vw - 44px) / 3), calc((var(--scr, 100svh) - var(--tabs) - env(safe-area-inset-top,0px) - 164px) / 4)), 172px); }   /* square; a little lower where four rows would not fit */
     .face{ padding:6px 5px; }
     .back{ padding-bottom:34px; }
     .play{ height:26px; bottom:8px; }
