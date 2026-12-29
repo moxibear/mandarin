@@ -977,16 +977,13 @@
   .ln-head{ position:sticky; top:0; z-index:3; background:var(--bg); padding-bottom:2px; }   /* the stats, the level and the reviews: always on screen */
   .ln-head::after{ content:''; position:absolute; left:-12px; right:-12px; bottom:0; height:1px; background:var(--border); }   /* a thin line under it, as over the bar of tabs */
   /* the level on screen: its ring, its lessons done, all six levels (tapped: goes there), and under them the two reviews */
-  .ln-card{ margin:4px 0 14px; }
+  .ln-tabs{ margin-top:4px; } .ln-tabs button{ padding:8px 0 10px; font-size:.84rem; -webkit-tap-highlight-color:transparent; }   /* folders, as in the TOCFL mode: a tap goes to that level */
+  .ln-card{ margin:0 0 14px; }
   .ln-cl{ display:flex; align-items:center; gap:13px; padding:12px 14px 11px; } .ln-cl > div{ flex:1; min-width:0; }
   .ln-cl b{ display:block; font-size:.98rem; font-weight:600; } .ln-cl small{ display:block; margin-top:2px; font-size:.8rem; color:var(--sub); } .ln-cl strong{ font-size:.92rem; font-weight:700; font-variant-numeric:tabular-nums; }
-  .ln-cb{ display:grid; grid-template-columns:repeat(6,1fr); padding:0 10.5px; }
-  .ln-cb button{ padding:0 3.5px 10px; border:0; background:none; font:inherit; font-size:.72rem; font-weight:600; line-height:1.2; color:var(--sub); cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .ln-cb u{ display:block; height:5px; margin-bottom:5px; border-radius:9px; background:var(--border); overflow:hidden; } .ln-cb i{ display:block; height:100%; background:var(--accent); }
-  .ln-cb .here{ color:var(--accent); }
   .ln-cr{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--border); }
   .ln-cr button{ min-height:42px; padding:4px 6px; border:0; background:none; font:inherit; font-size:.86rem; font-weight:600; color:var(--text); cursor:pointer; -webkit-tap-highlight-color:transparent; } .ln-cr button + button{ border-left:1px solid var(--border); }
-  .ln-cr em{ margin-left:5px; font-style:normal; color:var(--accent); font-variant-numeric:tabular-nums; } .ln-cr button:active, .ln-cb button:active{ opacity:.6; } .ln-cr button:disabled{ opacity:1; color:var(--sub); cursor:default; }
+  .ln-cr em{ margin-left:5px; font-style:normal; color:var(--accent); font-variant-numeric:tabular-nums; } .ln-cr button:active{ opacity:.6; } .ln-cr button:disabled{ opacity:1; color:var(--sub); cursor:default; }
   .confirm-card.pr-card{ width:min(100%, var(--dlg-m)); height:min(664px, var(--dlg-h)); display:flex; flex-direction:column; overflow:hidden; }   /* a fixed size, the same as Settings (664px tall); only the list of units added scrolls */
   .pr-card .x-close{ align-self:flex-end; }   /* a flex column: float:right doesn't work, so the ✕ goes right like this */
   .pr-sub{ margin:4px 0 12px; }
@@ -8292,7 +8289,7 @@ function lnPracShow(ov){
   const go = ov.querySelector('.pr-yes'); go.textContent = tx('Start'); go.disabled = !us.length;
 }
 function lnRender(){
-  const s = lnLoad(), list = lnList();
+  const s = lnLoad(), list = lnList(), kept = s.kept[lnDay()] || 0;
   const cur = list.findIndex(l => !s.done[l.key] && !l.write);   // the first lesson not done: the one open now (all before it are done; writing never holds you up)
   const today = s.days[lnDay()] || 0, starsGot = list.reduce((a, l) => a + (s.stars[l.key] || 0), 0);
   let html = `<div class="ln-head"><div class="ln-top">
@@ -8302,9 +8299,9 @@ function lnRender(){
     </div>`;
   if(lnSrsTidy(s) | lnSpread(s)) lnSave(s);   // both run
   const due = lnDue(s).length, learned = Object.keys(s.srs).length;
-  // the level on screen and all six (lnTlSpot fills it in), then the two reviews: the words due today (one review takes 20), and the units you pick
-  html += `<div class="st-g ln-card"><div class="ln-cl"></div><div class="ln-cb">${LN_LEVELS.map(lv => { const ls = list.filter(x => x.lv === lv), nd = ls.filter(x => s.done[x.key]).length; return `<button type="button" class="ln-tl-p" data-lv="${lv}" data-n="${nd}" data-all="${ls.length}"><u><i style="width:${(nd / ls.length * 100).toFixed(1)}%"></i></u>${lv}</button>`; }).join('')}</div>`
-    + (learned ? `<div class="ln-cr"><button type="button" id="lnDaily"${due ? '' : ' disabled'}>${tx('Daily review')}<em>${due || '✓'}</em></button><button type="button" id="lnPrac">${tx('Review practice')}</button></div>` : '') + '</div></div>';
+  // the levels as folders, the one on screen open (lnTlSpot fills it in), then the two reviews: the day's (one takes 20 words: done / all of today) and the units you pick
+  html += `<div class="xm-tabs ln-tabs" role="tablist">${LN_LEVELS.map(lv => { const ls = list.filter(x => x.lv === lv); return `<button type="button" role="tab" class="ln-tl-p" data-lv="${lv}" data-n="${ls.filter(x => s.done[x.key]).length}" data-all="${ls.length}">${lv}</button>`; }).join('')}</div><div class="xm-fold ln-card"><div class="ln-cl"></div>`
+    + (learned ? `<div class="ln-cr"><button type="button" id="lnDaily"${due ? '' : ' disabled'}>${tx('Daily review')}<em>${due ? `${kept}/${kept + Math.ceil(due / LN_DAILY_N)}` : '✓'}</em></button><button type="button" id="lnPrac">${tx('Review practice')}</button></div>` : '') + '</div></div>';
   let lastLv = '', lastUnit = '', lessonNo = 0;
   const opened = lnOpenLoad(), curUk = cur >= 0 && !list[cur].test && !list[cur].exam && !list[cur].tryout ? list[cur].lv + '.' + list[cur].ui : '';
   // moved on to a new unit: it opens, even if it was closed with its arrow before
@@ -8359,7 +8356,7 @@ function lnTlSpot(){
   let lv = '';
   lnWrap.querySelectorAll('.ln-lv[data-lv]').forEach(h => { if(!lv || h.getBoundingClientRect().top <= y) lv = h.dataset.lv; });
   const c = lnWrap.querySelector('.ln-cl'); if(c.dataset.lv === lv) return;
-  c.dataset.lv = lv; pts.forEach(p => { const on = p.dataset.lv === lv; p.classList.toggle('here', on); if(!on) return;
+  c.dataset.lv = lv; pts.forEach(p => { const on = p.dataset.lv === lv; p.classList.toggle('on', on); p.setAttribute('aria-selected', on); if(!on) return;
     const n = +p.dataset.n, all = +p.dataset.all, pc = rpPct(n, all);
     c.innerHTML = `${rpRing(n ? Math.max(1, pc) : 0, lv, RP_C[0])}<div><b lang="zh-TW">${LN_LV_NAME[lv]}</b><small>${tx('{0} of {1} lessons', n, all)}</small></div><strong>${pc}%</strong>`; });
 }
@@ -8403,11 +8400,11 @@ function lnScrollToCur(){
 }
 function lnShow(){ lnRender(); lnDl(); learnEl.style.visibility = 'visible';   // lnDl: covered already as the swipe starts, so nothing of Path peeks in before it is in
   lnScrollToCur(); lnTlSpot(); }
-// the header's "My unit" button: glides down (or up) to the lesson open now
-function lnJump(){
 </script>
 <script>__ldp(75)</script>
-<script type="text/plain" class="appSrc">  const c = lnWrap.querySelector('.ln-node.cur'), sh = c && c.closest('.ln-path.shut');
+<script type="text/plain" class="appSrc">// the header's "My unit" button: glides down (or up) to the lesson open now
+function lnJump(){
+  const c = lnWrap.querySelector('.ln-node.cur'), sh = c && c.closest('.ln-path.shut');
   if(sh && sh.previousElementSibling) lnToggleUnit(sh.previousElementSibling);   // its unit closed: open it (and keep it open)
   const from = learnEl.scrollTop; lnScrollToCur(); const y = learnEl.scrollTop; learnEl.scrollTop = from;   // where it would be, then back to glide there
   learnEl.scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
