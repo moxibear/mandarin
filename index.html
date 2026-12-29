@@ -8847,7 +8847,7 @@ function xmRender(){
   const LI = XM_KIND === 'l';
   xmWrap.innerHTML = `<div class="seg xm-kind" role="tablist"><button type="button" role="tab" data-kind="r" class="${LI ? '' : 'on'}" aria-selected="${!LI}">${tx('Reading')} <span lang="zh-TW">閱讀</span></button><button type="button" role="tab" data-kind="l" class="${LI ? 'on' : ''}" aria-selected="${LI}">${tx('Listening')} <span lang="zh-TW">聽力</span></button></div>${LI ? xaCard() : rsCard('r')}
     <div class="xm-sec"><div class="xm-sh"><div><h3>${tx('Test simulation')}</h3><p>${LI ? tx('audio + {0} s', XL_ANS_S) : XM_SIM_MIN + ' ' + tx('min')} · ${XM_SIM_N} ${tx('questions')} · N1–B2</p></div></div>
-      ${hs.length ? `<div class="xm-pts">${[['Last score', hs[0]], ['Highest score', xmBest(hs)]].map(([t, x]) => `<div><small>${tx(t)}</small><b>${x.score}</b><em>${esc(xmLvShort(x))}</em></div>`).join('')}</div>` : ''}${simH}</div>
+      <div class="xm-pts">${[['Last score', hs[0]], ['Highest score', hs.length ? xmBest(hs) : null]].map(([t, x]) => `<div><small>${tx(t)}</small>${x ? `<b>${x.score}</b><em>${esc(xmLvShort(x))}</em>` : '<b>–</b>'}</div>`).join('')}</div>${simH}</div>
     <div class="xm-tabs" role="tablist">${bands.map(b => `<button type="button" role="tab" data-band="${b}" class="${b === cur ? 'on' : ''}" aria-selected="${b === cur}">${xmBand(b)}</button>`).join('')}</div>
     <div class="xm-fold">${books}</div>`;
 }
@@ -10496,10 +10496,10 @@ function bpOpen(){
     };
   }
   ov.querySelector('#bpTitle').textContent = tx('Pick your buddy');
-  ov.querySelectorAll('.bp-opt').forEach(o => o.classList.toggle('on', o.dataset.v === mascotMineV));
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  // the lesson's sound: on / off and how fast (none to set with no voice or Sound off in Settings)
+<script type="text/plain" class="appSrc">  ov.querySelectorAll('.bp-opt').forEach(o => o.classList.toggle('on', o.dataset.v === mascotMineV));
+  // the lesson's sound: on / off and how fast (none to set with no voice or Sound off in Settings)
   ov.querySelector('.bp-snd').hidden = !(HAS_TTS && SOUND_ON);
   ov.querySelector('#bpSndL').textContent = LANG === 'id' ? 'Suara' : 'Voice';   // (tx('Voice') is Settings' "Jenis suara")
   ov.querySelectorAll('#bpSnd button').forEach(b => b.textContent = tx({off: 'Off', slow: 'Slow', normal: 'Normal', fast: 'Fast'}[b.dataset.v]));
