@@ -593,8 +593,8 @@
   .xm-pts{ display:grid; grid-template-columns:1fr 1fr; margin-top:13px; border:1px solid var(--border); border-radius:12px; } .xm-pts div{ padding:9px 12px; } .xm-pts div + div{ border-left:1px solid var(--border); }
   .xm-md{ flex:none; display:block; width:42px; margin-right:4px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; } .xm-md:active{ opacity:.7; } .xm-md svg{ display:block; width:100%; height:auto; filter:drop-shadow(0 0 1.5px var(--mg)) drop-shadow(0 0 7px var(--mg)); } .xm-md.no svg{ filter:none; }   /* the highest score's medal, aglow; none yet: a plain ? */
   .xm-mds{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px 8px; margin-top:20px; text-align:center; }
-  .xm-mds svg{ display:block; width:58px; height:auto; margin:0 auto 9px; } .xm-mds b{ display:block; font-size:.95rem; font-weight:700; } .xm-mds small{ display:block; margin-top:1px; color:var(--sub); font-size:.78rem; }
-  .xm-mds .no svg{ filter:grayscale(1); opacity:.45; } .xm-mds .no b{ color:var(--sub); } .xm-mds .top svg{ filter:drop-shadow(0 0 1.5px var(--mg)) drop-shadow(0 0 8px var(--mg)); } .xm-mds .top b{ color:var(--accent); }
+  .xm-mds svg{ display:block; width:58px; height:auto; margin:0 auto 9px; filter:drop-shadow(0 0 1.5px var(--mg)) drop-shadow(0 0 8px var(--mg)); } .xm-mds b{ display:block; font-size:.95rem; font-weight:700; } .xm-mds small{ display:block; margin-top:1px; color:var(--sub); font-size:.78rem; }
+  .xm-mds .no svg{ filter:grayscale(1); opacity:.45; } .xm-mds .no b{ color:var(--sub); } .xm-mds .top b{ color:var(--accent); }
   .xm-pts small{ display:block; color:var(--sub); font-size:.76rem; } .xm-pts b{ font-size:1.15rem; font-variant-numeric:tabular-nums; } .xm-pts em{ margin-left:7px; font-style:normal; font-size:.84rem; font-weight:600; color:var(--accent); }
   .xm-tabs{ display:flex; gap:4px; margin-top:10px; position:relative; z-index:1; }
   .xm-tabs button{ flex:1; padding:10px 0 12px; margin:0 0 -1px; font:inherit; font-size:.88rem; font-weight:600; color:var(--sub); background:#1f1e19; border:1px solid var(--border); border-radius:13px 13px 0 0; cursor:pointer; }
@@ -8839,7 +8839,7 @@ function xmSimFinish(){
 }
 // the medal of a score: its level; below N1 none
 const xmMedal = x => x.k ? XM_LADDER[x.k][0] : xmNovK(x.score) ? 'N' + xmNovK(x.score) : '';
-// the medal by the title, tapped: all six, those reached in colour (the best aglow), and the score each one starts at
+// the medal by the title, tapped: all six, those reached in colour and aglow, and the score each one starts at
 function xmMedals(){
   const h = xmRes700(xmLoad().h), top = h.length ? LN_LEVELS.indexOf(xmMedal(xmBest(h))) : -1, from = [XM_NOV_CAT[0], XM_NOV_CAT[1], ...XM_LADDER.slice(1).map(l => l[2])];
   openForm(`<div class="fm-title">${tx('Medals')}</div><div class="fm-sub">${tx(XM_KIND === 'l' ? 'Your highest score in the listening simulation decides them.' : 'Your highest score in the reading simulation decides them.')}</div>
