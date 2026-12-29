@@ -2996,7 +2996,7 @@ function drawReport(){
     }
   }
   if(rpTab === 'x'){
-    h += tab('rpKind', [['r', `${tx('Reading')} <span lang="zh-TW">閱讀</span>`], ['l', `${tx('Listening')} <span lang="zh-TW">聽力</span>`]], rpXm, 'xk') + rpExam(rpXm, ex => {
+    h += tab('rpKind', [['r', tx('Reading')], ['l', tx('Listening')]], rpXm, 'xk') + rpExam(rpXm, ex => {
       const hs = xmRes700(ex.h), nm = x => esc(x.k ? XM_LADDER[x.k][0] : xmLvName(x.score)), best = hs.length ? xmBest(hs) : null, big = x => x ? `${x.score}<i>${nm(x)}</i>` : '–';
       let o = rpNums([[big(hs[0]), tx('Last score')], [big(best), tx('Highest score')]]);
       const sh = hs.slice(0, 6).reverse();
