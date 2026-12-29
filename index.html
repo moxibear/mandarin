@@ -603,18 +603,25 @@
   .dc::after{ content:''; position:absolute; left:calc(50% - 4px); top:calc(100% - 4px); z-index:6; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); opacity:0; transition:opacity .15s; }   /* the bubble's arrow, under the middle of the count whatever its width */
   .dc.on::after{ opacity:1; }
   .xm-sec{ margin:18px 0 0; padding:14px; border-radius:16px; background:var(--card-bg); border:1px solid var(--border); }
-  .xm-sec h3{ margin:0; font-size:1rem; }
+  .xm-sh{ display:flex; gap:12px; align-items:center; } .xm-sh > div:first-child{ flex:1; min-width:0; }
+  .xm-sec h3{ margin:0; font-size:1.05rem; }
   .xm-sec p{ margin:4px 0 0; color:var(--sub); font-size:.82rem; line-height:1.45; }
-  .xm-sh{ display:flex; gap:12px; align-items:flex-start; }
-  .xm-num{ flex:none; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; font-size:.9rem; display:flex; align-items:center; justify-content:center; margin-top:1px; }
-  .xm-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0 40px; }
-  .xm-chips span{ padding:4px 10px; border-radius:999px; background:rgba(128,128,128,.12); color:var(--sub); font-size:.75rem; font-weight:600; }
+  .xm-pts{ flex:none; text-align:right; } .xm-pts b{ font-size:1.5rem; line-height:1; font-variant-numeric:tabular-nums; } .xm-pts i{ font-style:normal; font-size:.8rem; font-weight:500; color:var(--sub); }
+  .xm-pts small{ display:block; margin-top:4px; color:var(--accent); font-size:.8rem; font-weight:600; }
+  .xm-last{ text-align:center; color:var(--sub); font-size:.8rem; margin-top:10px; }
+  /* the levels as a folder's tabs: the one open is part of the list under it */
+  .xm-tabs{ display:flex; gap:4px; margin-top:18px; position:relative; z-index:1; }
+  .xm-tabs button{ flex:1; padding:10px 0 12px; margin:0 0 -1px; font:inherit; font-size:.88rem; font-weight:600; color:var(--sub); background:#1f1e19; border:1px solid var(--border); border-radius:13px 13px 0 0; cursor:pointer; }
+  .xm-tabs .on{ color:var(--accent); background:var(--card-bg); border-bottom-color:var(--card-bg); }
+  .xm-fold{ background:var(--card-bg); border:1px solid var(--border); border-radius:0 0 15px 15px; overflow:hidden; }
+  .xm-book{ display:flex; align-items:center; gap:13px; width:100%; padding:10px 12px; border:0; border-bottom:1px solid var(--border); background:transparent; color:var(--text); font:inherit; text-align:left; cursor:pointer; }
+  .xm-book:last-child{ border-bottom:0; }
+  .xm-book .xm-bt b{ display:block; font-size:.98rem; } .xm-book .xm-bt small{ display:block; color:var(--sub); font-size:.8rem; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .xm-ring{ position:relative; flex:none; width:46px; height:46px; display:grid; place-items:center; font-weight:700; } .xm-ring svg{ position:absolute; inset:0; transform:rotate(-90deg); fill:none; stroke-width:3.4; stroke-linecap:round; }
+  .xm-pill{ flex:none; padding:5px 14px; border-radius:999px; border:1px solid var(--border); font-size:.8rem; font-weight:600; } .xm-pill.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
   .xm-cta{ display:block; width:100%; margin-top:14px; padding:14px 0; font-size:1.05rem; font-weight:800; }
   .xm-cta small{ display:block; font-size:.75rem; font-weight:500; opacity:.9; margin-top:2px; }
   .xm-cta2{ display:block; width:100%; margin-top:8px; padding:11px 0; }
-  .xm-last{ display:flex; flex-wrap:wrap; justify-content:center; gap:2px 18px; text-align:center; color:var(--sub); font-size:.8rem; margin-top:10px; }
-  .xm-pill{ flex:none; padding:6px 13px; border-radius:999px; background:var(--accent); color:#fff; font-size:.78rem; font-weight:700; }
-  .xm-book .xm-bt small{ display:block; color:var(--sub); font-size:.72rem; margin-top:4px; }
   .xm-pz{ padding-top:8vh; }
   .xm-pzi{ width:72px; height:72px; margin:0 auto 14px; border-radius:50%; background:rgba(224,139,43,.15); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1.4rem; letter-spacing:-2px; }
   .xm-pzb{ display:flex; flex-direction:column; gap:10px; max-width:320px; margin:26px auto 0; }
@@ -625,17 +632,8 @@
   .xm-band b{ display:block; font-size:1.05rem; }
   .xm-band span{ display:block; color:var(--sub); font-size:.75rem; margin-top:2px; }
   .xm-band em{ display:block; font-style:normal; color:var(--accent); font-weight:700; font-size:.78rem; margin-top:6px; min-height:1em; }
-  .xm-bk-h{ margin:14px 0 2px; font-size:.78rem; font-weight:700; color:var(--sub); letter-spacing:.04em; }
-  .xm-book{ display:flex; align-items:center; gap:12px; width:100%; padding:9px 2px; border:0; border-bottom:1px solid var(--border); background:transparent; color:var(--text); font:inherit; text-align:left; cursor:pointer; }
-  .xm-book:last-child{ border-bottom:0; }
   .xm-book:disabled{ opacity:.45; cursor:default; }   .xm-cta:disabled, .xm-cta2:disabled{ opacity:.45; cursor:default; }
-  .xm-book .ln-seal{ font-size:.9rem; }
-  .xm-book.done .ln-seal{ background:var(--accent); border-color:var(--accent); color:#fff; }
   .xm-book .xm-bt{ flex:1; min-width:0; }
-  .xm-book .xm-bt b{ display:block; font-size:.92rem; font-weight:600; }
-  .xm-book .xm-bt i{ display:block; height:6px; border-radius:9px; background:var(--border); margin-top:6px; overflow:hidden; font-style:normal; }
-  .xm-book .xm-bt i u{ display:block; height:100%; background:var(--accent); border-radius:9px; text-decoration:none; }
-  .xm-book .xm-bn{ flex:none; color:var(--sub); font-size:.78rem; font-variant-numeric:tabular-nums; text-align:right; }
   .xm-parts{ display:flex; flex-direction:column; gap:8px; margin-top:12px; }
   .xm-parts .cf-btn{ display:flex; justify-content:space-between; gap:10px; padding:11px 14px; text-align:left; font-weight:600; }
   .xm-parts .cf-btn span{ color:var(--sub); font-weight:400; font-variant-numeric:tabular-nums; }
@@ -1817,7 +1815,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today!": "1 orang belajar hari ini!", "{0} people studied today!": "{0} orang belajar hari ini!",
@@ -3306,10 +3304,10 @@ const GP = [
   [6, '很多 / 不少 / 許多 + benda', '很多 / 不少 / 許多 + noun', 'banyak … (很多人 = banyak orang)', 'many / a lot of … (很多人 = many people)',
     t => t.some((w, i) => (w === '多' && /^(很|好)$/.test(t[i - 1] || '') || /^(不少|許多|很多)$/.test(w)) && i + 1 < t.length && !/^(了|的|嗎|吧|呢|啊|呀|倍|次|遍|久|不用|不必|還|就|所以|但是|可是|不過|因為)$/.test(t[i + 1]) && !GP_PRON.has(t[i + 1]) && !t.includes('比') && !gpVerb(t[i + 1]))],
   [6, 'S + 很少 + V', 0, 'jarang V (很少下雨 = jarang hujan)', 'seldom V (很少下雨 = it seldom rains)',
-    t => t.some((w, i) => w === '少' && /^(很|極|較|比較)$/.test(t[i - 1] || '') && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1])) || t.some((w, i) => /^(很少|極少)$/.test(w) && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1]))],
 </script>
 <script>__ldp(68)</script>
-<script type="text/plain" class="appSrc">  [6, '第 + angka + 次 + V', '第 + number + 次 + V', 'V untuk yang ke-… kalinya (第一次來 = pertama kali datang)', 'V for the …th time (第一次來 = come for the first time)',
+<script type="text/plain" class="appSrc">    t => t.some((w, i) => w === '少' && /^(很|極|較|比較)$/.test(t[i - 1] || '') && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1])) || t.some((w, i) => /^(很少|極少)$/.test(w) && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1]))],
+  [6, '第 + angka + 次 + V', '第 + number + 次 + V', 'V untuk yang ke-… kalinya (第一次來 = pertama kali datang)', 'V for the …th time (第一次來 = come for the first time)',
     (t, h) => /第[一二兩三四五六七八九十百幾\d]+次(?!$|[，。、的是]|世界)/.test(String(h).replace(/[。！？]+$/, ''))],
   [6, 'S + 花 + waktu / uang + V', 'S + 花 + time / money + V', 'menghabiskan waktu / uang untuk V (花一個小時做功課 = menghabiskan satu jam untuk mengerjakan PR)', 'spend time / money V-ing (花一個小時做功課 = spend an hour on homework)',
     t => t.some((w, i) => w === '花' && i > 0 && i + 3 < t.length && (t[i + 1] === '了' || GP_NUM.test(t[i + 1]) || /^(很|好|不少|太|大|錢|時間|許多|那麼|這麼|多少|幾)$/.test(t[i + 1])) && !/^(朵|束|種|送|買|開|的|賞|澆|插|獻|一|些|這些|那些|這種|那種)$/.test(t[i - 1]) && !(t[i + 1] === '很' && t[i + 2] !== '多') && !(t[i + 1] === '好' && t[i + 2] !== '多') && t.slice(i + 2, i + 8).some(x => gpVerb(x)))],
@@ -8637,7 +8635,7 @@ let XM_KIND = 'r', XM_K = XM_KINDS.r, XM_DATA_K = XM_DATA, XM_LS = '', XM_RUN = 
 // correct answers out of 50 → scaled score
 const XM_SCALE = [0, 10, 10, 10, 13, 16, 19, 21, 23, 25, 27, 29, 31, 32, 34, 35, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 58, 59, 60, 61, 62, 63, 64, 66, 68, 70, 71, 72, 73, 74, 76, 78, 79, 80];
 Object.assign(ID_TEXT, { "Test simulation": "Simulasi ujian",
-  "Practice with explanations": "Latihan dengan pembahasan",
+  
   "Answer one question at a time; the explanation comes right after.": "Jawab satu per satu; pembahasan langsung muncul setelahnya.", "Vol. {0}": "Vol. {0}", "All parts": "Semua bagian", "Part {0}": "Bagian {0}",
   "Sentence → picture": "Kalimat → gambar", "Picture → sentence": "Gambar → kalimat", "Picture and gaps": "Gambar & isian", "Complete the paragraph": "Melengkapi paragraf", "Reading": "Bacaan", "Fill in the gaps": "Isian rumpang", "Reading comprehension": "Pemahaman bacaan",
   "Which picture matches the sentence?": "Gambar mana yang sesuai dengan kalimat?", "Which sentence matches the picture?": "Kalimat mana yang sesuai dengan gambar?", "Which word fills the gap?": "Kata mana yang mengisi bagian kosong?", "Which phrase fills the gap?": "Frasa mana yang mengisi bagian kosong?",
@@ -8653,7 +8651,7 @@ Object.assign(ID_TEXT, { "Test simulation": "Simulasi ujian",
   "End the test?": "Akhiri ujian?", "End": "Akhiri", "Leave": "Keluar",
   "Score": "Skor", "Right": "Benar", "Answered": "Dijawab", "Time": "Waktu", "Level {0}": "Level {0}",
   "Review the answers": "Lihat pembahasan", "Back": "Kembali", 
-  "Previous": "Sebelumnya", "{0}/{1} answered": "{0}/{1} terjawab", "audio + {0} s": "audio + {0} dtk", "Reset {0}?": "Reset {0}?", "All your answers in this volume will be cleared.": "Semua jawabanmu di volume ini akan dihapus.", "{0} reset": "{0} direset", "Last: {0}": "Terakhir: {0}", "Highest: {0}": "Tertinggi: {0}", "{0}/{1} done · {2} right": "{0}/{1} dikerjakan · {2} benar", "{0} questions": "{0} soal", "Continue the test": "Lanjutkan ujian", "{0}/{1} answered · {2} left": "{0}/{1} dijawab · sisa {2}", "Start a new test": "Mulai ujian baru", "Like the real test: the explanations come at the end, with your score (0–700) and level.": "Seperti ujian asli: pembahasan baru di akhir, lengkap dengan skor (0–700) dan level.", "min": "menit", "questions": "soal", "Pick a volume. Answer one question at a time; the explanation comes right after.": "Pilih volume. Jawab satu per satu, pembahasan langsung muncul setelahnya.", "Start a new test?": "Mulai ujian baru?", "The paused test will be lost.": "Ujian yang dijeda akan hilang.", "Test paused": "Ujian dijeda", "The clock is stopped. Your answers are kept, even if you close the app.": "Waktu berhenti. Jawabanmu tetap tersimpan, walaupun aplikasinya ditutup.", "Save and exit": "Simpan & keluar", "End the test and see the score": "Akhiri ujian & lihat skor", "Pause": "Jeda", "Reading score": "Skor membaca", "Fewer than {0} answers: the score is lowered in proportion.": "Kurang dari {0} jawaban: skornya dikurangi sebanding.", "With fewer than {0} answers the score is lowered in proportion.": "Kalau jawabanmu kurang dari {0}, skornya dikurangi sebanding.", "Start the test": "Mulai ujian"});
+  "Previous": "Sebelumnya", "{0}/{1} answered": "{0}/{1} terjawab", "audio + {0} s": "audio + {0} dtk", "Reset {0}?": "Reset {0}?", "All your answers in this volume will be cleared.": "Semua jawabanmu di volume ini akan dihapus.", "{0} reset": "{0} direset", "Highest: {0}": "Tertinggi: {0}", "{0} questions": "{0} soal", "Continue the test": "Lanjutkan ujian", "{0}/{1} answered · {2} left": "{0}/{1} dijawab · sisa {2}", "Start a new test": "Mulai ujian baru", "min": "menit", "questions": "soal", "Start a new test?": "Mulai ujian baru?", "The paused test will be lost.": "Ujian yang dijeda akan hilang.", "Test paused": "Ujian dijeda", "The clock is stopped. Your answers are kept, even if you close the app.": "Waktu berhenti. Jawabanmu tetap tersimpan, walaupun aplikasinya ditutup.", "Save and exit": "Simpan & keluar", "End the test and see the score": "Akhiri ujian & lihat skor", "Pause": "Jeda", "Reading score": "Skor membaca", "Fewer than {0} answers: the score is lowered in proportion.": "Kurang dari {0} jawaban: skornya dikurangi sebanding.", "With fewer than {0} answers the score is lowered in proportion.": "Kalau jawabanmu kurang dari {0}, skornya dikurangi sebanding.", "Start the test": "Mulai ujian"});
 
 function xmLoad(){ try{ const s = JSON.parse(localStorage.getItem(XM_LS) || '{}'); return {p: s.p || {}, h: s.h || []}; }catch(e){ return {p: {}, h: []}; } }
 function xmSaveSt(s){ try{ localStorage.setItem(XM_LS, JSON.stringify(s)); }catch(e){} }
@@ -8811,32 +8809,51 @@ function xmHistAdd(s, r){   // the last 20 results; the highest is never let go
   s.h.unshift(r); const top = xmBest(xmRes700(s.h));
   s.h = s.h.slice(0, 20); if(!s.h.includes(top)) s.h[19] = top;
 }
+const XM_BAND_LS = 'tocfl-xm-band-v1';
+// [answered, right, all] of a volume, or of one of its parts
+function xmDone(s, bk, part){
+  const p = s.p[bk] || {}, its = XM_DATA_K[bk].i.filter(it => !part || it[1] === part);
+  return [its.filter(it => p[it[0]] != null).length, its.filter(it => p[it[0]] === it[6]).length, its.length];
+}
+// the folder tab open: the one chosen last; at first the level of a volume begun, or the first
+function xmBandNow(s, bands){
+  let b = null; try{ b = localStorage.getItem(XM_BAND_LS); }catch(e){}
+  if(bands.includes(b)) return b;
+  const bg = XM_BOOKS.find(k => { const [d, , n] = xmDone(s, k); return d && d < n; });
+  return bg ? bg[0] : bands[0];
+}
+// a circle filled as far as it is done: green right, red wrong
+function xmRing(done, right, all, t){
+  const c = (n, col) => n ? `<circle cx="23" cy="23" r="20" stroke="${col}" pathLength="100" stroke-dasharray="${n / all * 100} 100"/>` : '';
+  return `<span class="xm-ring"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" stroke="var(--border)"/>${done > right ? c(done, '#c4473f') : ''}${c(right, '#1e9e5a')}</svg>${t}</span>`;
+}
 function xmRender(){
   const s = xmLoad(), saved = xmRunLoad();
-  const hs = xmRes700(s.h), res = r => `${r.score} · ${r.k ? XM_LADDER[r.k][0] : xmLvName(0, r.score)}`;
-  const last = hs.length ? [tx('Last: {0}', res(hs[0])), tx('Highest: {0}', res(xmBest(hs)))] : null;
-  const books = band => XM_BOOKS.filter(b => b[0] === band).map(bk => {
-    const p = s.p[bk] || {}, its = XM_DATA_K[bk].i, done = its.filter(it => p[it[0]] != null).length, right = its.filter(it => p[it[0]] === it[6]).length;
-    const go = `<span class="xm-pill">${tx('Start')}</span>`;   // always Start: the row's line already says how many are right
-    return `<button type="button" class="xm-book${done === its.length ? ' done' : ''}" data-bk="${bk}"${off}><span class="ln-seal">V${bk[1]}</span><span class="xm-bt"><b>${tx('Vol. {0}', bk[1])}</b><i><u style="width:${done / its.length * 100}%"></u></i><small>${done ? tx('{0}/{1} done · {2} right', done, its.length, right) : tx('{0} questions', its.length)}</small></span>${go}</button>`;
+  const off = rsReady(XM_KIND) ? '' : ' disabled';   // no test until its resources are downloaded
+  const hs = xmRes700(s.h), xmLvShort = r => r.k ? XM_LADDER[r.k][0] : xmLvName(0, r.score), res = r => `${r.score} · ${xmLvShort(r)}`;
+  const best = hs.length ? xmBest(hs) : null;
+  const bands = ['N', 'A', 'B'].filter(b => XM_BOOKS.some(k => k[0] === b)), cur = xmBandNow(s, bands);
+  const books = XM_BOOKS.filter(b => b[0] === cur).map(bk => {
+    const [done, right, all] = xmDone(s, bk);
+    return `<button type="button" class="xm-book" data-bk="${bk}"${off}>${xmRing(done, right, all, bk[1])}<span class="xm-bt"><b>${tx('Volume {0}', bk[1])}</b><small>${done ? tx('{0} right · {1}/{2}', right, done, all) : tx('{0} questions', all)}</small></span><span class="xm-pill${done && done < all ? ' on' : ''}">${tx(!done ? 'Start' : done < all ? 'Continue' : 'Repeat')}</span></button>`;
   }).join('');
   const sim = saved
     ? `<button type="button" class="cf-btn cf-yes xm-cta" data-resume="1">${tx('Continue the test')}<small>${XM_KIND === 'l' ? tx('{0}/{1} answered', saved.resp.length, XM_SIM_N) : tx('{0}/{1} answered · {2} left', saved.resp.length, XM_SIM_N, xmClock(saved.left))}</small></button>
        <button type="button" class="cf-btn xm-cta2" data-sim="1">${tx('Start a new test')}</button>`
     : `<button type="button" class="cf-btn cf-yes xm-cta" data-sim="1">${tx('Start the test')}</button>`;
   const simH = rsReady(XM_KIND) ? sim : sim.replace(/data-(sim|resume)="1"/g, m => m + ' disabled');
-  const LI = XM_KIND === 'l', sec = (h, b) => b ? `<div class="xm-bk-h">${h}</div>${b}` : '';
-  const off = rsReady(XM_KIND) ? '' : ' disabled';   // no test until its resources are downloaded
+  const LI = XM_KIND === 'l';
   xmWrap.innerHTML = `<div class="seg xm-kind" role="tablist"><button type="button" role="tab" data-kind="r" class="${LI ? '' : 'on'}" aria-selected="${!LI}">${tx('Reading')} <span lang="zh-TW">閱讀</span></button><button type="button" role="tab" data-kind="l" class="${LI ? 'on' : ''}" aria-selected="${LI}">${tx('Listening')} <span lang="zh-TW">聽力</span></button></div>${LI ? xaCard() : rsCard('r')}
-    <div class="xm-sec"><div class="xm-sh"><span class="xm-num">1</span><div><h3>${tx('Test simulation')}</h3><p>${tx('Like the real test: the explanations come at the end, with your score (0–700) and level.')}</p></div></div>
-      <div class="xm-chips"><span>⏱ ${XM_KIND === 'l' ? tx('audio + {0} s', XL_ANS_S) : XM_SIM_MIN + ' ' + tx('min')}</span><span>${XM_SIM_N} ${tx('questions')}</span><span>Novice → B2</span></div>
-      ${simH}${last ? `<div class="xm-last">${last.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div>
-    <div class="xm-sec"><div class="xm-sh"><span class="xm-num">2</span><div><h3>${tx('Practice with explanations')}</h3><p>${tx('Pick a volume. Answer one question at a time; the explanation comes right after.')}</p></div></div>
-      ${sec('NOVICE · N1–N2', books('N'))}${sec('BAND A · A1–A2', books('A'))}${sec('BAND B · B1–B2', books('B'))}</div>`;
+    <div class="xm-sec"><div class="xm-sh"><div><h3>${tx('Test simulation')}</h3><p>${LI ? tx('audio + {0} s', XL_ANS_S) : XM_SIM_MIN + ' ' + tx('min')} · ${XM_SIM_N} ${tx('questions')} · N1–B2</p></div>${hs.length ? `<div class="xm-pts"><b>${hs[0].score}<i>/700</i></b><small>${xmLvShort(hs[0])}</small></div>` : ''}</div>
+      ${simH}${best && best.score > hs[0].score ? `<div class="xm-last">${esc(tx('Highest: {0}', res(best)))}</div>` : ''}</div>
+    <div class="xm-tabs" role="tablist">${bands.map(b => `<button type="button" role="tab" data-band="${b}" class="${b === cur ? 'on' : ''}" aria-selected="${b === cur}">${xmBand(b)}</button>`).join('')}</div>
+    <div class="xm-fold">${books}</div>`;
 }
 xmWrap.addEventListener('click', e => {
   const kb = e.target.closest('[data-kind]');
   if(kb){ if(kb.dataset.kind !== XM_KIND){ xmUseKind(kb.dataset.kind); try{ localStorage.setItem(XM_KIND_LS, XM_KIND); }catch(e2){} xmRender(); } return; }
+  const tb = e.target.closest('[data-band]');
+  if(tb){ try{ localStorage.setItem(XM_BAND_LS, tb.dataset.band); }catch(e2){} xmRender(); return; }
   if(e.target.closest('[data-aud]')){ xaForm(); return; }
   const rg = e.target.closest('[data-rsget]'); if(rg){ rsGet(rg.dataset.rsget); return; }
   const rd = e.target.closest('[data-rsdel]'); if(rd){ rsAskDrop(rd.dataset.rsdel); return; }
@@ -10478,14 +10495,14 @@ function bpPick(v){
 const lsBearSVG = b => mascotHTML(b ? mascotOther() : mascotMine(), 'idle', 'msc');   // your bear; b: a dialog's second voice, the other bear
 let lsBearT = null;
 const LS_HINT_MS = 2400;   // the 'tap Ollie' note: this long after the voice ends
-function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
 function lsBearSet(m, who, say){
   if(LS && LS.medalHold && m !== 'talk') m = 'idle';   // a new medal on screen: the bear waits
   lsBody.querySelectorAll('.ls-bear').forEach((b, i) => {
     if(who != null && i !== who) return;
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">    if(b.dataset.m === 'talk' && m !== 'talk') lsHintLater(b);   // done talking: the 'tap me' note a while later (each time)
+    if(b.dataset.m === 'talk' && m !== 'talk') lsHintLater(b);   // done talking: the 'tap me' note a while later (each time)
     b.dataset.m = m;
     const mc = b.querySelector('tocfl-mascot');
     if(mc && m === 'talk') mc.dataset.say = say || '';   // the words: the mouth moves to them
