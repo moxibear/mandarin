@@ -602,7 +602,8 @@
   .dc.on .dc-b{ opacity:1; visibility:visible; transform:none; }
   .dc::after{ content:''; position:absolute; left:calc(50% - 4px); top:calc(100% - 4px); z-index:6; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); opacity:0; transition:opacity .15s; }   /* the bubble's arrow, under the middle of the count whatever its width */
   .dc.on::after{ opacity:1; }
-  .xm-sec{ margin:18px 0 0; padding:14px; border-radius:16px; background:var(--card-bg); border:1px solid var(--border); }
+  #xmWrap .xm-kind + *{ margin-top:18px; }   /* (the rest 10px apart, as the path's units) */
+  .xm-sec{ margin:10px 0 0; padding:14px; border-radius:16px; background:var(--card-bg); border:1px solid var(--border); }
   .xm-sh{ display:flex; gap:12px; align-items:center; } .xm-sh > div:first-child{ flex:1; min-width:0; }
   .xm-sec h3{ margin:0; font-size:1.05rem; }
   .xm-sec p{ margin:4px 0 0; color:var(--sub); font-size:.82rem; line-height:1.45; }
@@ -610,7 +611,7 @@
   .xm-pts small{ display:block; margin-top:4px; color:var(--accent); font-size:.8rem; font-weight:600; }
   .xm-last{ text-align:center; color:var(--sub); font-size:.8rem; margin-top:10px; }
   /* the levels as a folder's tabs: the one open is part of the list under it */
-  .xm-tabs{ display:flex; gap:4px; margin-top:18px; position:relative; z-index:1; }
+  .xm-tabs{ display:flex; gap:4px; margin-top:10px; position:relative; z-index:1; }
   .xm-tabs button{ flex:1; padding:10px 0 12px; margin:0 0 -1px; font:inherit; font-size:.88rem; font-weight:600; color:var(--sub); background:#1f1e19; border:1px solid var(--border); border-radius:13px 13px 0 0; cursor:pointer; }
   .xm-tabs .on{ color:var(--accent); background:var(--card-bg); border-bottom-color:var(--card-bg); }
   .xm-fold{ background:var(--card-bg); border:1px solid var(--border); border-radius:0 0 15px 15px; overflow:hidden; }
@@ -712,7 +713,7 @@
   .xm-res p{ color:var(--sub); font-size:.8rem; line-height:1.5; margin:16px 0 0; }
   .xm-kind{ margin:14px 0 0; }   /* the switch: the same as in Settings (.seg) */
   .xl-note{ display:block; margin-top:4px; font-size:.75rem; color:var(--sub); }
-  .xa-card{ display:flex; align-items:center; gap:12px; width:100%; margin:18px 0 0; padding:12px 14px; border-radius:16px; border:1px solid var(--border); background:var(--card-bg); color:var(--text); font:inherit; text-align:left; cursor:pointer; }
+  .xa-card{ display:flex; align-items:center; gap:12px; width:100%; margin:10px 0 0; padding:12px 14px; border-radius:16px; border:1px solid var(--border); background:var(--card-bg); color:var(--text); font:inherit; text-align:left; cursor:pointer; }
   .xa-card > span:first-child{ flex:1; min-width:0; }
   .xa-card > em, .xa-card > .xa-ok{ flex:none; text-align:center; }   .xa-card > .xa-pg{ flex:none; width:90px; }   /* buttons as wide as their word */
   .xa-card > .xa-ok{ font-size:1.1rem; }
@@ -7811,7 +7812,6 @@ function backupData(){
     exam: xmLoadK('r'),                                  // the TOCFL reading test: practice answers, simulation results
     examRun: xmRunLoadK('r'),                            // a simulation left halfway: it goes on where it stopped
     listen: xmLoadK('l'), listenRun: xmRunLoadK('l'),    // the same for the listening test
-    examKind: XM_KIND,                                   // the test panel on reading or listening
     learnOpen: lnOpenLoad(),                             // the units opened or closed on the path
     hzFont: HZ_FONT,                                     // 黑體 / 楷體
     buddy: mascotMineV,                                  // your bear: Ollie or Misha
@@ -7914,7 +7914,6 @@ function importBackup(data){
         else if(run in data){ try{ localStorage.removeItem(K.run); }catch(e){} }   // none in the file: no old one left half-done here
         if(data[st] && typeof data[st] === 'object'){ try{ localStorage.setItem(K.ls, JSON.stringify({p: data[st].p || {}, h: Array.isArray(data[st].h) ? data[st].h : []})); }catch(e){} }
       });
-      if(data.examKind === 'r' || data.examKind === 'l'){ xmUseKind(data.examKind); try{ localStorage.setItem(XM_KIND_LS, XM_KIND); }catch(e){} }
       xmRender();
       if(data.learnOpen && typeof data.learnOpen === 'object' && !Array.isArray(data.learnOpen)){
         const o = {}; Object.keys(data.learnOpen).slice(0, 500).forEach(k => { if(k.length < 40 && typeof data.learnOpen[k] === 'boolean') o[k] = data.learnOpen[k]; });
@@ -8810,18 +8809,11 @@ function xmHistAdd(s, r){   // the last 20 results; the highest is never let go
   s.h.unshift(r); const top = xmBest(xmRes700(s.h));
   s.h = s.h.slice(0, 20); if(!s.h.includes(top)) s.h[19] = top;
 }
-const XM_BAND_LS = 'tocfl-xm-band-v1';
+let xmTab = 'A';   // the folder tab open: Band A each time the app starts
 // [answered, right, all] of a volume, or of one of its parts
 function xmDone(s, bk, part){
   const p = s.p[bk] || {}, its = XM_DATA_K[bk].i.filter(it => !part || it[1] === part);
   return [its.filter(it => p[it[0]] != null).length, its.filter(it => p[it[0]] === it[6]).length, its.length];
-}
-// the folder tab open: the one chosen last; at first the level of a volume begun, or the first
-function xmBandNow(s, bands){
-  let b = null; try{ b = localStorage.getItem(XM_BAND_LS); }catch(e){}
-  if(bands.includes(b)) return b;
-  const bg = XM_BOOKS.find(k => { const [d, , n] = xmDone(s, k); return d && d < n; });
-  return bg ? bg[0] : bands[0];
 }
 // a circle filled as far as it is done: green right, red wrong
 function xmRing(done, right, all, t){
@@ -8833,10 +8825,10 @@ function xmRender(){
   const off = rsReady(XM_KIND) ? '' : ' disabled';   // no test until its resources are downloaded
   const hs = xmRes700(s.h), xmLvShort = r => r.k ? XM_LADDER[r.k][0] : xmLvName(0, r.score), res = r => `${r.score} · ${xmLvShort(r)}`;
   const best = hs.length ? xmBest(hs) : null;
-  const bands = ['N', 'A', 'B'].filter(b => XM_BOOKS.some(k => k[0] === b)), cur = xmBandNow(s, bands);
+  const bands = ['N', 'A', 'B'].filter(b => XM_BOOKS.some(k => k[0] === b)), cur = bands.includes(xmTab) ? xmTab : bands[0];
   const books = XM_BOOKS.filter(b => b[0] === cur).map(bk => {
     const [done, right, all] = xmDone(s, bk);
-    return `<button type="button" class="xm-book" data-bk="${bk}"${off}>${xmRing(done, right, all, bk[1])}<span class="xm-bt"><b>${tx('Volume {0}', bk[1])}</b><small>${done ? tx('{0} right · {1}/{2}', right, done, all) : tx('{0} questions', all)}</small></span><span class="xm-pill${done < all ? ' on' : ''}">${tx(!done ? 'Start' : done < all ? 'Continue' : 'Repeat')}</span></button>`;
+    return `<button type="button" class="xm-book" data-bk="${bk}"${off}>${xmRing(done, right, all, 'V' + bk[1])}<span class="xm-bt"><b>${tx('Volume {0}', bk[1])}</b><small>${done ? tx('{0} right · {1}/{2}', right, done, all) : tx('{0} questions', all)}</small></span><span class="xm-pill${done < all ? ' on' : ''}">${tx(!done ? 'Start' : done < all ? 'Continue' : 'Repeat')}</span></button>`;
   }).join('');
   const sim = saved
     ? `<button type="button" class="cf-btn cf-yes xm-cta" data-resume="1">${tx('Continue the test')}<small>${XM_KIND === 'l' ? tx('{0}/{1} answered', saved.resp.length, XM_SIM_N) : tx('{0}/{1} answered · {2} left', saved.resp.length, XM_SIM_N, xmClock(saved.left))}</small></button>
@@ -8852,9 +8844,9 @@ function xmRender(){
 }
 xmWrap.addEventListener('click', e => {
   const kb = e.target.closest('[data-kind]');
-  if(kb){ if(kb.dataset.kind !== XM_KIND){ xmUseKind(kb.dataset.kind); try{ localStorage.setItem(XM_KIND_LS, XM_KIND); }catch(e2){} xmRender(); } return; }
+  if(kb){ if(kb.dataset.kind !== XM_KIND){ xmUseKind(kb.dataset.kind); xmRender(); } return; }
   const tb = e.target.closest('[data-band]');
-  if(tb){ try{ localStorage.setItem(XM_BAND_LS, tb.dataset.band); }catch(e2){} xmRender(); return; }
+  if(tb){ xmTab = tb.dataset.band; xmRender(); return; }
   if(e.target.closest('[data-aud]')){ xaForm(); return; }
   const rg = e.target.closest('[data-rsget]'); if(rg){ rsGet(rg.dataset.rsget); return; }
   const rd = e.target.closest('[data-rsdel]'); if(rd){ rsAskDrop(rd.dataset.rsdel); return; }
@@ -9434,8 +9426,7 @@ function xmUseKind(k){
   XM_LADDER = [['Novice', '準備級', 0], ['A1', '入門級', c.cat[2]], ['A2', '基礎級', c.cat[3]], ['B1', '進階級', c.cat[4]], ['B2', '高階級', c.cat[5]]];
   XM_NOV_CAT = [c.cat[0], c.cat[1]]; XM_NOV_PASS = c.pass.N; xmAnchors = null;
 }
-const XM_KIND_LS = 'tocfl-xm-kind-v1';
-xmUseKind((() => { try{ return localStorage.getItem(XM_KIND_LS) || 'r'; }catch(e){ return 'r'; } })());
+xmUseKind('r');   // Reading each time the app starts
 // a test's saved state, of either kind (for the backup)
 function xmLoadK(k){ try{ const s = JSON.parse(localStorage.getItem(XM_KINDS[k].ls) || '{}'); return {p: s.p || {}, h: s.h || []}; }catch(e){ return {p: {}, h: []}; } }
 function xmRunLoadK(k){ try{ const r = JSON.parse(localStorage.getItem(XM_KINDS[k].run) || 'null'); return r && r.resp && r.cur ? r : null; }catch(e){ return null; } }
@@ -10497,14 +10488,14 @@ function bpPick(v){
   if(v === 'brown') mascotBrownWarm();
   document.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => m.setAttribute('variant', m.closest('.ls-bear.b') ? mascotOther() : v));
   document.querySelectorAll('.ls-hint span').forEach(h => h.textContent = tx('Tap {0} to hear it again', mascotName()));
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  document.querySelectorAll('img.bear-ic').forEach(i => i.src = bearHead());
+  document.querySelectorAll('img.bear-ic').forEach(i => i.src = bearHead());
 }
 const lsBearSVG = b => mascotHTML(b ? mascotOther() : mascotMine(), 'idle', 'msc');   // your bear; b: a dialog's second voice, the other bear
 let lsBearT = null;
 const LS_HINT_MS = 2400;   // the 'tap Ollie' note: this long after the voice ends
-function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
 function lsBearSet(m, who, say){
   if(LS && LS.medalHold && m !== 'talk') m = 'idle';   // a new medal on screen: the bear waits
   lsBody.querySelectorAll('.ls-bear').forEach((b, i) => {
