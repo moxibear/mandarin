@@ -1816,7 +1816,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Reset this volume": "Reset volume ini", "Continue from question {0}": "Lanjut dari soal {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Reset this volume": "Reset volume ini", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today!": "1 orang belajar hari ini!", "{0} people studied today!": "{0} orang belajar hari ini!",
@@ -8868,12 +8868,12 @@ xmWrap.addEventListener('click', e => {
   const bb = e.target.closest('[data-bk]'); if(bb) xmPickPart(bb.dataset.bk);
 });
 function xmPickPart(bk){
-  const s = xmLoad(), p = s.p[bk] || {}, its = XM_DATA_K[bk].i, [done, right, all] = xmDone(s, bk), next = its.find(it => p[it[0]] == null);
+  const s = xmLoad(), its = XM_DATA_K[bk].i, [done, right, all] = xmDone(s, bk);
   const parts = [...new Set(its.map(it => it[1]))];
   const sum = [right ? `<i>${tx('{0} right', right)}</i>` : '', done > right ? `<u>${tx('{0} wrong', done - right)}</u>` : '', done && done < all ? tx('{0} left', all - done) : ''].filter(Boolean).join(' · ') || tx('{0} questions', all);
   openForm(`<div class="fm-title">${esc(xmBand(bk))} · ${tx('Volume {0}', bk[1])}</div><div class="xm-sum">${sum}</div>
     <div class="xm-parts">${parts.map(pt => { const [d, c, a] = xmDone(s, bk, pt); return `<button type="button" data-part="${pt}">${xmRing(d, c, a, pt)}<span class="xm-bt"><b>${esc(xmPartName(bk, pt))}</b><small>${d ? tx('{0} right · {1}/{2}', c, d, a) : tx('{0} questions', a)}</small></span><svg class="xm-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join('')}</div>
-    <button type="button" class="cf-btn cf-yes xm-go" data-part="0">${!done ? tx('Start') : next ? tx('Continue from question {0}', next[0]) : tx('Repeat')}</button>
+    <button type="button" class="cf-btn cf-yes xm-go" data-part="0">${!done ? tx('Start') : done < all ? tx('Continue') : tx('Repeat')}</button>
     ${done ? `<button type="button" class="xm-rs" id="xmBkReset">${tx('Reset this volume')}</button>` : ''}`);
   fmBox.classList.add('narrow');
   const rb = document.getElementById('xmBkReset');
@@ -10493,10 +10493,10 @@ function bpPick(v){
   document.querySelectorAll('img.bear-ic').forEach(i => i.src = bearHead());
 }
 const lsBearSVG = b => mascotHTML(b ? mascotOther() : mascotMine(), 'idle', 'msc');   // your bear; b: a dialog's second voice, the other bear
+let lsBearT = null;
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">let lsBearT = null;
-const LS_HINT_MS = 2400;   // the 'tap Ollie' note: this long after the voice ends
+<script type="text/plain" class="appSrc">const LS_HINT_MS = 2400;   // the 'tap Ollie' note: this long after the voice ends
 function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
 function lsBearSet(m, who, say){
   if(LS && LS.medalHold && m !== 'talk') m = 'idle';   // a new medal on screen: the bear waits
