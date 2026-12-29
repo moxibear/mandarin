@@ -626,7 +626,6 @@
   .xm-pzi{ width:72px; height:72px; margin:0 auto 14px; border-radius:50%; background:rgba(224,139,43,.15); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1.4rem; letter-spacing:-2px; }
   .xm-pzb{ display:flex; flex-direction:column; gap:10px; max-width:320px; margin:26px auto 0; }
   .xm-pzb .cf-btn{ padding:13px 0; font-size:1rem; }
-  .xm-parts .cf-btn.xm-rs{ justify-content:center; }
   .xm-bands{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
   .xm-band{ padding:12px 10px; border-radius:14px; border:1.5px solid var(--accent); background:transparent; color:var(--text); font:inherit; cursor:pointer; text-align:center; }
   .xm-band b{ display:block; font-size:1.05rem; }
@@ -634,12 +633,14 @@
   .xm-band em{ display:block; font-style:normal; color:var(--accent); font-weight:700; font-size:.78rem; margin-top:6px; min-height:1em; }
   .xm-book:disabled{ opacity:.45; cursor:default; }   .xm-cta:disabled, .xm-cta2:disabled{ opacity:.45; cursor:default; }
   .xm-book .xm-bt{ flex:1; min-width:0; }
-  .xm-parts{ display:flex; flex-direction:column; gap:8px; margin-top:12px; }
-  .xm-parts .cf-btn{ display:flex; justify-content:space-between; gap:10px; padding:11px 14px; text-align:left; font-weight:600; }
-  .xm-parts .cf-btn span{ color:var(--sub); font-weight:400; font-variant-numeric:tabular-nums; }
-  .xm-parts .cf-btn[data-part]{ position:relative; isolation:isolate; overflow:hidden; }
-  .xm-parts .cf-btn[data-part]::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:var(--p, 0%); background:var(--accent); border-radius:inherit; z-index:-1; }   /* filled as far as it is done (the orange of a main button), its end rounded */
-  .xm-parts .cf-btn[style*="--p:100%"]{ color:#fff; }   .xm-parts .cf-btn[style*="--p:100%"] span{ color:inherit; opacity:.85; }   /* all done: white on the orange, as the main button */
+  .xm-sum{ color:var(--sub); font-size:.84rem; text-align:center; margin:-3px 0 12px; } .xm-sum i{ font-style:normal; color:#38b574; } .xm-sum u{ text-decoration:none; color:#e0655d; }
+  .xm-parts{ margin:0 -4px; border-bottom:1px solid var(--border); }
+  .xm-parts button{ display:flex; align-items:center; gap:12px; width:100%; padding:9px 4px; border:0; border-top:1px solid var(--border); background:transparent; color:var(--text); font:inherit; text-align:left; cursor:pointer; }
+  .xm-parts .xm-ring{ width:36px; height:36px; font-size:.86rem; } .xm-parts .xm-bt{ flex:1; min-width:0; }
+  .xm-parts b{ display:block; font-size:.92rem; font-weight:600; } .xm-parts small{ display:block; color:var(--sub); font-size:.78rem; font-variant-numeric:tabular-nums; }
+  .xm-ch{ flex:none; width:15px; height:15px; fill:none; stroke:var(--sub); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .xm-go{ display:block; width:100%; margin-top:14px; }
+  .xm-rs{ display:block; margin:8px auto -8px; padding:8px 16px; border:0; background:transparent; color:var(--sub); font:inherit; font-size:.84rem; cursor:pointer; }
   /* a test running: full screen */
   #xmRun{ position:fixed; inset:0; z-index:58; background:var(--bg); display:none; flex-direction:column; overflow:hidden; }
   #xmRun.on{ display:flex; }
@@ -1815,7 +1816,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Reset this volume": "Reset volume ini", "Continue from question {0}": "Lanjut dari soal {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today!": "1 orang belajar hari ini!", "{0} people studied today!": "{0} orang belajar hari ini!",
@@ -8867,14 +8868,13 @@ xmWrap.addEventListener('click', e => {
   const bb = e.target.closest('[data-bk]'); if(bb) xmPickPart(bb.dataset.bk);
 });
 function xmPickPart(bk){
-  const s = xmLoad(), p = s.p[bk] || {}, its = XM_DATA_K[bk].i;
+  const s = xmLoad(), p = s.p[bk] || {}, its = XM_DATA_K[bk].i, [done, right, all] = xmDone(s, bk), next = its.find(it => p[it[0]] == null);
   const parts = [...new Set(its.map(it => it[1]))];
-  const cnt = f => { const l = its.filter(f); return `${l.filter(it => p[it[0]] != null).length}/${l.length}`; };
-  const pct = f => { const l = its.filter(f); return l.length ? Math.round(l.filter(it => p[it[0]] != null).length / l.length * 100) : 0; };   // how much of it is done: filled that far
-  openForm(`<div class="fm-title">${esc(xmBookName(bk))}</div><div class="xm-parts">
-    <button type="button" class="cf-btn" data-part="0" style="--p:${pct(() => true)}%">${tx('All parts')}<span>${cnt(() => true)}</span></button>
-    ${parts.map(pt => `<button type="button" class="cf-btn" data-part="${pt}" style="--p:${pct(it => it[1] === pt)}%">${tx('Part {0}', pt)} · ${esc(xmPartName(bk, pt))}<span>${cnt(it => it[1] === pt)}</span></button>`).join('')}</div>
-    ${Object.keys(p).length ? `<div class="xm-parts"><button type="button" class="cf-btn cf-danger xm-rs" id="xmBkReset">${tx('Reset')}</button></div>` : ''}`);
+  const sum = [right ? `<i>${tx('{0} right', right)}</i>` : '', done > right ? `<u>${tx('{0} wrong', done - right)}</u>` : '', done && done < all ? tx('{0} left', all - done) : ''].filter(Boolean).join(' · ') || tx('{0} questions', all);
+  openForm(`<div class="fm-title">${esc(xmBand(bk))} · ${tx('Volume {0}', bk[1])}</div><div class="xm-sum">${sum}</div>
+    <div class="xm-parts">${parts.map(pt => { const [d, c, a] = xmDone(s, bk, pt); return `<button type="button" data-part="${pt}">${xmRing(d, c, a, pt)}<span class="xm-bt"><b>${esc(xmPartName(bk, pt))}</b><small>${d ? tx('{0} right · {1}/{2}', c, d, a) : tx('{0} questions', a)}</small></span><svg class="xm-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join('')}</div>
+    <button type="button" class="cf-btn cf-yes xm-go" data-part="0">${!done ? tx('Start') : next ? tx('Continue from question {0}', next[0]) : tx('Repeat')}</button>
+    ${done ? `<button type="button" class="xm-rs" id="xmBkReset">${tx('Reset this volume')}</button>` : ''}`);
   fmBox.classList.add('narrow');
   const rb = document.getElementById('xmBkReset');
   if(rb) rb.onclick = () => {
@@ -10493,11 +10493,11 @@ function bpPick(v){
   document.querySelectorAll('img.bear-ic').forEach(i => i.src = bearHead());
 }
 const lsBearSVG = b => mascotHTML(b ? mascotOther() : mascotMine(), 'idle', 'msc');   // your bear; b: a dialog's second voice, the other bear
-let lsBearT = null;
-const LS_HINT_MS = 2400;   // the 'tap Ollie' note: this long after the voice ends
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
+<script type="text/plain" class="appSrc">let lsBearT = null;
+const LS_HINT_MS = 2400;   // the 'tap Ollie' note: this long after the voice ends
+function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
 function lsBearSet(m, who, say){
   if(LS && LS.medalHold && m !== 'talk') m = 'idle';   // a new medal on screen: the bear waits
   lsBody.querySelectorAll('.ls-bear').forEach((b, i) => {
