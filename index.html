@@ -3214,7 +3214,7 @@ const GP = [
     t => t.some((w, i) => w === '從' && i + 2 < t.length && !/^(來|不|沒|此|而|未|中|頭|今|容|事)$/.test(t[i + 1]) && t.slice(i + 2, i + 7).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1) || /(來|去|起)$/.test(x) && x.length <= 3))],
   [6, 'S + 到 + tempat + V', 'S + 到 + place + V', 'pergi / datang ke suatu tempat untuk V (到圖書館找書 = ke perpustakaan cari buku)', 'go / come to a place to V (到圖書館找書 = go to the library to look for a book)',
 </script>
-<script>__ldp(69)</script>
+<script>__ldp(68)</script>
 <script type="text/plain" class="appSrc">    t => !t.includes('從') && t.some((w, i) => w === '到' && i > 0 && i + 2 < t.length && !gpVerb(t[i - 1]) && !/^(一|直|等|由|自|到|了|得|不|沒|還|才|就|快|已經|剛|終於|好|完|多|遲|早|收|想|看|聽|找|買|拿|感|遇|碰|受|達|做|說|提|回|來|走|跑|搬|送|寄|傳|輪|直到|等到|延長|提前|延後|改|數|排|降|升|漲|跌)$/.test(t[i - 1]) && !/^(意識|夢|調|嫁|搬|送|派|帶|趕|下|照|放|貨|新|每|輪|分|升|降|傳|移|談|講|提|學|用|活|住|坐|站|掛|貼|寫|丟|扔|掉|落|摔|灑|潑|濺|垂|伸|爬|飛|游|開|騎|追|逃|躲|退|進|出|上|過|春天|夏天|秋天|冬天|時間)$/.test(t[i - 1]) && /(館|場|站|店|園|校|家|院|裡|國|區|室|房|廳|處|所|市|鎮|村|部|行|樓|廟|寺|港|局|公司|工廠|現場|災區|海關|網站|前面|外面|這裡|那裡|這兒|那兒|鄉下|山上|海邊|國外|台灣|臺灣|日本|美國|台北|臺北|高雄|台中|臺中|台南|臺南|邊|上|中心|社|廠|庫|島|洲|城|街|路|會|班|系|科|台|臺|櫃台|櫃檯|窗口|門口)$/.test(t[i + 1]) && !/^(晚上|早上|以上|馬上|身上|世上|基本上|事實上)$/.test(t[i + 1]) && t.slice(i + 2, i + 5).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1)))],
   [6, 'S + 給 + orang + V', 'S + 給 + person + V', 'melakukan V untuk / kepada seseorang (給他打電話 = menelepon dia)', 'do V for / to someone (給他打電話 = phone him)',
     t => t.some((w, i) => w === '給' && i > 0 && i + 2 < t.length && !gpVerb(t[i - 1]) && !/^(了|過|得|不|沒|沒有|別|交|送|寄|借|還|賣|拿|帶|傳|遞|發|分|捐|獻|讓|嫁|租|留|買|寫|打|付|頒|請|想|要|會|能|可以|應該|必須)$/.test(t[i - 1]) && !gpVerb(t[i + 1]) && !/^(了|過|的|予)$/.test(t[i + 1]) && !/^(交通|生活|工作|學習)$/.test(t[i + 2]) && (gpVerb(t[i + 2]) || /^(打|帶來|添|看|聽|吃|喝|用|開|留|買|澆水|講|介紹|做|寫|送|穿|戴|玩|住|讀|念)$/.test(t[i + 2])))],
@@ -5647,7 +5647,7 @@ window.addEventListener('resize', () => {
   pagerResizeT = setTimeout(() => {
     const ps = pageSize();
     if(ps !== lastPageSize){ page = Math.floor((page - 1) * lastPageSize / ps) + 1; lastPageSize = ps; renderPage(); }
-    else if(!(document.activeElement && document.activeElement.closest('.pg-jump-wrap'))) renderPager();   // keep an open page-number box
+    else { fitPy(); if(!(document.activeElement && document.activeElement.closest('.pg-jump-wrap'))) renderPager(); }   // keep an open page-number box
   }, 150);
 });
 // The "+ add card" tile shows first when exactly one of your own groups is selected (not while searching or in a quiz).
@@ -5666,6 +5666,15 @@ function makeAddTile(code){
   t.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openCardDialog(code); } });
   return t;
 }
+// a card's pinyin on one line: a long one (two readings, zhōng / zhòng; four syllables) a little smaller, so the meaning keeps its room.
+// Under 11px it takes two lines after all
+function fitPy(){
+  const ps = [...grid.querySelectorAll('.back .pinyin')];
+  ps.forEach(p => { p.style.fontSize = ''; p.style.whiteSpace = 'nowrap'; });
+  const box = ps.length ? ps[0].parentNode : null, room = box ? box.clientWidth - 2 * parseFloat(getComputedStyle(box).paddingLeft) - 4 : 0;   // (it grows past the card's padding by itself)
+  const fit = ps.map(p => room > 0 && p.scrollWidth > room ? parseFloat(getComputedStyle(p).fontSize) * room / p.scrollWidth : 0);   // measured all together, then set: one layout
+  ps.forEach((p, i) => { if(!fit[i]) return; p.style.fontSize = Math.max(11, fit[i]).toFixed(1) + 'px'; if(fit[i] < 11) p.style.whiteSpace = ''; });
+}
 function renderPage(){
   grid.innerHTML = '';
   const V = viewList();
@@ -5680,7 +5689,7 @@ function renderPage(){
   const end = Math.min(start + pageSize(), V.length);
   const frag = document.createDocumentFragment();
   for(let i = start; i < end; i++) frag.appendChild(V[i] === -1 ? makeAddTile(addTarget()) : makeCard(D[V[i]]));
-  grid.appendChild(frag);
+  grid.appendChild(frag); fitPy();
   renderPager();
   saveSession();
 }
