@@ -8099,7 +8099,7 @@ function xmRender(){
   const simH = rsReady(XM_KIND) ? sim : sim.replace(/data-(sim|resume)="1"/g, m => m + ' disabled');
   const LI = XM_KIND === 'l';   // listening: as long as its recordings (longer at a higher level) and 10 s a question
   xmWrap.innerHTML = `<div class="seg xm-kind" role="tablist"><button type="button" role="tab" data-kind="r" class="${LI ? '' : 'on'}" aria-selected="${!LI}">${tx('Reading')}</button><button type="button" role="tab" data-kind="l" class="${LI ? 'on' : ''}" aria-selected="${LI}">${tx('Listening')}</button></div><div class="wd">${LI ? xaCard() : rsCard('r')}
-    <div class="xm-sec"><h3>${tx('Test simulation')}</h3><p>${LI ? '± 15–40' : XM_SIM_MIN} ${tx('min')} · ${XM_SIM_N} ${tx('questions')} · N1–B2</p>
+    <div class="xm-sec"><h3>${tx('Test simulation')}</h3><p>${LI ? '15–40' : XM_SIM_MIN} ${tx('min')} · ${XM_SIM_N} ${tx('questions')} · N1–B2</p>
       <div class="xm-pts">${[['Last score', hs[0]], ['Highest score', hs.length ? xmBest(hs) : null]].map(([t, x]) => { const m = x ? xmMedal(x) : ''; return `<div><button type="button" class="xm-md${m ? '' : ' no'}" aria-label="${escAttr(tx('Medals'))}">${lnMedal(m || 'q')}</button><span><small>${tx(t)}</small>${x ? `<b>${x.score}</b><em>${esc(xmLvShort(x))}</em>` : '<b>–</b>'}</span></div>`; }).join('')}</div>${simH}</div></div>
     <div class="wd"><div class="xm-tabs" role="tablist">${bands.map(b => `<button type="button" role="tab" data-band="${b}" class="${b === cur ? 'on' : ''}" aria-selected="${b === cur}">${xmBand(b)}</button>`).join('')}</div>
     <div class="xm-fold">${books}</div></div>`;
