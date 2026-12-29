@@ -1325,6 +1325,7 @@
   .ph-klink{ color:var(--accent); }
   /* a tab tapped on a phone: the old page slides out, the new one in (tabTap) */
   html[data-vt] #tabs{ view-transition-name:tabs; }
+  html[data-vt] .card:not(.flipped) .back, html[data-vt] .card.flipped .front{ visibility:hidden; }   /* iPhone's picture of the page shows a card's far side too: it seemed to open and shut */
   html[data-vt]::view-transition{ background:var(--bg); pointer-events:none; }
   html[data-vt]::view-transition-group(tabs), html[data-vt]::view-transition-new(tabs){ animation:none; } html[data-vt]::view-transition-old(tabs){ display:none; }
   html[data-vt]::view-transition-old(root), html[data-vt]::view-transition-new(root){ mix-blend-mode:normal; animation:vtIn .3s cubic-bezier(.22,.8,.24,1) both; }
