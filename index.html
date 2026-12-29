@@ -1323,6 +1323,14 @@
   .ph-err{ margin-top:6px; font-size:.7rem; opacity:.7; word-break:break-word; }
   .ph-note{ text-align:center; color:var(--sub); font-size:.85rem; margin-top:16px; }
   .ph-klink{ color:var(--accent); }
+  /* a tab tapped on a phone: the old page slides out, the new one in (tabTap) */
+  html[data-vt] #tabs{ view-transition-name:tabs; }
+  html[data-vt]::view-transition{ background:var(--bg); pointer-events:none; }
+  html[data-vt]::view-transition-group(tabs), html[data-vt]::view-transition-new(tabs){ animation:none; } html[data-vt]::view-transition-old(tabs){ display:none; }
+  html[data-vt]::view-transition-old(root), html[data-vt]::view-transition-new(root){ mix-blend-mode:normal; animation:vtIn .3s cubic-bezier(.22,.8,.24,1) both; }
+  html[data-vt]::view-transition-new(root){ --vt:100%; } html[data-vt=b]::view-transition-new(root){ --vt:-100%; }
+  html[data-vt]::view-transition-old(root){ --vt:-100%; animation-name:vtOut; } html[data-vt=b]::view-transition-old(root){ --vt:100%; }
+  @keyframes vtIn{ from{ transform:translateX(var(--vt)); } } @keyframes vtOut{ to{ transform:translateX(var(--vt)); } }
   /* ---- a laptop (or a tablet held sideways): the bar is a menu down the left side; the pages in two columns ---- */
   @media (min-width:1024px){
     :root{ --side:208px; --tabs:20px; }
@@ -8963,7 +8971,23 @@ function tabGo(to){
   if(to === 'r' || to === 's'){ pgSet(to); return; }
   modeTo(to); if(pgNow) pgSet('');
 }
-tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if(b) tabGo(b.dataset.t); });
+// a tab tapped on a phone: the page slides in from its side, as with a swipe, also past the ones between; the bar stays still.
+// The browser moves two pictures of the pages (view transitions); where it can't, or in a wide window, the page just changes
+function tabTap(to){
+  const from = tabTap.to || pgNow || modeNow(), at = k => 'rlcxs'.indexOf(k), html = document.documentElement;
+  const over = to === 'l' && lessonEl.classList.contains('on') || to === 'x' && xmRun.classList.contains('on');   // a lesson or a practice waits there: it lies over the bar
+  if(to === from || over || WIDE.matches || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches){ tabGo(to); return; }
+  html.dataset.vt = at(to) > at(from) ? 'f' : 'b';
+  tabTap.to = to; const t = document.startViewTransition(() => { if(tabTap.to === to) tabTap.to = ''; tabGo(to); });   // to: on its way, not open yet
+  tabTap.t = t; t.ready.catch(() => {});   // (skipped by the next tap)
+  t.finished.finally(() => { if(tabTap.t === t) delete html.dataset.vt; });
+}
+tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if(b) tabTap(b.dataset.t); });
+document.addEventListener('click', e => {   // while the pictures move, the browser gives a tap to the page as a whole: the tab under it is found by its place
+  if(!document.documentElement.dataset.vt || e.target.closest('#tabs')) return;
+  const b = [...tabsEl.querySelectorAll('[data-t]')].find(x => { const r = x.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom + 40; });
+  if(b) tabTap(b.dataset.t);
+}, true);
 // a lesson tapped: its words (a review / test: what it is), then Start
 function lnOpenLesson(l){
   if(l.grammar){ lsStart(l); return; }
@@ -9696,7 +9720,9 @@ function lsLayout(){
 // held (half a second), a bear in a lesson opens the choice of bear: Moxi or Misha. A tap there picks one, and it waves
 function bpHold(b){
   let t = 0, x0 = 0, y0 = 0;
-  const stop = () => clearTimeout(t);
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">  const stop = () => clearTimeout(t);
   b.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; b._held = false; stop(); t = setTimeout(() => { b._held = true; bpOpen(); }, 500); });
   b.addEventListener('pointermove', e => { if(Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 12) stop(); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => b.addEventListener(k, stop));
@@ -9709,9 +9735,7 @@ function bpOpen(){
     ov.innerHTML = `<div class="confirm-card bp-card" role="dialog" aria-modal="true" aria-labelledby="bpTitle"><span class="x-close"><button type="button" class="x-btn" aria-label="${escAttr(tx('Close'))}">✕</button></span>
       <div class="cf-title" id="bpTitle"></div><div class="bp-row">${['bear', 'brown'].map(v => `<button type="button" class="bp-opt" data-v="${v}">${mascotHTML(v, 'idle')}<span>${mascotName(v)}</span></button>`).join('')}</div>
       <div class="bp-snd"><div class="qs-row"><div class="qs-label" id="bpSndL"></div><div class="seg" id="bpSnd">${['off'].concat(Object.keys(TTS_SPEEDS)).map(v => `<button type="button" data-v="${v}"></button>`).join('')}</div></div><div class="bp-note" id="bpNote" hidden></div></div>
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">      <div class="cf-actions"><button type="button" class="cf-btn bp-no">${esc(tx('Cancel'))}</button><button type="button" class="cf-btn cf-yes bp-yes">${esc(tx('Save'))}</button></div></div>`;
+      <div class="cf-actions"><button type="button" class="cf-btn bp-no">${esc(tx('Cancel'))}</button><button type="button" class="cf-btn cf-yes bp-yes">${esc(tx('Save'))}</button></div></div>`;
     document.body.appendChild(ov);
     const close = () => { ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); };
     ov.addEventListener('click', e => { if(e.target === ov || e.target.closest('.x-btn')) close(); });
