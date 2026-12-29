@@ -7987,7 +7987,7 @@ function drawSettings(){
       + row(tx('Pinyin tones'), seg('stPy', d.py, [['spoken', tx('Spoken')], ['dict', tx('Dictionary')]]))
       + row(tx('Hanzi font'), seg('stFont', d.font, [['hei', '黑體'], ['kai', '楷體']]))
       + (FS_OK ? sw('stFs', tx('Fullscreen'), d.fs) : ''))
-    + group(tx('Sound'), !HAS_TTS ? '' : sw('stSound', tx('Sound'), d.sound)
+    + group('Audio', !HAS_TTS ? '' : sw('stSound', tx('Sound'), d.sound)
       + (d.sound ? `<button type="button" class="st-row" id="stVoice"><span>${tx('Voice')}</span><em>${esc(vo ? vo.name.replace(/\s*\((premium|enhanced|compact)\)\s*$/i, '') : tx('Automatic'))}</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>` : ''))
     + group(tx('Data'), row(tx('Backup'), `<div class="st-seg act"><button type="button" id="stExport">${tx('Export')}</button><button type="button" id="stImport">${tx('Import')}</button></div>`)
       + rst('stPath', tx('Path progress'), Object.keys(ls.done).length || Object.keys(ls.srs).length) + rst('stRep', tx('Report history'), Object.keys(HIST.days).length))
