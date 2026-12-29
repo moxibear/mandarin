@@ -589,7 +589,7 @@
   .xm-sec h3{ margin:0; font-size:1.05rem; }
   .xm-sec p{ margin:4px 0 0; color:var(--sub); font-size:.82rem; line-height:1.45; }
   /* the levels as a folder's tabs: the one open is part of the list under it */
-  .xm-pts{ display:grid; grid-template-columns:1fr 1fr; margin-top:13px; border:1px solid var(--border); border-radius:12px; } .xm-pts div{ display:flex; align-items:center; justify-content:space-between; gap:6px; padding:11px 14px 11px 13px; } .xm-pts div + div{ border-left:1px solid var(--border); }
+  .xm-pts{ display:grid; grid-template-columns:1fr 1fr; margin-top:13px; border:1px solid var(--border); border-radius:12px; } .xm-pts div{ display:flex; align-items:center; gap:13px; padding:11px 8px 11px 14px; } @media (max-width:359px){ .xm-pts div{ gap:9px; padding-left:10px; } } .xm-pts div + div{ border-left:1px solid var(--border); }
   .xm-md{ flex:none; display:block; width:38px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; } .xm-md:active{ opacity:.7; } .xm-md svg{ display:block; width:100%; height:auto; filter:drop-shadow(0 0 1.5px var(--mg)) drop-shadow(0 0 7px var(--mg)); } .xm-md.no svg{ filter:none; }   /* a score's medal, aglow; none yet: a plain ? */
   .xm-mds{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px 8px; margin-top:20px; text-align:center; }
   .xm-mds svg{ display:block; width:58px; height:auto; margin:0 auto 9px; filter:drop-shadow(0 0 1.5px var(--mg)) drop-shadow(0 0 8px var(--mg)); } .xm-mds b{ display:block; font-size:.95rem; font-weight:700; } .xm-mds small{ display:block; margin-top:1px; color:var(--sub); font-size:.78rem; }
@@ -8100,7 +8100,7 @@ function xmRender(){
   const LI = XM_KIND === 'l';
   xmWrap.innerHTML = `<div class="seg xm-kind" role="tablist"><button type="button" role="tab" data-kind="r" class="${LI ? '' : 'on'}" aria-selected="${!LI}">${tx('Reading')}</button><button type="button" role="tab" data-kind="l" class="${LI ? 'on' : ''}" aria-selected="${LI}">${tx('Listening')}</button></div><div class="wd">${LI ? xaCard() : rsCard('r')}
     <div class="xm-sec"><h3>${tx('Test simulation')}</h3><p>${LI ? tx('audio + {0} s', XL_ANS_S) : XM_SIM_MIN + ' ' + tx('min')} · ${XM_SIM_N} ${tx('questions')} · N1–B2</p>
-      <div class="xm-pts">${[['Last score', hs[0]], ['Highest score', hs.length ? xmBest(hs) : null]].map(([t, x]) => { const m = x ? xmMedal(x) : ''; return `<div><span><small>${tx(t)}</small>${x ? `<b>${x.score}</b><em>${esc(xmLvShort(x))}</em>` : '<b>–</b>'}</span><button type="button" class="xm-md${m ? '' : ' no'}" aria-label="${escAttr(tx('Medals'))}">${lnMedal(m || 'q')}</button></div>`; }).join('')}</div>${simH}</div></div>
+      <div class="xm-pts">${[['Last score', hs[0]], ['Highest score', hs.length ? xmBest(hs) : null]].map(([t, x]) => { const m = x ? xmMedal(x) : ''; return `<div><button type="button" class="xm-md${m ? '' : ' no'}" aria-label="${escAttr(tx('Medals'))}">${lnMedal(m || 'q')}</button><span><small>${tx(t)}</small>${x ? `<b>${x.score}</b><em>${esc(xmLvShort(x))}</em>` : '<b>–</b>'}</span></div>`; }).join('')}</div>${simH}</div></div>
     <div class="wd"><div class="xm-tabs" role="tablist">${bands.map(b => `<button type="button" role="tab" data-band="${b}" class="${b === cur ? 'on' : ''}" aria-selected="${b === cur}">${xmBand(b)}</button>`).join('')}</div>
     <div class="xm-fold">${books}</div></div>`;
 }
