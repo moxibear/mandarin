@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// Android: not under the phone's own home and back buttons (Chrome can draw the page there without saying how tall they are); iPhone needs "cover"
+if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1'; document.documentElement.classList.add('droid'); }
+</script>
 <!-- opened from the home screen (a page added with "Add to Home Screen"): full screen, without the browser bars -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -557,6 +561,7 @@
   :root{ --dn:min(9px, var(--sab) * .3);   /* the icons that much lower, into the room of the home bar: not tight under the bar's line */
     --sab:env(safe-area-inset-bottom,0px); --tabs:calc(62px + var(--sab)); }   /* --sab: the room of the iPhone's home bar */
   html.app{ min-height:min(100lvh, calc(100% + env(safe-area-inset-top,0px))); }   /* once the page is as tall as the screen: no more than that, nothing to scroll */
+  html.droid{ --dn:0px; }   /* its buttons fill their room, unlike the iPhone's thin home bar: nothing lowered into it */
   html.short{ --sab:0px; }   /* an installed app that iOS gives a page shorter than the screen (by the status bar): it ends over the home bar already */
   html.short #tabs::after{ content:''; position:absolute; left:0; right:0; top:100%; height:60px; background:inherit; }   /* the bar's colour down to the edge of the screen */
   #tabs{ position:fixed; left:0; right:0; bottom:0; z-index:55; background:#1f1e1a; border-top:1px solid var(--border); padding:calc(5px + var(--dn)) 6px calc(6px + var(--sab) - var(--dn)); }
