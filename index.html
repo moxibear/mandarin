@@ -640,7 +640,7 @@
   .xm-parts b{ display:block; font-size:.92rem; font-weight:600; } .xm-parts small{ display:block; color:var(--sub); font-size:.78rem; font-variant-numeric:tabular-nums; }
   .xm-ch{ flex:none; width:15px; height:15px; fill:none; stroke:var(--sub); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
   .xm-go{ display:block; width:100%; margin-top:14px; }
-  .xm-rs{ display:block; margin:8px auto -8px; padding:8px 16px; border:0; background:transparent; color:var(--sub); font:inherit; font-size:.84rem; cursor:pointer; }
+  .xm-rs{ display:block; width:100%; margin-top:8px; }
   /* a test running: full screen */
   #xmRun{ position:fixed; inset:0; z-index:58; background:var(--bg); display:none; flex-direction:column; overflow:hidden; }
   #xmRun.on{ display:flex; }
@@ -732,7 +732,7 @@
   .xa-ok{ color:#1e9e5a; font-weight:800; }
   .xa-pg{ flex:none; width:90px; height:6px; border-radius:9px; background:var(--border); overflow:hidden; }
   .xa-pg u{ display:block; height:100%; background:var(--accent); text-decoration:none; transition:width .2s; }
-  .xm-parts .cf-btn.xa-wide{ justify-content:center; }
+  .xa-acts{ display:flex; flex-direction:column; gap:8px; margin-top:12px; } .xa-acts .cf-btn{ display:flex; justify-content:center; padding:11px 14px; font-weight:600; }
   .xl-bar{ display:flex; justify-content:center; align-items:center; gap:16px; flex:0 0 100%; height:50px; }   /* the ▶ in the middle, at the bottom of the page */
   #xmRun.au .xm-foot{ flex-wrap:wrap; row-gap:9px; padding-top:calc(5px + var(--dn)); padding-bottom:calc(6px + var(--sab) - var(--dn)); border-top:1px solid var(--border); }   /* as tall as the bar of tabs */
   #xmRun.au .xm-foot > .cf-btn{ margin-top:calc(8px - var(--dn)); }   /* Continue: 13px over it, 13 to the ▶ */
@@ -1816,7 +1816,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Reset this volume": "Reset volume ini", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today!": "1 orang belajar hari ini!", "{0} people studied today!": "{0} orang belajar hari ini!",
@@ -8836,7 +8836,7 @@ function xmRender(){
   const bands = ['N', 'A', 'B'].filter(b => XM_BOOKS.some(k => k[0] === b)), cur = xmBandNow(s, bands);
   const books = XM_BOOKS.filter(b => b[0] === cur).map(bk => {
     const [done, right, all] = xmDone(s, bk);
-    return `<button type="button" class="xm-book" data-bk="${bk}"${off}>${xmRing(done, right, all, bk[1])}<span class="xm-bt"><b>${tx('Volume {0}', bk[1])}</b><small>${done ? tx('{0} right · {1}/{2}', right, done, all) : tx('{0} questions', all)}</small></span><span class="xm-pill${done && done < all ? ' on' : ''}">${tx(!done ? 'Start' : done < all ? 'Continue' : 'Repeat')}</span></button>`;
+    return `<button type="button" class="xm-book" data-bk="${bk}"${off}>${xmRing(done, right, all, bk[1])}<span class="xm-bt"><b>${tx('Volume {0}', bk[1])}</b><small>${done ? tx('{0} right · {1}/{2}', right, done, all) : tx('{0} questions', all)}</small></span><span class="xm-pill${done < all ? ' on' : ''}">${tx(!done ? 'Start' : done < all ? 'Continue' : 'Repeat')}</span></button>`;
   }).join('');
   const sim = saved
     ? `<button type="button" class="cf-btn cf-yes xm-cta" data-resume="1">${tx('Continue the test')}<small>${XM_KIND === 'l' ? tx('{0}/{1} answered', saved.resp.length, XM_SIM_N) : tx('{0}/{1} answered · {2} left', saved.resp.length, XM_SIM_N, xmClock(saved.left))}</small></button>
@@ -8874,7 +8874,7 @@ function xmPickPart(bk){
   openForm(`<div class="fm-title">${esc(xmBand(bk))} · ${tx('Volume {0}', bk[1])}</div><div class="xm-sum">${sum}</div>
     <div class="xm-parts">${parts.map(pt => { const [d, c, a] = xmDone(s, bk, pt); return `<button type="button" data-part="${pt}">${xmRing(d, c, a, pt)}<span class="xm-bt"><b>${esc(xmPartName(bk, pt))}</b><small>${d ? tx('{0} right · {1}/{2}', c, d, a) : tx('{0} questions', a)}</small></span><svg class="xm-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join('')}</div>
     <button type="button" class="cf-btn cf-yes xm-go" data-part="0">${!done ? tx('Start') : done < all ? tx('Continue') : tx('Repeat')}</button>
-    ${done ? `<button type="button" class="xm-rs" id="xmBkReset">${tx('Reset this volume')}</button>` : ''}`);
+    ${done ? `<button type="button" class="cf-btn cf-danger xm-rs" id="xmBkReset">${tx('Reset')}</button>` : ''}`);
   fmBox.classList.add('narrow');
   const rb = document.getElementById('xmBkReset');
   if(rb) rb.onclick = () => {
@@ -9324,7 +9324,7 @@ function xaForm(){
   openForm(`<div class="fm-title">${tx('Test resources')}</div>
     <p class="xa-p">${tx('Kept on this device, works offline.')}</p>
     <div id="xaList" class="xa-list">${xaRows()}</div>
-    <div class="xm-parts"><button type="button" class="cf-btn cf-yes xa-wide" id="xaAll"></button>
+    <div class="xa-acts"><button type="button" class="cf-btn cf-yes xa-wide" id="xaAll"></button>
     <button type="button" class="cf-btn xa-wide" id="xaPickB">${tx('Choose files from this device')}</button></div>
     <input type="file" id="xaPickI" accept=".m4a,audio/mp4,audio/*" multiple hidden>`);
   fmBox.classList.add('narrow'); xaPaint();
@@ -9376,6 +9376,13 @@ function xmStartPractice(bk, part){
   XR = {sim: false, bk, part, idx, pos: Math.max(0, idx.findIndex(i => p[its[i][0]] == null)), answered: false};
   xmTimerEl.textContent = ''; xmOpen(); xmPracticeQ();
 }
+// on to the next question not answered yet (a part done on its own before is passed over)
+function xmPracticeNext(){
+  const r = XR, p = xmLoad().p[r.bk] || {}, its = XM_DATA_K[r.bk].i;
+  r.prev = r.idx[r.pos];
+  do r.pos++; while(r.pos < r.idx.length && p[its[r.idx[r.pos]][0]] != null);
+  xmPracticeQ();
+}
 function xmPracticeQ(){
   const r = XR; if(!r) return;
   if(r.pos >= r.idx.length){ xmPracticeEnd(); return; }
@@ -9383,7 +9390,7 @@ function xmPracticeQ(){
   r.answered = false;
   xmBar.style.width = (r.pos / r.idx.length * 100) + '%';
   xmShow(xmQHTML(r.bk, i, null, false), '');
-  xlAuto(r.bk, i, r.pos ? {bk: r.bk, i: r.idx[r.pos - 1]} : null);
+  xlAuto(r.bk, i, r.pos ? {bk: r.bk, i: r.prev ?? r.idx[r.pos - 1]} : null);
 }
 function xmPracticeAnswer(k){
   const r = XR, i = r.idx[r.pos], it = xmIt(r.bk, i);
@@ -9583,7 +9590,7 @@ xmBody.addEventListener('click', e => {
 });
 xmFoot.addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b || b.disabled || !XR) return;
-  if(b.id === 'xmNext'){ sfxWake(); if(XR.sim) xmSimConfirm(); else { XR.pos++; xmPracticeQ(); } }
+  if(b.id === 'xmNext'){ sfxWake(); if(XR.sim) xmSimConfirm(); else xmPracticeNext(); }
   else if(b.id === 'xmDone') xmShut();
   else if(b.id === 'xmReview') xmReview(0);
   else if(b.id === 'xmPrev') xmReview(XR.rv - 1);
@@ -10490,13 +10497,13 @@ function bpPick(v){
   if(v === 'brown') mascotBrownWarm();
   document.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => m.setAttribute('variant', m.closest('.ls-bear.b') ? mascotOther() : v));
   document.querySelectorAll('.ls-hint span').forEach(h => h.textContent = tx('Tap {0} to hear it again', mascotName()));
-  document.querySelectorAll('img.bear-ic').forEach(i => i.src = bearHead());
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">  document.querySelectorAll('img.bear-ic').forEach(i => i.src = bearHead());
 }
 const lsBearSVG = b => mascotHTML(b ? mascotOther() : mascotMine(), 'idle', 'msc');   // your bear; b: a dialog's second voice, the other bear
 let lsBearT = null;
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">const LS_HINT_MS = 2400;   // the 'tap Ollie' note: this long after the voice ends
+const LS_HINT_MS = 2400;   // the 'tap Ollie' note: this long after the voice ends
 function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
 function lsBearSet(m, who, say){
   if(LS && LS.medalHold && m !== 'talk') m = 'idle';   // a new medal on screen: the bear waits
