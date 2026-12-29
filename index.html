@@ -2979,8 +2979,7 @@ function rpCards(rows){
   const kinds = QUIZ_KINDS.map(k => { let ok = 0, n = 0; Object.entries(HIST.kinds[k].cards).forEach(([c, a]) => { if(rows.has(c)){ ok += a[0]; n += a[0] + a[1]; } }); return {k, ok, n}; }).filter(x => x.n);
   const seen = new Set(), lv = {}; QUIZ_KINDS.forEach(k => { Object.keys(HIST.kinds[k].cards).forEach(c => { if(rows.has(c)) seen.add(c); });
     Object.values(HIST.kinds[k].days).forEach(d => Object.entries(d).forEach(([c, a]) => { const t = lv[c] = lv[c] || [0, 0]; t[0] += a[0]; t[1] += a[1]; })); });
-  const bad = new Set(oftenWrong().map(([k]) => k));
-  return {kinds, lv, seen: seen.size, mast: [...seen].filter(c => !bad.has(c)).length, ok: kinds.reduce((a, x) => a + x.ok, 0), n: kinds.reduce((a, x) => a + x.n, 0)};
+  return {kinds, lv, seen: seen.size, mast: [...seen].filter(c => ((HIST.cards[c] || [])[3] || 0) >= MASTER_STREAK).length, ok: kinds.reduce((a, x) => a + x.ok, 0), n: kinds.reduce((a, x) => a + x.n, 0)};
 }
 // a test kind's results and practice (the panel's own kind is put back after)
 function rpExam(kind, f){ const was = XM_KIND; xmUseKind(kind); try{ return f(xmLoad()); } finally{ xmUseKind(was); } }
@@ -8159,7 +8158,7 @@ const lnDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1)
 // days in a row with at least one lesson, up to today (or yesterday, while today has none yet)
 // a Learn question in the report: under the quiz question type it matches; everything heard (and a sentence's meaning) under Listening (tone)
 const LS_RP = {m: 'meaning', h: 'meaning', p: 'pinyin', b: 'blank', o: 'order', w: 'write', a: 'tone', l: 'tone', s: 'tone'};
-const lnOn = (s, d) => !!(s.days[lnDay(d)] || s.kept[lnDay(d)] || s.prac[lnDay(d)] || HIST.days[dayStr(d)]);   // a day of lessons, a daily review, practice or a quiz (all keep the streak)
+const lnOn = (s, d) => !!(s.days[lnDay(d)] || s.kept[lnDay(d)] || s.prac[lnDay(d)] || HIST.days[dayStr(d)] || ACT[dayStr(d)]);   // a day of lessons, a daily review, practice, a quiz or TOCFL questions (all keep the streak)
 function lnStreak(s){
   const d = new Date(); let n = 0;
   const on = d => lnOn(s, d);
@@ -8880,7 +8879,7 @@ function xmOpen(){
   if(XM_KIND === 'l' && Object.keys(xaHave).length) setAudioSession('playback');   // before the sound engine is made (sfxWake): changed later, as the first recording starts, the engine was dropped and made anew at the answer, so the right / wrong sound came late
   xaUnlock(); xmRun.classList.add('on'); xmRun.setAttribute('aria-hidden', 'false'); sfxWake();
 }
-function xmShut(){ xlStop(); clearInterval(xmTick); XR = null; xmPauseBtn(false); xmRun.classList.remove('on'); xmRun.setAttribute('aria-hidden', 'true'); setAudioSession(); xmRender(); }
+function xmShut(){ xlStop(); clearInterval(xmTick); XR = null; xmPauseBtn(false); xmRun.classList.remove('on'); xmRun.setAttribute('aria-hidden', 'true'); setAudioSession(); xmRender(); stPaint(); }
 
 // a text: blanks ［n］ as boxes (the one asked now lit), gaps ＿＿ as a line
 function xmText(t, cur){
