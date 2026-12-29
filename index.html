@@ -5801,7 +5801,7 @@ function sortedOrder(by){
 }
 document.getElementById('sortBtn').addEventListener('click', ()=>{
   // looks like the quiz settings: pick one, then Sort (Cancel changes nothing); opens on the last choice you sorted by.
-  // The one picked has an arrow, its way round: tapped again, the other way (↑ N1 → B2, A → Z; ↓ back)
+  // The one picked has an arrow, its way round: tapped again, the other way (↑ N1 → B2, A → Z; ↓ back); another one picked keeps it
   const opts = [['group', 'Group'], ['pinyin', 'Pinyin'], ['hanzi', 'Hanzi']];
   let by = sortPref(), desc = sortDesc();
   const arrow = d => `<svg class="sort-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M12 5v14M6 13l6 6 6-6' : 'M12 19V5M6 11l6-6 6 6'}"/></svg>`;
@@ -5817,7 +5817,7 @@ document.getElementById('sortBtn').addEventListener('click', ()=>{
   const seg = document.getElementById('sortSeg');
   seg.addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
-    if(b.dataset.v === by) desc = !desc; else { by = b.dataset.v; desc = false; }
+    if(b.dataset.v === by) desc = !desc; else by = b.dataset.v;
     seg.innerHTML = chips();
   });
   document.getElementById('fmCancel').onclick = closeForm;
