@@ -11,21 +11,22 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
   for(const r of await c.keys()) if(new URL(r.url).pathname.includes('/parts/')){ if(!await own.match(r)) await own.put(r, await c.match(r)); await c.delete(r); }
   await self.clients.claim();
 })()));
-const keep = (key, res) => { if(res.ok){ const c = res.clone(); caches.open(C).then(x => x.put(key, c)); } return res; };
-async function page(r){
+const keep = (key, res, e) => { if(res.ok){ const c = res.clone(); e.waitUntil(caches.open(C).then(x => x.put(key, c)).catch(() => {})); } return res; };   // the browser waits until it is stored
+async function page(e){
+  const r = e.request;
   const key = new URL('./', location).href, kept = await caches.match(key);
-  if(!kept) return keep(key, await fetch(r));
+  if(!kept) return keep(key, await fetch(r), e);
   const h = {}, tag = kept.headers.get('ETag'), mod = kept.headers.get('Last-Modified');
   if(tag) h['If-None-Match'] = tag;
   if(mod) h['If-Modified-Since'] = mod;
   try{
     const res = await Promise.race([fetch(key, {headers: h, cache: 'no-store'}), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 4000))]);
-    return res.status === 200 ? keep(key, res) : kept;   // 304: not changed
-  }catch(e){ return kept; }
+    return res.status === 200 ? keep(key, res, e) : kept;   // 304: not changed
+  }catch(x){ return kept; }
 }
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if(r.method !== 'GET' || u.origin !== location.origin || /\/(audio|parts)\//.test(u.pathname)) return;
-  if(r.mode === 'navigate'){ e.respondWith(page(r)); return; }
-  e.respondWith(caches.match(r, {ignoreSearch: true}).then(kept => kept || fetch(r).then(res => keep(r, res))));
+  if(r.mode === 'navigate'){ e.respondWith(page(e)); return; }
+  e.respondWith(caches.match(r, {ignoreSearch: true}).then(kept => kept || fetch(r).then(res => keep(r, res, e))));
 });
