@@ -1787,7 +1787,16 @@ function sanitizeCustom(c){
   out.seq = Math.max(okId(c.seq) ? c.seq : 0, maxId);
   return out;
 }
-function saveCustomLocal(){ try{ localStorage.setItem(LS_CUSTOM, JSON.stringify(CUSTOM)); }catch(e){} }
+// your progress saved. No room left: the running quiz's answers, kept only to look back at, make way for it; still none: said once
+let lsFull = false;
+function lsKeep(k, v){
+  const put = () => localStorage.setItem(k, JSON.stringify(v));
+  try{ put(); }catch(e){
+    if(!e || e.name !== 'QuotaExceededError') return;
+    try{ localStorage.removeItem(LS_QREVIEW); put(); }catch(e2){ if(!lsFull){ lsFull = true; toast(tx('Not enough space on this device')); } }
+  }
+}
+function saveCustomLocal(){ lsKeep(LS_CUSTOM, CUSTOM); }
 function installCustom(){   // (re)build the custom tail of LEVELS, D and EXAMPLES from CUSTOM
   LEVELS.length = BASE_LV; D.length = BASE_N;
   Object.keys(EXAMPLES).forEach(k => { if(k.startsWith('cu:')) delete EXAMPLES[k]; });
@@ -2543,7 +2552,11 @@ const quizKindMap = new Map();   // card key -> the question type it got when fi
 const quizReview  = new Map();   // card key -> how its question looked once answered (this quiz only), for ‹ › and tapping the card again
 // kept in this browser apart from the session (it is bigger and only changes when a question is answered), so a reload still shows your mistakes
 const LS_QREVIEW = 'tocfl-qreview-v1';
-const saveReviews = () => { try{ if(quizReview.size) localStorage.setItem(LS_QREVIEW, JSON.stringify([...quizReview])); else localStorage.removeItem(LS_QREVIEW); }catch(e){} };
+const saveReviews = () => {   // the newest answers, up to about 600 KB (a browser gives a site some 5 MB in all); an older one opens with just its answer after a restart
+  const out = []; let n = 0;
+  for(const a of [...quizReview].reverse()){ const j = JSON.stringify(a); if((n += j.length) > 6e5) break; out.push(j); }
+  try{ if(out.length) localStorage.setItem(LS_QREVIEW, '[' + out.reverse().join() + ']'); else localStorage.removeItem(LS_QREVIEW); }catch(e){}
+};
 function loadReviews(){
   quizReview.clear();
   try{ (JSON.parse(localStorage.getItem(LS_QREVIEW) || '[]') || []).forEach(a => { if(Array.isArray(a) && typeof a[0] === 'string' && a[1] && typeof a[1] === 'object'
@@ -2792,7 +2805,7 @@ function readHist(h){
 }
 let HIST = readHist(null);
 try{ HIST = readHist(JSON.parse(localStorage.getItem(LS_HIST) || 'null')); }catch(e){}
-function saveHist(){ try{ localStorage.setItem(LS_HIST, JSON.stringify(HIST)); }catch(e){} }
+function saveHist(){ lsKeep(LS_HIST, HIST); }
 const dayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function recordAnswer(r, ok, kind){   // kind: a quiz of the cards (counted under its question type too); none: the path
   const key = keyOf(r); actAdd(kind ? 1 : 0);
@@ -2846,7 +2859,7 @@ window.addEventListener('keydown', e => {   // Esc: back to the mode under it (a
 const LS_ACT = 'tocfl-act-v1';
 const actClean = o => { const out = {}; Object.entries(o && typeof o === 'object' ? o : {}).forEach(([d, a]) => { if(/^\d{4}-\d\d-\d\d$/.test(d) && Array.isArray(a)) out[d] = [0, 1, 2].map(i => Number.isSafeInteger(a[i]) && a[i] > 0 ? a[i] : 0); }); return out; };
 let ACT = {}; try{ ACT = actClean(JSON.parse(localStorage.getItem(LS_ACT) || 'null')); }catch(e){}
-function actSave(){ try{ localStorage.setItem(LS_ACT, JSON.stringify(ACT)); }catch(e){} }
+function actSave(){ lsKeep(LS_ACT, ACT); }
 function actAdd(mode){ const d = dayStr(); (ACT[d] = ACT[d] || [0, 0, 0])[mode]++; actSave(); }
 const RP_C = ['var(--accent)', '#3987e5', '#a07be0'];   // path, cards, TOCFL
 const RP_K = {pinyin: '拼', meaning: '義', tone: '聽', blank: '填', order: '排', write: '寫'};
@@ -3159,11 +3172,11 @@ const GP = [
     t => !t.includes('從') && t.some((w, i) => w === '到' && i > 0 && i + 2 < t.length && !gpVerb(t[i - 1]) && !/^(一|直|等|由|自|到|了|得|不|沒|還|才|就|快|已經|剛|終於|好|完|多|遲|早|收|想|看|聽|找|買|拿|感|遇|碰|受|達|做|說|提|回|來|走|跑|搬|送|寄|傳|輪|直到|等到|延長|提前|延後|改|數|排|降|升|漲|跌)$/.test(t[i - 1]) && !/^(意識|夢|調|嫁|搬|送|派|帶|趕|下|照|放|貨|新|每|輪|分|升|降|傳|移|談|講|提|學|用|活|住|坐|站|掛|貼|寫|丟|扔|掉|落|摔|灑|潑|濺|垂|伸|爬|飛|游|開|騎|追|逃|躲|退|進|出|上|過|春天|夏天|秋天|冬天|時間)$/.test(t[i - 1]) && /(館|場|站|店|園|校|家|院|裡|國|區|室|房|廳|處|所|市|鎮|村|部|行|樓|廟|寺|港|局|公司|工廠|現場|災區|海關|網站|前面|外面|這裡|那裡|這兒|那兒|鄉下|山上|海邊|國外|台灣|臺灣|日本|美國|台北|臺北|高雄|台中|臺中|台南|臺南|邊|上|中心|社|廠|庫|島|洲|城|街|路|會|班|系|科|台|臺|櫃台|櫃檯|窗口|門口)$/.test(t[i + 1]) && !/^(晚上|早上|以上|馬上|身上|世上|基本上|事實上)$/.test(t[i + 1]) && t.slice(i + 2, i + 5).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1)))],
   [6, 'S + 給 + orang + V', 'S + 給 + person + V', 'melakukan V untuk / kepada seseorang (給他打電話 = menelepon dia)', 'do V for / to someone (給他打電話 = phone him)',
     t => t.some((w, i) => w === '給' && i > 0 && i + 2 < t.length && !gpVerb(t[i - 1]) && !/^(了|過|得|不|沒|沒有|別|交|送|寄|借|還|賣|拿|帶|傳|遞|發|分|捐|獻|讓|嫁|租|留|買|寫|打|付|頒|請|想|要|會|能|可以|應該|必須)$/.test(t[i - 1]) && !gpVerb(t[i + 1]) && !/^(了|過|的|予)$/.test(t[i + 1]) && !/^(交通|生活|工作|學習)$/.test(t[i + 2]) && (gpVerb(t[i + 2]) || /^(打|帶來|添|看|聽|吃|喝|用|開|留|買|澆水|講|介紹|做|寫|送|穿|戴|玩|住|讀|念)$/.test(t[i + 2])))],
-  [6, 'S + 以 + X + V', 0, '以 = dengan / berdasarkan / karena X (bahasa tulis): 以三比一獲勝 = menang dengan skor 3–1', '以 = with / by / for X (written style): 以三比一獲勝 = win 3–1',
-    t => t.some((w, i) => w === '以' && i > 0 && i + 2 < t.length && !/^(除|所|可|難|足|得|予|加|用|藉|據|全力)$/.test(t[i - 1]) && !/^(防|免|便|後|前|上|下|來|內|外|及|為|至|致)$/.test(t[i + 1]) && !t.slice(i + 2, i + 6).some(x => /^為/.test(x)) && t.slice(i + 2, i + 7).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1) || /^(聞名|著名|出名|獲勝|成交|立國|謀生|領先|落後|參選|為生|告終|失敗|取勝)$/.test(x)))],
 </script>
 <script>__ldp(69)</script>
-<script type="text/plain" class="appSrc">  [6, 'S + 在 + waktu + V', 'S + 在 + time + V', 'pada waktu itu V terjadi / dilakukan (在七月開始 = mulai pada bulan Juli)', 'V happens at that time (在七月開始 = starts in July)',
+<script type="text/plain" class="appSrc">  [6, 'S + 以 + X + V', 0, '以 = dengan / berdasarkan / karena X (bahasa tulis): 以三比一獲勝 = menang dengan skor 3–1', '以 = with / by / for X (written style): 以三比一獲勝 = win 3–1',
+    t => t.some((w, i) => w === '以' && i > 0 && i + 2 < t.length && !/^(除|所|可|難|足|得|予|加|用|藉|據|全力)$/.test(t[i - 1]) && !/^(防|免|便|後|前|上|下|來|內|外|及|為|至|致)$/.test(t[i + 1]) && !t.slice(i + 2, i + 6).some(x => /^為/.test(x)) && t.slice(i + 2, i + 7).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1) || /^(聞名|著名|出名|獲勝|成交|立國|謀生|領先|落後|參選|為生|告終|失敗|取勝)$/.test(x)))],
+  [6, 'S + 在 + waktu + V', 'S + 在 + time + V', 'pada waktu itu V terjadi / dilakukan (在七月開始 = mulai pada bulan Juli)', 'V happens at that time (在七月開始 = starts in July)',
     t => t.some((w, i) => w === '在' && i + 2 < t.length && (/(年|月|世紀|年代|上旬|中旬|下旬|期間|時候|朝|季|週末|周末|暑假|寒假|假日|晚上|早上|上午|下午|中午|半夜|深夜|凌晨|春天|夏天|秋天|冬天|過去|未來|將來|古代|現代|近代|當時|那時|這時|最近|年底|年初|月底|月初|期末|期中|前夕|初期|末期|後期|中葉|時代|時期|今天|明天|昨天|後天|今年|明年|去年|今晚|明晚|下週|上週|本週|下星期|上星期|這星期|星期.|禮拜.|週.|黎明|傍晚|清晨|黃昏|天亮|天黑)$/.test(t[i + 1]) || /(年|月|世紀|年代|上旬|中旬|下旬|期間|時候|朝|季|週末|周末|暑假|寒假|假日|晚上|早上|上午|下午|中午|半夜|深夜|凌晨|春天|夏天|秋天|冬天|過去|未來|將來|古代|現代|近代|當時|那時|這時|最近|年底|年初|月底|月初|期末|期中|前夕|初期|末期|後期|中葉|時代|時期)$/.test(t[i + 2]) && (GP_NUM.test(t[i + 1]) || /^(下個|上個|這個|下|上|這|那)$/.test(t[i + 1])) || t[i + 1] === '同' && /^(年|月|天)$/.test(t[i + 3] || '')) && (t.slice(i + 2, i + 7).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1)) || i > 0 && t.length - i <= 4 && !gpVerb(t[i - 1]) && !/^(了|過|得|著|不|沒)$/.test(t[i - 1]))) || t.some((w, i) => w === '在' && i > 0 && i + 1 < t.length && t.length - i <= 4 && /(月|上旬|中旬|下旬|年|年底|年初|月底|月初|週末|暑假|寒假|明天|昨天|今天|後天|晚上|早上|下午|上午|星期.|禮拜.|週.)$/.test(t[t.length - 1]) && /([禮會賽季節試期]|活動|生日|假期|開學|畢業|面試|演出|表演|展覽)$/.test(t[i - 1]))],
   [6, '很多 / 不少 / 許多 + benda', '很多 / 不少 / 許多 + noun', 'banyak … (很多人 = banyak orang)', 'many / a lot of … (很多人 = many people)',
     t => t.some((w, i) => (w === '多' && /^(很|好)$/.test(t[i - 1] || '') || /^(不少|許多|很多)$/.test(w)) && i + 1 < t.length && !/^(了|的|嗎|吧|呢|啊|呀|倍|次|遍|久|不用|不必|還|就|所以|但是|可是|不過|因為)$/.test(t[i + 1]) && !GP_PRON.has(t[i + 1]) && !t.includes('比') && !gpVerb(t[i + 1]))],
@@ -7322,7 +7335,7 @@ function lnClean(x){
           prac: map(x.prac, v => Number.isInteger(v) && v >= 1 && v < 1000),   // a day: how many practice rounds
           on: map(x.on, v => v === 1)};   // days studied, kept through a reset (lnOnAll)
 }
-function lnSave(s){ try{ localStorage.setItem(LS_LEARN, JSON.stringify(s)); }catch(e){} }
+function lnSave(s){ lsKeep(LS_LEARN, s); }
 // start Learn over: lessons, stars, streak and reviews, and the Learn group goes (it comes back after your next lesson)
 function lnReset(){
   askConfirm(tx('Reset progress?'), tx('Lessons, stars, daily reviews and the Path group are deleted. This cannot be undone'), tx('Reset'), true, LN_RESET_CODE).then(ok => {
@@ -7582,10 +7595,10 @@ function cdSetPos(x, anim){   // the cards, x screens to the right (Path comes i
 }
 let lnPos = 0, lnAnimT = null;   // 0 = closed, 1 = open
 // a page slid fully open: no transform and no layer kept for it any more (iPhone otherwise showed it stretched, from the
+// sliding layer, until a tap made it draw again)
 </script>
 <script>__ldp(75)</script>
-<script type="text/plain" class="appSrc">// sliding layer, until a tap made it draw again)
-function lnStill(el){ cdSetPos(0); el.style.transform = 'none'; el.classList.add('still'); el.style.overflowY = 'hidden'; void el.offsetWidth; el.style.overflowY = ''; }   // (and laid out again, at its full width)
+<script type="text/plain" class="appSrc">function lnStill(el){ cdSetPos(0); el.style.transform = 'none'; el.classList.add('still'); el.style.overflowY = 'hidden'; void el.offsetWidth; el.style.overflowY = ''; }   // (and laid out again, at its full width)
 function lnSetPos(p, anim){
   lnPos = Math.max(0, Math.min(1, p));
   learnEl.classList.toggle('anim', !!anim); learnEl.classList.remove('still');
@@ -7812,7 +7825,7 @@ Object.assign(ID_TEXT, { "Test simulation": "Simulasi ujian",
   "Review the answers": "Lihat pembahasan", 
   "Previous": "Sebelumnya", "{0}/{1} answered": "{0}/{1} terjawab", "audio + {0} s": "audio + {0} dtk", "Reset {0}?": "Reset {0}?", "All your answers in this volume will be cleared.": "Semua jawabanmu di volume ini akan dihapus.", "{0} reset": "{0} direset", "Continue the test": "Lanjutkan ujian", "{0}/{1} answered · {2} left": "{0}/{1} dijawab · sisa {2}", "Start a new test": "Mulai ujian baru", "min": "menit", "questions": "soal", "Start a new test?": "Mulai ujian baru?", "The paused test will be lost.": "Ujian yang dijeda akan hilang.", "Test paused": "Ujian dijeda", "The clock is stopped. Your answers are kept, even if you close the app.": "Waktu berhenti. Jawabanmu tetap tersimpan, walaupun aplikasinya ditutup.", "Save and exit": "Simpan & keluar", "End the test and see the score": "Akhiri ujian & lihat skor", "Pause": "Jeda", "Reading score": "Skor membaca", "Fewer than {0} answers: the score is lowered in proportion.": "Kurang dari {0} jawaban: skornya dikurangi sebanding.", "With fewer than {0} answers the score is lowered in proportion.": "Kalau jawabanmu kurang dari {0}, skornya dikurangi sebanding.", "Start the test": "Mulai ujian"});
 
-function xmSaveSt(s){ try{ localStorage.setItem(XM_LS, JSON.stringify(s)); }catch(e){} }
+function xmSaveSt(s){ lsKeep(XM_LS, s); }
 const xmImgIn = () => { if(!XM_IMG){ XM_IMG = {}; document.querySelectorAll('script.xmImg').forEach(e => Object.assign(XM_IMG, JSON.parse(e.textContent))); } };
 const xmImg = k => { xmImgIn(); return XM_IMG[k] || ''; };
 const xmImgHas = {};
