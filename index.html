@@ -970,14 +970,13 @@
   .ln-wrap{ max-width:560px; margin:0 auto; padding:0 12px calc(12px + var(--tabs)); }
   .ln-head{ position:sticky; top:0; z-index:3; background:var(--bg); padding-bottom:2px; }   /* the stats, the medals and the review: always on screen */
   .ln-head::after{ content:''; position:absolute; left:-12px; right:-12px; bottom:0; height:1px; background:var(--border); }   /* a thin line under it, as over the bar of tabs */
-  .ln-dayrow{ display:flex; gap:8px; align-items:stretch; margin:6px 0 4px; }   /* the daily review and the medal side by side */
+  .ln-dayrow{ display:flex; gap:8px; align-items:stretch; margin:2px 0 6px; }   /* 12px over it (from the medals' names) and 12 under it, to the line */
   .ln-dayrow .ln-daily{ flex:1; min-width:0; margin:0; border:0; background:none; }   /* no box: as the lessons under it */
   .ln-dayrow .ln-s{ white-space:normal; }
-  .ln-dayrow .ln-daily{ gap:12px; padding:2px 12px 4px; }
+  .ln-dayrow .ln-daily{ gap:12px; padding:0 12px 4px; }
   .ln-dayrow .ln-t{ white-space:nowrap; }
   @media (max-width:350px){ .ln-dayrow .ln-t{ white-space:normal; } }
   .ln-ses{ font-variant-numeric:tabular-nums; }   /* the day's reviews: done / all, part of the title */   /* narrower next to the medal: the line may wrap, not be cut */
-  .ln-head .ln-dayrow{ margin-bottom:8px; }
   .ln-prac .ln-seal{ background:var(--bg); }
   .ln-daily.ln-prac.lit .ln-seal{ background:var(--accent); border-color:var(--accent); color:#fff; }   /* done today: lit, until tomorrow (as the daily review's) */
   .ln-prac{ cursor:default; }
@@ -1010,7 +1009,7 @@
   .pr-row b{ flex:none; min-width:42px; color:var(--accent); white-space:nowrap; }
   .pr-row span{ flex:1; min-width:0; text-align:left; }
   .pr-yes:disabled{ opacity:.45; cursor:default; }
-  .ln-tl{ position:relative; height:74px; margin:4px 0 6px; --tl-l:31px; --tl-r:31px; }   /* no box of its own; N1 centred over the daily review's seal, B2 as far in from the right (lnTlFit) */
+  .ln-tl{ position:relative; height:74px; margin:4px 0 2px; --tl-l:31px; --tl-r:31px; }   /* no box of its own; N1 centred over the daily review's seal, B2 as far in from the right (lnTlFit) */
   .ln-tl-line{ position:absolute; left:var(--tl-l); right:var(--tl-r); top:25px; height:3px; background:var(--border); overflow:hidden; }
   .ln-tl-line i{ display:block; height:100%; background:var(--accent); }
   .ln-tl-p{ position:absolute; top:3px; width:50px; margin-left:-25px; padding:0; border:0; background:none; font:inherit; cursor:pointer;
