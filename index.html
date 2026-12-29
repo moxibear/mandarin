@@ -8893,7 +8893,7 @@ function xmQHTML(bk, i, sel, reveal){
   const it = xmIt(bk, i), g = xmGrp(bk, it), band = bk[0], part = it[1], opts = xmOpts(bk, it);
   let h = `<div class="xm-tag">${tx('Part {0}', part)} · ${esc(xmPartName(bk, part))}${XR && XR.sim ? '' : ` · ${xmBand(bk)} V${bk[1]} #${it[0]}`}</div>`;
   if(XM_KIND === 'l') {
-    const sk = !(XR && XR.sim && !XR.done) && xaUse(bk);   // back and forward: with the recording, not while a test runs
+    const sk = !(XR && XR.sim && !XR.done) && xaHas(bk);   // back and forward: with the recording, not while a test runs
     h += `<div class="xl-bar">${sk ? xlReBtn() + xlSkBtn(-1) : ''}<button type="button" class="xl-pb" data-xlplay aria-label="${tx('Play')}">${W_IC.play}</button>${sk ? xlSkBtn(1) + xlRateBtn() : ''}</div>`;
   }
   if(g){
@@ -9100,8 +9100,8 @@ function xlPlay(bk, i, onlyQ, at){   // at: go on from there (a pause in practic
   xlStop();
   if(at) onlyQ = at.onlyQ;
   const pos = xlPos = {bk, i, onlyQ, k: at ? at.k : 0, t: at ? at.t : null};
-  if(xaUse(bk)){ xaPlay(bk, xmIt(bk, i), onlyQ, pos); return; }   // the test's own recording, when this volume is on the device
-  if(!HAS_TTS){ toast(tx('No voice for Chinese on this device')); return; }
+  if(xaHas(bk)){ xaPlay(bk, xmIt(bk, i), onlyQ, pos); return; }   // the test's own recording, when this volume is on the device
+  if(!HAS_TTS){ toast(tx('No voice for Chinese on this device')); return; }   // (a tap on ▶: also with the quiz's reading aloud off, as the recordings)
   const it = xmIt(bk, i), seq = xlSeq, v = pickVoice(), lines = [];
   // a long passage is read a sentence at a time: some phones stop a long utterance part way
   xlLines(bk, it, onlyQ).forEach(([w, t]) => { (t.match(/[^。！？]+[。！？」]*/g) || [t]).forEach((c, j, a) => lines.push([w, c, j, j === a.length - 1])); });
@@ -9136,10 +9136,10 @@ xmFoot.addEventListener('click', e => {
 // from the page, so an update of the page downloads nothing again; XL_AUD gives where each question is in its file ----------
 const XA_URL = 'https://xumude.github.io/mandarin/audio/';
 const xaEl = new Audio(); xaEl.preload = 'auto';
-xaEl.addEventListener('error', () => { const web = xaEl.src.startsWith(XA_URL); if(web || xaEl.src.startsWith('blob:')) xlStop(); if(web) toast(tx('Download failed. Check your connection and try again.')); });   // a broken file, or no connection: the ▶ is let go
+xaEl.addEventListener('error', () => { if(xaEl.src.startsWith('blob:')) xlStop(); });   // a broken file: the ▶ is let go
 let xaDB = null, xaHave = {}, xaURL = {}, xaJob = {}, xaPoll = null, xaUnl = false;
 function xaUnlock(){   // a phone lets a sound start later (after a wait, or reading the file) once it has played on a tap: a moment of silence, on the first tap
-  if(xaUnl || HAS_TTS && !Object.keys(xaHave).length) return; xaUnl = true;
+  if(xaUnl || !Object.keys(xaHave).length) return; xaUnl = true;
   if(!xaEl.paused) return;   // playing already: nothing to open, and its place is kept
   try{ xaEl.src = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=='; const p = xaEl.play(); if(p && p.then) p.then(() => { if(xaEl.src.startsWith('data:')) xaEl.pause(); }, () => { xaUnl = false; }); }catch(e){ xaUnl = false; }
 }
@@ -9149,7 +9149,6 @@ function xaOpen(){
 }
 function xaDo(mode, fn){ return xaOpen().then(db => new Promise((ok, no) => { const t = db.transaction('f', mode), r = fn(t.objectStore('f')); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); t.onabort = () => no(t.error); })); }
 const xaHas = bk => !!(XL_AUD[bk] && xaHave[XL_AUD[bk].f]);
-const xaUse = bk => xaHas(bk) || !HAS_TTS && !!XL_AUD[bk];   // the recording is what plays: also when not downloaded, straight from the site, in a browser that cannot read aloud
 function xaScan(){   // what is on the device; a file of an older version is let go
   return xaOpen().then(db => new Promise(ok => {
     const have = {}, t = db.transaction('f', 'readonly'), c = t.objectStore('f').openCursor();
@@ -9261,7 +9260,6 @@ function xaPlay(bk, it, onlyQ, pos){
   xlBtnOn();
   xaSrc(bk).then(u => {
     if(seq !== xlSeq) return;
-    if(!u && !HAS_TTS) u = XA_URL + XL_AUD[bk].f;
     if(!u){ xlStop(); return; }
     let k = pos.k < segs.length ? pos.k : 0;
     setAudioSession('playback');   // iPhone: heard with the silent switch on too (the app's sounds are "ambient", hushed by it); back to ambient when the test is closed (xmShut), not at each stop
@@ -9497,7 +9495,7 @@ function xmSimNext(){
 // One played again is cut off when the time runs out
 function xlArm(){ const r = XR; if(!r || !r.qWait) return; r.qWait = false; r.qPlay = false; r.qEnd = Math.max(r.qEnd || 0, Date.now() + XL_ANS_S * 1e3); }
 function xlDur(bk, it, onlyQ){   // how long a question's recording lasts (ms): the test's own, or the voice reckoned by the length of the text
-  if(xaUse(bk)){ const a = XL_AUD[bk], g = it[4] && a.p[it[4]], segs = [g && !onlyQ ? g : null, a.q[it[0]]].filter(Boolean); return segs.reduce((n, [st, e]) => n + (e - st) * 1e3 + 350, 0); }
+  if(xaHas(bk)){ const a = XL_AUD[bk], g = it[4] && a.p[it[4]], segs = [g && !onlyQ ? g : null, a.q[it[0]]].filter(Boolean); return segs.reduce((n, [st, e]) => n + (e - st) * 1e3 + 350, 0); }
   const ls = xlLines(bk, it, onlyQ); return ls.reduce((n, [, t]) => n + t.length * 280 / (.9 * TTS_SPEEDS[SPEED]) + 400, 0);
 }
 function xmSimTimeUp(){
@@ -10481,13 +10479,13 @@ const lsBearSVG = b => mascotHTML(b ? mascotOther() : mascotMine(), 'idle', 'msc
 let lsBearT = null;
 const LS_HINT_MS = 2400;   // the 'tap Ollie' note: this long after the voice ends
 function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">function lsBearSet(m, who, say){
+function lsBearSet(m, who, say){
   if(LS && LS.medalHold && m !== 'talk') m = 'idle';   // a new medal on screen: the bear waits
   lsBody.querySelectorAll('.ls-bear').forEach((b, i) => {
     if(who != null && i !== who) return;
-    if(b.dataset.m === 'talk' && m !== 'talk') lsHintLater(b);   // done talking: the 'tap me' note a while later (each time)
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">    if(b.dataset.m === 'talk' && m !== 'talk') lsHintLater(b);   // done talking: the 'tap me' note a while later (each time)
     b.dataset.m = m;
     const mc = b.querySelector('tocfl-mascot');
     if(mc && m === 'talk') mc.dataset.say = say || '';   // the words: the mouth moves to them
