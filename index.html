@@ -1818,7 +1818,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today!": "1 orang belajar hari ini!", "{0} people studied today!": "{0} orang belajar hari ini!",
@@ -3306,10 +3306,10 @@ const GP = [
     t => t.some((w, i) => w === '在' && i + 2 < t.length && (/(年|月|世紀|年代|上旬|中旬|下旬|期間|時候|朝|季|週末|周末|暑假|寒假|假日|晚上|早上|上午|下午|中午|半夜|深夜|凌晨|春天|夏天|秋天|冬天|過去|未來|將來|古代|現代|近代|當時|那時|這時|最近|年底|年初|月底|月初|期末|期中|前夕|初期|末期|後期|中葉|時代|時期|今天|明天|昨天|後天|今年|明年|去年|今晚|明晚|下週|上週|本週|下星期|上星期|這星期|星期.|禮拜.|週.|黎明|傍晚|清晨|黃昏|天亮|天黑)$/.test(t[i + 1]) || /(年|月|世紀|年代|上旬|中旬|下旬|期間|時候|朝|季|週末|周末|暑假|寒假|假日|晚上|早上|上午|下午|中午|半夜|深夜|凌晨|春天|夏天|秋天|冬天|過去|未來|將來|古代|現代|近代|當時|那時|這時|最近|年底|年初|月底|月初|期末|期中|前夕|初期|末期|後期|中葉|時代|時期)$/.test(t[i + 2]) && (GP_NUM.test(t[i + 1]) || /^(下個|上個|這個|下|上|這|那)$/.test(t[i + 1])) || t[i + 1] === '同' && /^(年|月|天)$/.test(t[i + 3] || '')) && (t.slice(i + 2, i + 7).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1)) || i > 0 && t.length - i <= 4 && !gpVerb(t[i - 1]) && !/^(了|過|得|著|不|沒)$/.test(t[i - 1]))) || t.some((w, i) => w === '在' && i > 0 && i + 1 < t.length && t.length - i <= 4 && /(月|上旬|中旬|下旬|年|年底|年初|月底|月初|週末|暑假|寒假|明天|昨天|今天|後天|晚上|早上|下午|上午|星期.|禮拜.|週.)$/.test(t[t.length - 1]) && /([禮會賽季節試期]|活動|生日|假期|開學|畢業|面試|演出|表演|展覽)$/.test(t[i - 1]))],
   [6, '很多 / 不少 / 許多 + benda', '很多 / 不少 / 許多 + noun', 'banyak … (很多人 = banyak orang)', 'many / a lot of … (很多人 = many people)',
     t => t.some((w, i) => (w === '多' && /^(很|好)$/.test(t[i - 1] || '') || /^(不少|許多|很多)$/.test(w)) && i + 1 < t.length && !/^(了|的|嗎|吧|呢|啊|呀|倍|次|遍|久|不用|不必|還|就|所以|但是|可是|不過|因為)$/.test(t[i + 1]) && !GP_PRON.has(t[i + 1]) && !t.includes('比') && !gpVerb(t[i + 1]))],
-  [6, 'S + 很少 + V', 0, 'jarang V (很少下雨 = jarang hujan)', 'seldom V (很少下雨 = it seldom rains)',
 </script>
 <script>__ldp(68)</script>
-<script type="text/plain" class="appSrc">    t => t.some((w, i) => w === '少' && /^(很|極|較|比較)$/.test(t[i - 1] || '') && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1])) || t.some((w, i) => /^(很少|極少)$/.test(w) && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1]))],
+<script type="text/plain" class="appSrc">  [6, 'S + 很少 + V', 0, 'jarang V (很少下雨 = jarang hujan)', 'seldom V (很少下雨 = it seldom rains)',
+    t => t.some((w, i) => w === '少' && /^(很|極|較|比較)$/.test(t[i - 1] || '') && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1])) || t.some((w, i) => /^(很少|極少)$/.test(w) && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1]))],
   [6, '第 + angka + 次 + V', '第 + number + 次 + V', 'V untuk yang ke-… kalinya (第一次來 = pertama kali datang)', 'V for the …th time (第一次來 = come for the first time)',
     (t, h) => /第[一二兩三四五六七八九十百幾\d]+次(?!$|[，。、的是]|世界)/.test(String(h).replace(/[。！？]+$/, ''))],
   [6, 'S + 花 + waktu / uang + V', 'S + 花 + time / money + V', 'menghabiskan waktu / uang untuk V (花一個小時做功課 = menghabiskan satu jam untuk mengerjakan PR)', 'spend time / money V-ing (花一個小時做功課 = spend an hour on homework)',
@@ -7981,7 +7981,7 @@ function drawSettings(){
     <div class="qs-row"><div class="qs-label">${tx('Hanzi font')}</div>${seg('stFont', d.font, [['hei', '黑體'], ['kai', '楷體']])}</div>
     <div class="qs-row"><div class="qs-label">${tx('Backup')}</div><div class="seg">
       <button type="button" id="stExport">${tx('Export')}</button><button type="button" id="stImport">${tx('Import')}</button></div></div>
-    <footer>TOCFL · 國家華語測驗推動工作委員會 (SC-TOP)<br>${a('https://cc-cedict.org/', 'CC-CEDICT')} (${a('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA')})<br>筆順 ${a('https://hanziwriter.org/', 'Hanzi Writer')} · 字形 ${a('https://github.com/skishore/makemeahanzi', 'Make Me a Hanzi')} (LGPL)</footer>`;
+    <footer>TOCFL · 國家華語測驗推動工作委員會 (SC-TOP)<br>${a('https://cc-cedict.org/', 'CC-CEDICT')} (${a('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA')})<br>筆順 ${a('https://hanziwriter.org/', 'Hanzi Writer')} · 字形 ${a('https://github.com/skishore/makemeahanzi', 'Make Me a Hanzi')} (LGPL)<br>許木德 · 2026 · ${tx('Found a bug?')} IG: aldin_tk</footer>`;
   const pick = (id, f, redraw) => document.getElementById(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
     f(b.dataset.v); applySettings(d);
