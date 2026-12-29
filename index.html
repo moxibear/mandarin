@@ -4203,7 +4203,7 @@ function openQuiz(r, card){
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'qz-opt'; btn.textContent = opt.label || labelOf(opt.row);
       btn.dataset.ok = opt.ok ? '1' : '';
-      btn._row = opt.row; btn.dataset.i = D.indexOf(opt.row);
+      btn._row = opt.row; btn.dataset.i = opt.row[5] || D.indexOf(opt.row);
       btn.addEventListener('pointerdown', ev => { if(quizAnswered) ev.stopPropagation(); });
       btn.addEventListener('click', ev => {
         ev.stopPropagation();
@@ -4390,6 +4390,7 @@ function syncQuizNav(){
   qzNextBtn.disabled = quizNeighbor(1) < 0 || lock(1);
 }
 // a card already answered (or opened): its question again, as it looked after the answer; tapping an answer opens its card
+const rowRef = i => !i ? null : i.startsWith('cu:') ? D.find(x => x[5] === i) : D[+i];   // an answer's card: a TOCFL one by its place, your own by its key (their places move as cards are added or deleted)
 function openQuizReview(r){
   const key = keyOf(r), v = quizReview.get(key);
   qzCurKey = key; quizAnswered = true; quizAnsweredAt = 0;
@@ -4403,7 +4404,7 @@ function openQuizReview(r){
   qzOptions.innerHTML = v && v.opts ? v.opts : ''; qzOptions.classList.toggle('done', !!(v && v.opts));
   qzOptions.querySelectorAll('.qz-opt').forEach(b => b.onclick = ev => {
     ev.stopPropagation();
-    const row = b.dataset.i ? D[+b.dataset.i] : null; if(row) openAnswerCard(row);   // the tone buttons and arranged words have none
+    const row = rowRef(b.dataset.i); if(row) openAnswerCard(row);   // the tone buttons and arranged words have none
   });
   if(v) reviewNow(v, r);                // the language / pinyin may have changed since it was answered
   qzPracticing = false;
@@ -4421,7 +4422,7 @@ function openQuizReview(r){
 }
 // an answered question shown again: its words in the language and pinyin set now (Settings may have changed since)
 function reviewNow(v, r){
-  const label = b => { const row = D[+b.dataset.i]; if(!row || !b.firstChild || b.firstChild.nodeType !== 3) return;
+  const label = b => { const row = rowRef(b.dataset.i); if(!row || !b.firstChild || b.firstChild.nodeType !== 3) return;
     if(v.kind === 'meaning') b.firstChild.nodeValue = shortMeaning(row);
     else if(v.kind === 'pinyin') b.firstChild.nodeValue = pyOf(row); };
   if(!v.typed) qzOptions.querySelectorAll('.qz-opt:not(.qz-tbtn):not(.qz-word)').forEach(label);
@@ -7664,7 +7665,7 @@ function lnGMove(x, y, ev){
   const dx = x - G.x, dy = y - G.y;
   if(!G.drag){
     if(Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-    if(pgEnd){ pgEnd(); G.pg = pgNow; }   // the next swipe before the last one was done
+    if(pgEnd) pgEnd(); G.pg = pgNow;   // the next swipe before the last one was done (or it was done since the finger came down)
     const w = Math.abs(dx) > Math.abs(dy) * 1.3 ? lnGSide(dx > 0) : '';
     if(w){
       G.drag = true; G.x = x; G.t = Date.now(); G.lx = x; G.lt = G.t; G.v = 0;
@@ -7702,10 +7703,19 @@ function lnGEnd(){
   }
   G = null;
 }
-document.addEventListener('touchstart', e => { if(e.touches.length !== 1){ G = null; return; } lnGStart(e.touches[0].clientX, e.touches[0].clientY, e.target); }, {passive: true});
-document.addEventListener('touchmove', e => { if(G && e.touches.length === 1) lnGMove(e.touches[0].clientX, e.touches[0].clientY, e); }, {passive: false});
+const lnTMove = e => { if(G && e.touches.length === 1) lnGMove(e.touches[0].clientX, e.touches[0].clientY, e); };
+const lnTStop = () => { if(G && G.drag) lnGEnd(); G = null; };
+document.addEventListener('touchstart', e => {
+  if(e.touches.length !== 1){ G = null; return; }
+  lnGStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+  // a page still sliding away is emptied when it is gone: a touch that began on it goes on being told only to what it touched
+  const el = e.target, gone = f => ev => { if(!el.isConnected) f(ev); }, mv = gone(lnTMove), up = gone(lnTStop);
+  el.addEventListener('touchmove', mv, {passive: false});
+  ['touchend', 'touchcancel'].forEach(t => el.addEventListener(t, ev => { el.removeEventListener('touchmove', mv); up(ev); }, {once: true}));
+}, {passive: true});
+document.addEventListener('touchmove', lnTMove, {passive: false});
 document.addEventListener('touchend', lnGEnd);
-document.addEventListener('touchcancel', () => { if(G && G.drag) lnGEnd(); G = null; });
+document.addEventListener('touchcancel', lnTStop);
 // mouse: drag sideways with the left button
 document.addEventListener('pointerdown', e => { if(e.pointerType === 'mouse' && e.button === 0) lnGStart(e.clientX, e.clientY, e.target); });
 document.addEventListener('pointermove', e => { if(e.pointerType === 'mouse' && G) lnGMove(e.clientX, e.clientY, e); });
