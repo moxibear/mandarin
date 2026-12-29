@@ -1796,7 +1796,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Medals": "Medali", "Your highest score in the listening simulation decides them.": "Ditentukan dari skor tertinggi simulasi mendengar.", "Your highest score in the reading simulation decides them.": "Ditentukan dari skor tertinggi simulasi membaca.", "from {0}": "mulai {0}", "{0} medal": "Medali {0}", "Got it again!": "Dapat lagi!", "Your first time at level {0}.": "Pertama kali kamu mencapai level {0}.", "Your best is still {0}.": "Terbaikmu masih {0}.", "You are at level {0} again.": "Kamu mencapai level {0} lagi.", "Quiz, last 7 days": "Kuis, 7 hari terakhir", "Wrong": "Salah", "Tap Share": "Ketuk Bagikan", "Not there? Tap ••• first.": "Tidak kelihatan? Ketuk ••• dulu.", "Choose “Add to Home Screen”": "Pilih “Tambah ke Layar Utama”", "Scroll down if you don’t see it.": "Geser ke bawah kalau belum terlihat.", "Tap “Add”": "Ketuk “Tambah”", "Ollie gets its own icon and opens full screen, like any other app.": "Ollie jadi ikon di layar utama dan terbuka layar penuh, seperti aplikasi biasa.", "Your progress here does not move along. Export a backup in Settings first, then import it in the app.": "Progres di sini tidak ikut pindah. Ekspor cadangan dulu di Atur, lalu impor di aplikasinya.", "day streak": "hari beruntun", "words learned": "kata dipelajari", "right answers": "jawaban benar", "Last 7 days": "7 hari terakhir", "Earlier": "Sebelumnya", "Progress": "Progres", "{0} of {1} lessons": "{0} dari {1} pelajaran", "{0} quizzed": "{0} dikuis", "{0} mastered": "{0} dikuasai", "No quiz yet": "Belum ada kuis", "No simulation yet": "Belum ada simulasi", "See all {0}": "Lihat {0} kata", "lessons finished": "pelajaran selesai", "stars": "bintang", "Lessons, last 7 days": "Pelajaran, 7 hari terakhir", "By level": "Per level", "Not started": "Belum mulai", "{0} stars": "{0} bintang", "{0} lessons": "{0} pelajaran", "How well you remember": "Ingatan kata", "New": "Baru", "Getting there": "Mulai ingat", "Strong": "Kuat", "The words of your lessons show here.": "Kata dari pelajaranmu muncul di sini.", "cards quizzed": "kartu dikuis", "mastered": "dikuasai", "No results yet. Answer a few cards in quiz mode, then come back here.": "Belum ada hasil. Jawab beberapa kartu di mode kuis, lalu kembali ke sini.", "By question type": "Per jenis soal", "weakest first": "paling lemah dulu", "1 answer": "1 jawaban", "{0} answers": "{0} jawaban", "last score": "skor terakhir", "highest score": "skor tertinggi", "Simulation scores": "Skor simulasi", "last {0} tests": "{0} ujian terakhir", "Your scores show here after a test simulation.": "Skormu muncul di sini setelah simulasi ujian.", "Practice": "Latihan", "Weakest parts": "Bagian terlemah", "Data": "Data", "Report history": "Riwayat Rapor", "Path progress": "Progres Path", "Spoken": "Ucapan", "General": "Umum", "Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Couldn’t count right now": "Belum bisa dihitung sekarang", "Medals": "Medali", "Your highest score in the listening simulation decides them.": "Ditentukan dari skor tertinggi simulasi mendengar.", "Your highest score in the reading simulation decides them.": "Ditentukan dari skor tertinggi simulasi membaca.", "from {0}": "mulai {0}", "{0} medal": "Medali {0}", "Got it again!": "Dapat lagi!", "Your first time at level {0}.": "Pertama kali kamu mencapai level {0}.", "Your best is still {0}.": "Terbaikmu masih {0}.", "You are at level {0} again.": "Kamu mencapai level {0} lagi.", "Quiz, last 7 days": "Kuis, 7 hari terakhir", "Wrong": "Salah", "Tap Share": "Ketuk Bagikan", "Not there? Tap ••• first.": "Tidak kelihatan? Ketuk ••• dulu.", "Choose “Add to Home Screen”": "Pilih “Tambah ke Layar Utama”", "Scroll down if you don’t see it.": "Geser ke bawah kalau belum terlihat.", "Tap “Add”": "Ketuk “Tambah”", "Ollie gets its own icon and opens full screen, like any other app.": "Ollie jadi ikon di layar utama dan terbuka layar penuh, seperti aplikasi biasa.", "Your progress here does not move along. Export a backup in Settings first, then import it in the app.": "Progres di sini tidak ikut pindah. Ekspor cadangan dulu di Atur, lalu impor di aplikasinya.", "day streak": "hari beruntun", "words learned": "kata dipelajari", "right answers": "jawaban benar", "Last 7 days": "7 hari terakhir", "Earlier": "Sebelumnya", "Progress": "Progres", "{0} of {1} lessons": "{0} dari {1} pelajaran", "{0} quizzed": "{0} dikuis", "{0} mastered": "{0} dikuasai", "No quiz yet": "Belum ada kuis", "No simulation yet": "Belum ada simulasi", "See all {0}": "Lihat {0} kata", "lessons finished": "pelajaran selesai", "stars": "bintang", "Lessons, last 7 days": "Pelajaran, 7 hari terakhir", "By level": "Per level", "Not started": "Belum mulai", "{0} stars": "{0} bintang", "{0} lessons": "{0} pelajaran", "How well you remember": "Ingatan kata", "New": "Baru", "Getting there": "Mulai ingat", "Strong": "Kuat", "The words of your lessons show here.": "Kata dari pelajaranmu muncul di sini.", "cards quizzed": "kartu dikuis", "mastered": "dikuasai", "No results yet. Answer a few cards in quiz mode, then come back here.": "Belum ada hasil. Jawab beberapa kartu di mode kuis, lalu kembali ke sini.", "By question type": "Per jenis soal", "weakest first": "paling lemah dulu", "1 answer": "1 jawaban", "{0} answers": "{0} jawaban", "last score": "skor terakhir", "highest score": "skor tertinggi", "Simulation scores": "Skor simulasi", "last {0} tests": "{0} ujian terakhir", "Your scores show here after a test simulation.": "Skormu muncul di sini setelah simulasi ujian.", "Practice": "Latihan", "Weakest parts": "Bagian terlemah", "Data": "Data", "Report history": "Riwayat Rapor", "Path progress": "Progres Path", "Spoken": "Ucapan", "General": "Umum", "Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today": "1 orang belajar hari ini", "{0} people studied today": "{0} orang belajar hari ini",
@@ -9591,14 +9591,14 @@ function xmSetPos(p, anim){
 // how many devices opened the app today (Taiwan's date), over the cards: a free counter (Abacus), each device added once a day.
 // Asked from a sealed frame, so the site's address is not sent along; only a number is taken back. Until it is there: 0
 const DC_URL = 'https://abacus.jasoncameron.dev/', DC_NS = 'k7qz3vxm9t2w', DC_LS = 'tocfl-day-v1';
-let dcN = 0, dcAt = 0, dcDay = '', dcBusy = false;
+let dcN = 0, dcAt = 0, dcDay = '', dcBusy = false, dcTry = 0, dcT = 0;   // dcTry: failed in a row
 const dcToday = () => new Date(Date.now() + 288e5).toISOString().slice(0, 10);
 function dcAsk(path){
   return new Promise((ok, no) => {
     const f = document.createElement('iframe'); f.hidden = true; f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('aria-hidden', 'true');
     const end = (fn, v) => { clearTimeout(t); removeEventListener('message', on); f.remove(); fn(v); };
     const on = e => { if(e.source === f.contentWindow) (Number.isInteger(e.data) && e.data > 0 ? end(ok, e.data) : end(no)); };
-    const t = setTimeout(() => end(no), 10000);
+    const t = setTimeout(() => end(no), 20000);
     addEventListener('message', on);
     f.srcdoc = `<${'script'}>fetch('${DC_URL + path}',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():0).then(o=>parent.postMessage(o&&o.value||0,'*'),()=>parent.postMessage(0,'*'))</${'script'}>`;
     document.body.appendChild(f);
@@ -9608,25 +9608,30 @@ async function dcLoad(){
   const d = dcToday();
   if(dcDay !== d){ dcN = 0; dcDay = d; dcAt = 0; dcPaint(); }
   if(dcBusy || navigator.onLine === false || Date.now() - dcAt < 6e4) return;
-  dcBusy = true; dcAt = Date.now();
+  dcBusy = true; dcAt = Date.now(); clearTimeout(dcT);
   let seen = null; try{ seen = localStorage.getItem(DC_LS); }catch(e){}
   try{
     dcN = await dcAsk(`${seen === d ? 'get' : 'hit'}/${DC_NS}/d-${d}`);
     if(seen !== d) try{ localStorage.setItem(DC_LS, d); }catch(e){}
-  }catch(e){}
+    dcTry = 0;
+  }catch(e){   // no answer (the page still loading on a slow line, the counter down): again a little later, a few times
+    if(!dcN) dcAt = 0;
+    if(dcTry < 4) dcT = setTimeout(dcLoad, [4, 10, 30, 90][dcTry++] * 1e3);
+  }
   dcBusy = false; dcPaint();
 }
-const dcSay = () => !dcN ? tx('Counting…') : dcN === 1 ? tx('1 person studied today') : tx('{0} people studied today', dcN.toLocaleString('en-US'));
+const dcSay = () => !dcN ? tx(dcBusy ? 'Counting…' : 'Couldn’t count right now') : dcN === 1 ? tx('1 person studied today') : tx('{0} people studied today', dcN.toLocaleString('en-US'));
 function dcPaint(){
   const b = document.getElementById('dcBtn');
   b.innerHTML = `<svg viewBox="3.3 3.3 17.4 18.2" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.8 20.5c0-4.4 3.6-7.2 8.2-7.2s8.2 2.8 8.2 7.2c0 .6-.4 1-1 1H4.8c-.6 0-1-.4-1-1z"/></svg>${dcN > 9999 ? '9999+' : dcN}`;
   b.setAttribute('aria-label', dcSay());
+  if(sayOf === b) sayEl.textContent = dcSay();   // its bubble open: the answer in it
 }
 // a tap on a number at the top (cards, people, days in a row; stars, the day's goal): its words in a bubble, gone by itself, with a tap anywhere or a scroll
 const sayEl = document.createElement('div'); sayEl.id = 'say'; sayEl.setAttribute('role', 'status'); document.body.appendChild(sayEl);
 let sayT = 0, sayOf = null;
 function sayText(b){
-  if(b.id === 'dcBtn') return dcSay();
+  if(b.id === 'dcBtn'){ if(!dcN) dcLoad(); return dcSay(); }   // none yet: asked again
   if(b.id === 'stN'){ const n = lnStreak(lnLoad()); return n ? n === 1 ? tx('1 day in a row') : tx('{0} days in a row', n) : tx('No days in a row yet'); }
   if(b.classList.contains('ln-allstars')){ const [got, all] = b.textContent.trim().split('/'); return tx('{0} of {1} stars collected', got, all); }
   if(b.classList.contains('ln-goal')){ const n = LN_GOAL - (lnLoad().days[lnDay()] || 0); return n <= 0 ? tx('Today’s goal reached!').replace('!', '') : n === 1 ? tx('1 more lesson for today’s goal') : tx('{0} more lessons for today’s goal', n); }
@@ -10428,10 +10433,10 @@ function bpOpen(){
   if(!ov){
     ov = document.createElement('div'); ov.id = 'bpOverlay'; ov.className = 'confirm-overlay'; ov.setAttribute('aria-hidden', 'true');
     ov.innerHTML = `<div class="confirm-card bp-card" role="dialog" aria-modal="true" aria-labelledby="bpTitle"><span class="x-close"><button type="button" class="x-btn" aria-label="${escAttr(tx('Close'))}">✕</button></span>
-      <div class="cf-title" id="bpTitle"></div><div class="bp-row">${['bear', 'brown'].map(v => `<button type="button" class="bp-opt" data-v="${v}">${mascotHTML(v, 'idle')}<span>${mascotName(v)}</span></button>`).join('')}</div>
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">      <div class="bp-snd"><div class="qs-row"><div class="qs-label" id="bpSndL"></div><div class="seg" id="bpSnd">${['off'].concat(Object.keys(TTS_SPEEDS)).map(v => `<button type="button" data-v="${v}"></button>`).join('')}</div></div><div class="bp-note" id="bpNote" hidden></div></div>
+<script type="text/plain" class="appSrc">      <div class="cf-title" id="bpTitle"></div><div class="bp-row">${['bear', 'brown'].map(v => `<button type="button" class="bp-opt" data-v="${v}">${mascotHTML(v, 'idle')}<span>${mascotName(v)}</span></button>`).join('')}</div>
+      <div class="bp-snd"><div class="qs-row"><div class="qs-label" id="bpSndL"></div><div class="seg" id="bpSnd">${['off'].concat(Object.keys(TTS_SPEEDS)).map(v => `<button type="button" data-v="${v}"></button>`).join('')}</div></div><div class="bp-note" id="bpNote" hidden></div></div>
       <div class="cf-actions"><button type="button" class="cf-btn bp-no">${esc(tx('Cancel'))}</button><button type="button" class="cf-btn cf-yes bp-yes">${esc(tx('Save'))}</button></div></div>`;
     document.body.appendChild(ov);
     const close = () => { ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); };
