@@ -974,16 +974,16 @@
   .ls-tile.ok{ border-color:#1e9e5a; background:rgba(30,158,90,.14); } .ls-tile.bad{ border-color:#d64545; background:rgba(214,69,69,.12); }
   .ls-tile:disabled{ cursor:default; }
   .ln-wrap{ max-width:560px; margin:0 auto; padding:0 12px calc(12px + var(--tabs)); }
-  .ln-head{ position:sticky; top:0; z-index:3; background:var(--bg); padding-bottom:2px; }   /* the stats, the level and the reviews: always on screen */
-  .ln-head::after{ content:''; position:absolute; left:-12px; right:-12px; bottom:0; height:1px; background:var(--border); }   /* a thin line under it, as over the bar of tabs */
-  /* the level on screen: its ring, its lessons done, all six levels (tapped: goes there), and under them the two reviews */
+  .ln-head{ position:sticky; top:0; z-index:3; background:var(--bg); }   /* the stats, the level and the reviews: always on screen */
+  .ln-head::after{ content:''; position:absolute; left:-12px; right:-12px; top:100%; height:16px; background:linear-gradient(var(--bg), rgba(27,26,23,0)); pointer-events:none; }   /* the list fades out as it goes under it */
+  /* the level on screen: its ring, its lessons done, and under them the two reviews */
   .ln-tabs{ margin-top:4px; } .ln-tabs button{ padding:8px 0 10px; font-size:.84rem; -webkit-tap-highlight-color:transparent; }   /* folders, as in the TOCFL mode: a tap goes to that level */
-  .ln-card{ margin:0 0 14px; }
+  .ln-card{ margin:0; }   /* the list goes right under it */
   .ln-cl{ display:flex; align-items:center; gap:13px; padding:12px 14px 11px; } .ln-cl > div{ flex:1; min-width:0; }
   .ln-cl b{ display:block; font-size:.98rem; font-weight:600; } .ln-cl small{ display:block; margin-top:2px; font-size:.8rem; color:var(--sub); } .ln-cl strong{ font-size:.92rem; font-weight:700; font-variant-numeric:tabular-nums; }
   .ln-cr{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--border); }
   .ln-cr button{ min-height:42px; padding:4px 6px; border:0; background:none; font:inherit; font-size:.86rem; font-weight:600; color:var(--text); cursor:pointer; -webkit-tap-highlight-color:transparent; } .ln-cr button + button{ border-left:1px solid var(--border); }
-  .ln-cr em{ margin-left:5px; font-style:normal; color:var(--accent); font-variant-numeric:tabular-nums; } .ln-cr button:active{ opacity:.6; } .ln-cr button:disabled{ opacity:1; color:var(--sub); cursor:default; }
+  .ln-cr em{ margin-left:5px; font-style:normal; color:var(--accent); font-variant-numeric:tabular-nums; } .ln-cr button:active{ opacity:.6; } .ln-cr button:disabled{ opacity:1; cursor:default; } .ln-cr .off{ color:#6b675f; }
   .confirm-card.pr-card{ width:min(100%, var(--dlg-m)); height:min(664px, var(--dlg-h)); display:flex; flex-direction:column; overflow:hidden; }   /* a fixed size, the same as Settings (664px tall); only the list of units added scrolls */
   .pr-card .x-close{ align-self:flex-end; }   /* a flex column: float:right doesn't work, so the ✕ goes right like this */
   .pr-sub{ margin:4px 0 12px; }
@@ -8301,7 +8301,7 @@ function lnRender(){
   const due = lnDue(s).length, learned = Object.keys(s.srs).length;
   // the levels as folders, the one on screen open (lnTlSpot fills it in), then the two reviews: the day's (one takes 20 words: done / all of today) and the units you pick
   html += `<div class="xm-tabs ln-tabs" role="tablist">${LN_LEVELS.map(lv => { const ls = list.filter(x => x.lv === lv); return `<button type="button" role="tab" class="ln-tl-p" data-lv="${lv}" data-n="${ls.filter(x => s.done[x.key]).length}" data-all="${ls.length}">${lv}</button>`; }).join('')}</div><div class="xm-fold ln-card"><div class="ln-cl"></div>`
-    + (learned ? `<div class="ln-cr"><button type="button" id="lnDaily"${due ? '' : ' disabled'}>${tx('Daily review')}<em>${due ? `${kept}/${kept + Math.ceil(due / LN_DAILY_N)}` : '✓'}</em></button><button type="button" id="lnPrac">${tx('Review practice')}</button></div>` : '') + '</div></div>';
+    + `<div class="ln-cr"><button type="button" id="lnDaily" class="${due || kept ? '' : 'off'}"${due ? '' : ' disabled'}>${tx('Daily review')}${due ? `<em>${kept}/${kept + Math.ceil(due / LN_DAILY_N)}</em>` : kept ? '<em>✓</em>' : ''}</button><button type="button" id="lnPrac"${learned ? '' : ' class="off" disabled'}>${tx('Review practice')}</button></div></div></div>`;   // off: nothing to go over yet (the day's: none due today); ✓: all of today's done
   let lastLv = '', lastUnit = '', lessonNo = 0;
   const opened = lnOpenLoad(), curUk = cur >= 0 && !list[cur].test && !list[cur].exam && !list[cur].tryout ? list[cur].lv + '.' + list[cur].ui : '';
   // moved on to a new unit: it opens, even if it was closed with its arrow before
@@ -8398,11 +8398,11 @@ function lnScrollToCur(){
   if(c && c.closest('.ln-path.shut')) c = c.closest('.ln-path').previousElementSibling;   // its unit closed: the unit's head instead
   learnEl.scrollTop = c ? Math.max(0, learnEl.scrollTop + c.getBoundingClientRect().top - learnEl.getBoundingClientRect().top - learnEl.clientHeight / 2 + 30) : 0;   // measured on screen (offsetTop is only inside its unit)
 }
-function lnShow(){ lnRender(); lnDl(); learnEl.style.visibility = 'visible';   // lnDl: covered already as the swipe starts, so nothing of Path peeks in before it is in
-  lnScrollToCur(); lnTlSpot(); }
 </script>
 <script>__ldp(75)</script>
-<script type="text/plain" class="appSrc">// the header's "My unit" button: glides down (or up) to the lesson open now
+<script type="text/plain" class="appSrc">function lnShow(){ lnRender(); lnDl(); learnEl.style.visibility = 'visible';   // lnDl: covered already as the swipe starts, so nothing of Path peeks in before it is in
+  lnScrollToCur(); lnTlSpot(); }
+// the header's "My unit" button: glides down (or up) to the lesson open now
 function lnJump(){
   const c = lnWrap.querySelector('.ln-node.cur'), sh = c && c.closest('.ln-path.shut');
   if(sh && sh.previousElementSibling) lnToggleUnit(sh.previousElementSibling);   // its unit closed: open it (and keep it open)
