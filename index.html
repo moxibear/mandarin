@@ -8001,7 +8001,7 @@ function drawSettings(){
     + group(tx('Writing'), row(tx('Pinyin tones'), seg('stPy', d.py, [['spoken', tx('Spoken')], ['dict', tx('Dictionary')]]))
       + row(tx('Hanzi font'), seg('stFont', d.font, [['hei', '黑體'], ['kai', '楷體']])))
     + `
-    <footer>TOCFL · 國家華語測驗推動工作委員會 (SC-TOP)<br>CC-CEDICT (CC BY-SA)<br>筆順 Hanzi Writer · 字形 Make Me a Hanzi (LGPL)<br>許木德 · 2026 · ${tx('Found a bug?')} IG: aldin_tk</footer>`;
+    <footer>TOCFL (SC-TOP) · CC-CEDICT (CC BY-SA)<br>Hanzi Writer · Make Me a Hanzi (LGPL)<br>許木德 · 2026 · ${tx('Found a bug?')} IG: aldin_tk</footer>`;
   const pick = (id, f) => document.getElementById(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
     f(b.dataset.v); applySettings(d);                    // (Language: drawn again by setLang)
