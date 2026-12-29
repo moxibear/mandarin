@@ -7423,11 +7423,12 @@ function lnPracOpen(){
       <div class="cf-actions"><button type="button" class="cf-btn pr-no"></button><button type="button" class="cf-btn cf-yes pr-yes"></button></div></div>`;
     document.body.appendChild(ov);
     const close = () => { ov.querySelector('.pr-in').blur(); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); };
+    const keep = () => { try{ localStorage.setItem(LS_PRAC, JSON.stringify(ov._uks)); }catch(e){} };   // each unit added or taken out: kept at once
     const add = () => {
       const inp = ov.querySelector('.pr-in'), xs = lnPracParse(ov._lv, inp.value, lnLoad(), lnList()), msg = ov.querySelector('.pr-msg');
       if(!xs.length){ inp.focus(); return; }
       const bad = xs.filter(x => !x.u), good = xs.filter(x => x.u && !ov._uks.includes(x.u.uk));
-      good.forEach(x => ov._uks.push(x.u.uk));
+      good.forEach(x => ov._uks.push(x.u.uk)); keep();
       msg.textContent = bad.length ? bad.map(x => `${ov._lv} ${x.n}: ${tx('not learnt yet')}`).join(' · ') : '';
       inp.value = ''; lnPracHint(ov); lnPracShow(ov);
       if(good.length) lnPracEnd(ov);
@@ -7437,10 +7438,9 @@ function lnPracOpen(){
       const l = e.target.closest('.pr-l'); if(l && !l.disabled){   // one box for all levels: what is typed is read in the level picked
         ov.querySelectorAll('.pr-l').forEach(x => x.classList.toggle('on', x === l)); ov._lv = l.dataset.lv;
         ov.querySelector('.pr-msg').textContent = ''; lnPracHint(ov); if(ov._kb) ov.querySelector('.pr-in').focus({preventScroll: true}); return; }
-      const h = e.target.closest('.pr-hadd:not(:disabled), .pr-h[data-u]:not(.off)'); if(h && !ov._uks.includes(h.dataset.u)){ ov._uks.push(h.dataset.u); ov.querySelector('.pr-in').value = ''; ov.querySelector('.pr-msg').textContent = ''; lnPracHint(ov); lnPracShow(ov); lnPracEnd(ov); if(ov._kb) ov.querySelector('.pr-in').focus({preventScroll: true}); return; }   // added: the box empties, ready for the next
-      const rm = e.target.closest('.pr-rm'); if(rm){ ov._uks = ov._uks.filter(k => k !== rm.dataset.u); lnPracHint(ov); lnPracShow(ov); if(ov._kb) ov.querySelector('.pr-in').focus({preventScroll: true}); return; }
+      const h = e.target.closest('.pr-hadd:not(:disabled), .pr-h[data-u]:not(.off)'); if(h && !ov._uks.includes(h.dataset.u)){ ov._uks.push(h.dataset.u); keep(); ov.querySelector('.pr-in').value = ''; ov.querySelector('.pr-msg').textContent = ''; lnPracHint(ov); lnPracShow(ov); lnPracEnd(ov); if(ov._kb) ov.querySelector('.pr-in').focus({preventScroll: true}); return; }   // added: the box empties, ready for the next
+      const rm = e.target.closest('.pr-rm'); if(rm){ ov._uks = ov._uks.filter(k => k !== rm.dataset.u); keep(); lnPracHint(ov); lnPracShow(ov); if(ov._kb) ov.querySelector('.pr-in').focus({preventScroll: true}); return; }
       if(e.target.closest('.pr-yes')){
-        try{ localStorage.setItem(LS_PRAC, JSON.stringify(ov._uks)); }catch(e2){}   // kept for next time
         close(); lnRender(); lsStart({key: 'practice', practice: true, units: ov._uks.slice(), lv: '', name: tx('Review practice')});
       }
     });
@@ -7594,11 +7594,11 @@ function cdSetPos(x, anim){   // the cards, x screens to the right (Path comes i
   cdParts.forEach(e => e.style.transform = x || anim ? `translate3d(${x * 100}vw,0,0)` : '');
 }
 let lnPos = 0, lnAnimT = null;   // 0 = closed, 1 = open
-// a page slid fully open: no transform and no layer kept for it any more (iPhone otherwise showed it stretched, from the
-// sliding layer, until a tap made it draw again)
 </script>
 <script>__ldp(75)</script>
-<script type="text/plain" class="appSrc">function lnStill(el){ cdSetPos(0); el.style.transform = 'none'; el.classList.add('still'); el.style.overflowY = 'hidden'; void el.offsetWidth; el.style.overflowY = ''; }   // (and laid out again, at its full width)
+<script type="text/plain" class="appSrc">// a page slid fully open: no transform and no layer kept for it any more (iPhone otherwise showed it stretched, from the
+// sliding layer, until a tap made it draw again)
+function lnStill(el){ cdSetPos(0); el.style.transform = 'none'; el.classList.add('still'); el.style.overflowY = 'hidden'; void el.offsetWidth; el.style.overflowY = ''; }   // (and laid out again, at its full width)
 function lnSetPos(p, anim){
   lnPos = Math.max(0, Math.min(1, p));
   learnEl.classList.toggle('anim', !!anim); learnEl.classList.remove('still');
