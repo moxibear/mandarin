@@ -1028,10 +1028,15 @@
   .qs-end, .ln-top .ln-jump{ --in:12.5px; }
   .ln-top .ln-jump{ height:27px; padding-left:9px; padding-right:9px; }   /* as large as End in a quiz */
   .ln-top .ln-jump:active{ opacity:.6; }
-  .ln-lv{ margin:24px 0 10px; }
-  .ln-head + .ln-lv{ margin-top:16px; }
-  .ln-lv-h{ display:flex; align-items:baseline; gap:8px; padding:0 4px; font-size:.92rem; }   /* a level's name over its units */
-  .ln-lv-h span{ color:var(--sub); font-size:.86rem; }
+  .ln-lv{ margin:18px 0 4px; }
+  .ln-head + .ln-lv{ margin-top:30px; }   /* N1 under the cards: as much air over its ring as the others have under the test before them */
+  .ln-lv-h{ display:flex; flex-direction:column; align-items:center; gap:0; text-align:center; }   /* the level in the middle, its name under it */
+  .ln-ring{ position:relative; width:76px; height:76px; display:grid; place-items:center; margin-bottom:4px; }   /* the level's lessons done, round its name */
+  .ln-ring svg{ position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+  .ln-ring circle{ fill:none; stroke:var(--border); stroke-width:7; }
+  .ln-ring circle.on{ stroke:var(--accent); stroke-linecap:round; }
+  .ln-ring b{ position:relative; font-size:1.35rem; }
+  .ln-lv-h span{ color:var(--sub); font-size:.8rem; }
   .ln-unit{ margin:16px 0 0; padding:12px 12px; border-radius:14px; background:var(--card-bg); border:1px solid var(--border); }
   .ln-path + .ln-unit{ margin-top:10px; }   /* as far apart as the cards */
   .ln-unit[data-u]{ position:relative; padding-right:110px; cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none; }
@@ -8308,7 +8313,8 @@ function lnRender(){
   list.forEach((l, i) => {
     if(l.lv !== lastLv){
       lastLv = l.lv;
-      html += `${i ? '</div>' : ''}<div class="ln-lv" data-lv="${l.lv}"><div class="ln-lv-h"><b>${l.lv}</b><span lang="zh-TW">${LN_LV_NAME[l.lv]}</span></div></div>`;
+      const ls = list.filter(x => x.lv === l.lv), nd = ls.filter(x => s.done[x.key]).length;
+      html += `${i ? '</div>' : ''}<div class="ln-lv" data-lv="${l.lv}"><div class="ln-lv-h"><div class="ln-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/>${nd ? `<circle class="on" cx="40" cy="40" r="34" pathLength="100" stroke-dasharray="${(nd / ls.length * 100).toFixed(2)} 100"/>` : ''}</svg><b>${l.lv}</b></div><span lang="zh-TW">${LN_LV_NAME[l.lv]}</span></div></div>`;
       lastUnit = '';
       html += '<div>';
     }
@@ -8399,11 +8405,11 @@ function lnShow(){ lnRender(); lnDl(); learnEl.style.visibility = 'visible';   /
   lnScrollToCur(); lnTlSpot(); }
 // the header's "My unit" button: glides down (or up) to the lesson open now
 function lnJump(){
-  const c = lnWrap.querySelector('.ln-node.cur'), sh = c && c.closest('.ln-path.shut');
-  if(sh && sh.previousElementSibling) lnToggleUnit(sh.previousElementSibling);   // its unit closed: open it (and keep it open)
 </script>
 <script>__ldp(75)</script>
-<script type="text/plain" class="appSrc">  const from = learnEl.scrollTop; lnScrollToCur(); const y = learnEl.scrollTop; learnEl.scrollTop = from;   // where it would be, then back to glide there
+<script type="text/plain" class="appSrc">  const c = lnWrap.querySelector('.ln-node.cur'), sh = c && c.closest('.ln-path.shut');
+  if(sh && sh.previousElementSibling) lnToggleUnit(sh.previousElementSibling);   // its unit closed: open it (and keep it open)
+  const from = learnEl.scrollTop; lnScrollToCur(); const y = learnEl.scrollTop; learnEl.scrollTop = from;   // where it would be, then back to glide there
   learnEl.scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function lnSettle(open){
