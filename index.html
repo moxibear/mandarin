@@ -8870,17 +8870,21 @@ function xmPickPart(bk){
     ${done ? `<button type="button" class="cf-btn cf-danger xm-rs" id="xmBkReset">${tx('Reset')}</button>` : ''}`);
   fmBox.classList.add('narrow');
   const rb = document.getElementById('xmBkReset');
-  if(rb) rb.onclick = () => {
-    closeForm();
+  if(rb) rb.onclick = () => {   // asked over this dialog: Cancel comes back to it
     askConfirm(tx('Reset {0}?', xmBookName(bk)), tx('All your answers in this volume will be cleared.'), tx('Reset'), true).then(y => {
       if(!y) return;
+      closeForm();
       const s2 = xmLoad(); delete s2.p[bk]; xmSaveSt(s2); xmRender(); toast(tx('{0} reset', xmBookName(bk)));
     });
   };
   const ready = rsReady(XM_KIND) ? xmImgReady().catch(() => {}) : Promise.resolve();   // the pictures read while a part is chosen
   fmBox.querySelectorAll('[data-part]').forEach(b => b.onclick = async () => {
     const pt = +b.dataset.part;
-    if(xmDone(xmLoad(), bk, pt)[0] === xmDone(xmLoad(), bk, pt)[2]){ closeForm(); xmStartPractice(bk, pt); return; }   // all done: it asks first
+    const s1 = xmLoad(), [d, , n] = xmDone(s1, bk, pt);
+    if(d === n){   // all done: asked first, over this dialog
+      if(!await askConfirm(tx('This part is done. Do it again?'), tx('Your answers here will be cleared.'), tx('Do again'))) return;
+      its.forEach(it => { if(!pt || it[1] === pt) delete s1.p[bk][it[0]]; }); xmSaveSt(s1); xmRender();
+    }
     if(PARTS && rsPart(XM_KIND) && !xmImgHas[rsPart(XM_KIND)]) await ready;
     if(!fmOverlay.classList.contains('on')) return;   // closed meanwhile
     // the question opens under the dialog, which goes at once when its pictures are drawn: no page in between, no box fading over the question
@@ -9368,15 +9372,7 @@ function xmFootBtn(label, id, dis){ return `<button type="button" class="cf-btn 
 // Practice: the questions of a book (or a part of it) not answered yet, each followed by its explanation
 function xmStartPractice(bk, part){
   const s = xmLoad(), p = s.p[bk] || {}, its = XM_DATA_K[bk].i;
-  let idx = its.map((it, i) => i).filter(i => !part || its[i][1] === part);
-  if(idx.every(i => p[its[i][0]] != null)){
-    askConfirm(tx('This part is done. Do it again?'), tx('Your answers here will be cleared.'), tx('Do again')).then(y => {
-      if(!y) return;
-      const s2 = xmLoad(), p2 = s2.p[bk] || {}; idx.forEach(i => { delete p2[its[i][0]]; }); s2.p[bk] = p2; xmSaveSt(s2); xmRender();
-      xmStartPractice(bk, part);
-    });
-    return;
-  }
+  const idx = its.map((it, i) => i).filter(i => !part || its[i][1] === part);
   XR = {sim: false, bk, part, idx, pos: Math.max(0, idx.findIndex(i => p[its[i][0]] == null)), answered: false};
   xmTimerEl.textContent = ''; xmOpen(); xmPracticeQ();
 }
@@ -10494,11 +10490,11 @@ function lsDropHearing(){
 const lsHearQ = q => q.k === 'a' || q.k === 'l' || (q.k === 'x' && q.it && q.it.t === 'l');
 // yours now: the lesson's bears and the Learn heads change at once
 function bpPick(v){
+  if(v === mascotMineV) return;
+  mascotMineV = v;
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  if(v === mascotMineV) return;
-  mascotMineV = v;
-  try{ localStorage.setItem(LS_MASCOT, v === 'brown' ? 'teddy' : 'ollie'); }catch(e){}
+<script type="text/plain" class="appSrc">  try{ localStorage.setItem(LS_MASCOT, v === 'brown' ? 'teddy' : 'ollie'); }catch(e){}
   if(v === 'brown') mascotBrownWarm();
   document.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => m.setAttribute('variant', m.closest('.ls-bear.b') ? mascotOther() : v));
   document.querySelectorAll('.ls-hint span').forEach(h => h.textContent = tx('Tap {0} to hear it again', mascotName()));
