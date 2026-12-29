@@ -579,7 +579,7 @@
   body.exam-on{ overflow:hidden; }
   .xm-wrap{ box-sizing:border-box; min-height:calc(100% + 1px); }   /* a pixel more than the screen, even when all of it fits: only then does an iPhone let the page give when pulled */
   .xm-wrap{ max-width:560px; margin:0 auto; padding:0 12px calc(12px + var(--tabs)); }
-  #xmWrap{ padding-top:calc(20px + env(safe-area-inset-top,0px)); } .xm-kind, .rp-tabs{ height:38px; } .xm-kind button, .rp-tabs button{ padding-top:0; padding-bottom:0; } .xm-kind span, .rp-tabs span{ line-height:0; } #xmWrap .xm-kind{ margin:0; background:var(--card-bg); }   /* the first row of every page: its middle 39px down */
+  #xmWrap{ padding-top:calc(20px + env(safe-area-inset-top,0px)); } .xm-kind, .rp-tabs{ height:38px; } .xm-kind button, .rp-tabs button{ padding-top:0; padding-bottom:0; } #xmWrap .xm-kind{ margin:0; background:var(--card-bg); }   /* the first row of every page: its middle 39px down */
   /* a number at the top, tapped: what it says, in a bubble under it (its arrow under the middle of the number) */
   #say{ position:fixed; z-index:57; padding:9px 13px; max-width:calc(100vw - 24px); box-sizing:border-box; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:.88rem; font-weight:500; white-space:nowrap; line-height:1.4; box-shadow:0 6px 20px rgba(0,0,0,.35); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .15s, transform .15s, visibility .15s; pointer-events:none; }
   #say.on{ opacity:1; visibility:visible; transform:none; }
@@ -8007,7 +8007,7 @@ function xmRender(){
     : `<button type="button" class="cf-btn cf-yes xm-cta" data-sim="1">${tx('Start the test')}</button>`;
   const simH = rsReady(XM_KIND) ? sim : sim.replace(/data-(sim|resume)="1"/g, m => m + ' disabled');
   const LI = XM_KIND === 'l', best = hs.length ? xmMedal(xmBest(hs)) : '';   // the medal: the level of the highest score
-  xmWrap.innerHTML = `<div class="seg xm-kind" role="tablist"><button type="button" role="tab" data-kind="r" class="${LI ? '' : 'on'}" aria-selected="${!LI}">${tx('Reading')} <span lang="zh-TW">閱讀</span></button><button type="button" role="tab" data-kind="l" class="${LI ? 'on' : ''}" aria-selected="${LI}">${tx('Listening')} <span lang="zh-TW">聽力</span></button></div>${LI ? xaCard() : rsCard('r')}
+  xmWrap.innerHTML = `<div class="seg xm-kind" role="tablist"><button type="button" role="tab" data-kind="r" class="${LI ? '' : 'on'}" aria-selected="${!LI}">${tx('Reading')}</button><button type="button" role="tab" data-kind="l" class="${LI ? 'on' : ''}" aria-selected="${LI}">${tx('Listening')}</button></div>${LI ? xaCard() : rsCard('r')}
     <div class="xm-sec"><div class="xm-sh"><div><h3>${tx('Test simulation')}</h3><p>${LI ? tx('audio + {0} s', XL_ANS_S) : XM_SIM_MIN + ' ' + tx('min')} · ${XM_SIM_N} ${tx('questions')} · N1–B2</p></div><button type="button" class="xm-md${best ? '' : ' no'}" id="xmMd" aria-label="${escAttr(tx('Medals'))}">${lnMedal(best || 'q')}</button></div>
       <div class="xm-pts">${[['Last score', hs[0]], ['Highest score', hs.length ? xmBest(hs) : null]].map(([t, x]) => `<div><small>${tx(t)}</small>${x ? `<b>${x.score}</b><em>${esc(xmLvShort(x))}</em>` : '<b>–</b>'}</div>`).join('')}</div>${simH}</div>
     <div class="xm-tabs" role="tablist">${bands.map(b => `<button type="button" role="tab" data-band="${b}" class="${b === cur ? 'on' : ''}" aria-selected="${b === cur}">${xmBand(b)}</button>`).join('')}</div>
