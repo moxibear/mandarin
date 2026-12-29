@@ -56,8 +56,9 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   *{ box-sizing:border-box; }
   /* no text selection / copy-paste callout anywhere when holding... */
   html, body, body *{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
-  /* ...except inside text boxes (search, page number, dialog fields) */
+  /* ...except inside text boxes (search, page number, dialog fields) and in what one may want to look up elsewhere: a card's details, the explanation once answered (COPY) */
   input, textarea, [contenteditable]{ -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; }
+  :is(#peek.stay .pk-hz, #peek.stay .pk-py, #peek.stay .pk-m, #peek.stay .pk-ex-txt, .qz-answer, .ls-fb, .xm-body.ans .xm-psg, .xm-body.ans .xm-q, .xm-exp), :is(#peek.stay .pk-hz, #peek.stay .pk-py, #peek.stay .pk-m, #peek.stay .pk-ex-txt, .qz-answer, .ls-fb, .xm-body.ans .xm-psg, .xm-body.ans .xm-q, .xm-exp) :not(button, button *, svg, svg *){ -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; cursor:text; }
   body{
     margin:0; min-height:calc(100vh - env(safe-area-inset-top,0px)); min-height:calc(100dvh - env(safe-area-inset-top,0px)); background:var(--bg); color:var(--text);   /* the whole screen, even with few cards (under a dialog it is all one shade) */
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif;
@@ -4885,7 +4886,7 @@ peekBox.addEventListener('click', e=>{
   }
 });
 function closePeek(){
-  stopSpeech(); peekScope = null;
+  stopSpeech(); peekScope = null; if(copying()) getSelection().removeAllRanges();
   peekOn = false; peekHeld = false;
   peekEl.classList.remove('on', 'stay', 'over-form', 'can-back'); peekUnder = null;
   finishQuiz();
@@ -4917,8 +4918,11 @@ document.addEventListener('pointerup', endSwallow);
 document.addEventListener('pointercancel', endSwallow);
 peekEl.addEventListener('click', e=>{ if(peekOn && !peekHeld && !peekBox.contains(e.target) && Date.now() >= suppressUntil) closePeek(); });
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && peekOn && (peekEl.classList.contains('over-form') || !fmOverlay.classList.contains('on')) && !cfOverlay.classList.contains('on')){ e.stopImmediatePropagation(); closePeek(); } }, true);   // Esc closes only the top layer (a card opened from the report sits above it)
-// Outside text boxes: no selection and no copy/paste menu (long-press is used to peek and to edit groups)
-const isTextBox = el => !!(el && el.closest && el.closest('input, textarea'));
+// Outside text boxes (and the texts one may copy): no selection and no copy/paste menu (long-press is used to peek and to edit groups)
+const COPY = '#peek.stay .pk-hz, #peek.stay .pk-py, #peek.stay .pk-m, #peek.stay .pk-ex-txt, .qz-answer, .ls-fb, .xm-body.ans .xm-psg, .xm-body.ans .xm-q, .xm-exp';   // (the same list in the CSS)
+const inCopy = n => { const el = n && (n.closest ? n : n.parentElement); return !!(el && el.closest(COPY) && !el.closest('button')); };
+const copying = () => { const s = getSelection(); return !!(s && !s.isCollapsed && inCopy(s.anchorNode)); };
+const isTextBox = el => !!(el && el.closest && el.closest('input, textarea')) || inCopy(el);
 document.addEventListener('selectstart', e => { if(!isTextBox(e.target)) e.preventDefault(); });
 document.addEventListener('contextmenu', e => { if(!isTextBox(e.target)) e.preventDefault(); });
 document.addEventListener('pointerup', endPress);
@@ -7776,6 +7780,7 @@ function lnGMove(x, y, ev){
   const dx = x - G.x, dy = y - G.y;
   if(!G.drag){
     if(Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+    if(copying()){ G = null; return; }   // text being marked: the page stays
     if(pgEnd) pgEnd(); G.pg = pgNow;   // the next swipe before the last one was done (or it was done since the finger came down)
     const w = Math.abs(dx) > Math.abs(dy) * 1.1 ? lnGSide(dx > 0) : '';
     if(w){
@@ -7827,7 +7832,7 @@ document.addEventListener('touchmove', lnTMove, {passive: false});
 document.addEventListener('touchend', lnGEnd);
 document.addEventListener('touchcancel', lnTStop);
 // mouse: drag sideways with the left button
-document.addEventListener('pointerdown', e => { if(e.pointerType === 'mouse' && e.button === 0) lnGStart(e.clientX, e.clientY, e.target); });
+document.addEventListener('pointerdown', e => { if(e.pointerType === 'mouse' && e.button === 0 && !inCopy(e.target)) lnGStart(e.clientX, e.clientY, e.target); });
 document.addEventListener('pointermove', e => { if(e.pointerType === 'mouse' && G) lnGMove(e.clientX, e.clientY, e); });
 document.addEventListener('pointerup', e => { if(e.pointerType === 'mouse') lnGEnd(); });
 document.addEventListener('click', e => { if(Date.now() - lnDragged < 400){ e.stopPropagation(); e.preventDefault(); } }, true);   // the click that ends a drag opens nothing
@@ -8629,7 +8634,7 @@ function xlAuto(bk, i, prev){
 }
 function xmShow(html, foot){
   xlStop(); xlPos = null;
-  xmBody.innerHTML = html; xmBody.scrollTop = 0;
+  xmBody.innerHTML = html; xmBody.scrollTop = 0; xmBody.classList.toggle('ans', !!xmBody.querySelector('.xm-exp'));   // answered: its texts may be copied
   // a wide window: the picture or the text at the left, the question and its choices beside it
   const med = WIDE.matches ? [...xmBody.children].filter(x => x.matches('.xm-img, .xm-psg')) : [];
   xmRun.classList.toggle('two', !!med.length);
@@ -9767,10 +9772,10 @@ function lsHeartsDraw(lost){
   const num = lsHeartsEl.querySelector('b');
   lsHeartsEl.classList.remove('fx'); void lsHeartsEl.offsetWidth; lsHeartsEl.classList.add('fx');
   num.innerHTML = `<span class="ph">${left}</span><span class="old">${left + 1}</span><span class="new">${left}</span>`;
-  const m = document.createElement('span'); m.className = 'ls-minus'; m.textContent = '-1'; lsHeartsEl.append(m);
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  setTimeout(() => { m.remove(); if(num.isConnected) num.textContent = left; lsHeartsEl.classList.remove('fx'); }, 900);
+<script type="text/plain" class="appSrc">  const m = document.createElement('span'); m.className = 'ls-minus'; m.textContent = '-1'; lsHeartsEl.append(m);
+  setTimeout(() => { m.remove(); if(num.isConnected) num.textContent = left; lsHeartsEl.classList.remove('fx'); }, 900);
 }
 function lsSetGo(label, kind){ lsGo.textContent = label; lsGo.disabled = false; lsGo.style.visibility = ''; lsGo.className = 'cf-btn cf-yes ls-go' + (kind ? ' ' + kind : ''); }
 function lsHideGo(){ lsGo.disabled = true; lsGo.className = 'cf-btn cf-yes ls-go'; lsGo.style.visibility = 'hidden'; }
