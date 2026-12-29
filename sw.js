@@ -1,12 +1,16 @@
-// Ollie: the page is kept on the phone. At each open the site is asked only whether it changed (a tiny request):
+// Moxi: the page is kept on the phone. At each open the site is asked only whether it changed (a tiny request):
 // no change opens the kept copy at once; a new version is downloaded then (with the loading ring) and kept.
 // Offline, or when the site does not answer within 4 s, the kept copy opens. The parts (pictures) and the test recordings
 // are kept, and let go, by the app itself: left alone here.
-const C = 'ollie-v3';
+const C = 'moxi-v1';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for(const k of await caches.keys()) if(k.startsWith('ollie-') && k !== C) await caches.delete(k);
-  const c = await caches.open(C);   // copies of the parts kept here by an earlier version: handed to the app (which drops the old ones)
+  const c = await caches.open(C);
+  for(const k of await caches.keys()) if(/^(ollie|moxi)-/.test(k) && k !== C){   // the copy kept under the app's earlier name (Ollie): taken over, so it opens offline all the same
+    const old = await caches.open(k), key = new URL('./', location).href, page = await old.match(key);
+    if(page && !await c.match(key)) await c.put(key, page);
+    await caches.delete(k);
+  }   // copies of the parts kept here by an earlier version: handed to the app (which drops the old ones)
   const own = await caches.open('tocfl-parts');
   for(const r of await c.keys()) if(new URL(r.url).pathname.includes('/parts/')){ if(!await own.match(r)) await own.put(r, await c.match(r)); await c.delete(r); }
   await self.clients.claim();

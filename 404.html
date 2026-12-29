@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Ollie</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Moxi</title>
 <style>html,body{height:100%;margin:0;background:#1b1a17;color:#eee;font:16px -apple-system,system-ui,sans-serif}body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
 .r{width:64px;height:64px;border-radius:50%;border:6px solid #3a352d;border-top-color:#de8a2b;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}p{margin:0;color:#a09a8e;line-height:1.5}a{color:#de8a2b;font-weight:600;text-decoration:none;padding:10px}</style></head>
 <body><div class="r"></div><p id="t"></p><a id="a"></a>
@@ -8,7 +8,7 @@
 var home = location.pathname.indexOf('/mandarin') === 0 ? '/mandarin/' : '/', id = true;
 try{ id = localStorage.getItem('tocfl-lang-v1') !== 'en'; }catch(e){}
 var own = /^\/(mandarin\/?)?(index\.html)?$/.test(location.pathname);
-document.getElementById('t').textContent = own ? (id ? 'Memuat Ollie…' : 'Loading Ollie…') : (id ? 'Halaman ini tidak ada.' : 'This page does not exist.');
+document.getElementById('t').textContent = own ? (id ? 'Memuat Moxi…' : 'Loading Moxi…') : (id ? 'Halaman ini tidak ada.' : 'This page does not exist.');
 var a = document.getElementById('a'); a.href = home; a.textContent = id ? 'Coba lagi' : 'Try again';
 if(!own){ document.querySelector('.r').remove(); a.remove(); }
 else (function ask(){
