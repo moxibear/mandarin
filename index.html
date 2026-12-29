@@ -215,7 +215,7 @@
   .bar-n, .tools.action-row .dc{ flex:none; position:relative; width:auto; height:38px; padding:0 0 0 var(--nl, 8px); display:flex; align-items:baseline; justify-content:flex-start; gap:6px; border:0; background:none; color:var(--sub); font-size:.85rem; font-weight:400; line-height:1.3; font-variant-numeric:tabular-nums; }
   .bar-n::before, .dc::before{ content:''; flex:none; width:0; height:calc(19px + .36em); margin-right:-6px; }
   .bar-n svg, .dc svg{ flex:none; width:14px; height:14px; fill:var(--accent); transform:translateY(calc(7px - .36em)); }   /* 字 (Noto Sans TC, drawn) and a person, as large as the star over Path */
-  #stN svg{ margin:0 -2px; }   /* (the flame is narrow in its box) */
+  #stN svg{ margin:0 -2px; transform:translateY(calc(7px - .36em)) scale(1.16); transform-origin:50% 75%; }   /* (the flame is narrow in its box: a little larger than the others, to look the same) */
   .tools.action-row{ padding-left:11px; } .ln-top .ln-allstars{ margin-left:11px; }   /* the first number as far in as the arrow at the right */
   @media (max-width:380px){ .tools.action-row .qs-end{ margin-left:2px; } }
   @media (max-width:350px){ .bar-tools{ margin-right:-6px; } .tools.action-row{ --nl:2px; padding-left:5px; } .tools.action-row .qs-end{ margin-left:0; padding:0 6px; } }
@@ -408,7 +408,7 @@
   .rp-n{ display:grid; grid-auto-flow:column; grid-auto-columns:1fr; margin-top:10px; background:var(--card-bg); border:1px solid var(--border); border-radius:15px; text-align:center; }
   .rp-n > div{ padding:12px 4px 11px; } .rp-n > div + div{ border-left:1px solid var(--border); }
   .rp-n b{ display:flex; align-items:baseline; justify-content:center; gap:5px; font-size:1.45rem; line-height:1.2; font-variant-numeric:tabular-nums; } .rp-n i{ font-style:normal; font-size:.85rem; font-weight:500; color:var(--sub); } .rp-n small{ display:block; color:var(--sub); font-size:.76rem; margin-top:2px; }
-  .rp-n svg{ width:.72em; height:1.1em; color:var(--accent); align-self:center; }
+  .rp-n svg{ width:.68em; height:1.03em; color:var(--accent); align-self:center; transform:translateY(-.09em); }
   .rp-h{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:18px 4px 8px; font-size:.8rem; font-weight:600; color:var(--sub); } .rp-h em{ font-style:normal; font-weight:400; } .rp-h button{ margin:-8px -4px; padding:8px 4px; border:0; background:none; color:var(--sub); font:inherit; font-weight:400; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .rp-c{ background:var(--card-bg); border:1px solid var(--border); border-radius:15px; padding:12px 8px 11px; }
   .rp-wk{ display:grid; grid-template-columns:repeat(7,1fr); align-items:end; text-align:center; font-size:.73rem; color:var(--sub); } .rp-wk b{ display:block; line-height:1.2; min-height:1.2em; font-weight:600; color:var(--text); font-variant-numeric:tabular-nums; } .rp-wk .t{ color:var(--accent); font-weight:700; }
