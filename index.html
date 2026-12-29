@@ -597,10 +597,11 @@
   .xm-wrap{ box-sizing:border-box; min-height:calc(100% + 1px); }   /* a pixel more than the screen, even when all of it fits: only then does an iPhone let the page give when pulled */
   .xm-wrap{ max-width:560px; margin:0 auto; padding:0 12px calc(12px + var(--tabs)); }
   #xmWrap{ padding-top:calc(19px + env(safe-area-inset-top,0px)); } #xmWrap .xm-kind{ margin:0; }   /* the first row of every page: its middle 39px down */
-  .dc-b{ position:absolute; left:-24px; top:calc(100% + 2px); z-index:5; padding:9px 13px; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:.88rem; font-weight:500; white-space:nowrap; text-align:left; line-height:1.4; box-shadow:0 6px 20px rgba(0,0,0,.35); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .15s, transform .15s, visibility .15s; }
-  .dc.on .dc-b{ opacity:1; visibility:visible; transform:none; }
-  .dc::after{ content:''; position:absolute; left:calc(50% - 4px); top:calc(100% - 4px); z-index:6; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); opacity:0; transition:opacity .15s; }   /* the bubble's arrow, under the middle of the count whatever its width */
-  .dc.on::after{ opacity:1; }
+  /* a number at the top, tapped: what it says, in a bubble under it (its arrow under the middle of the number) */
+  #say{ position:fixed; z-index:57; padding:9px 13px; max-width:calc(100vw - 24px); box-sizing:border-box; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:.88rem; font-weight:500; white-space:nowrap; line-height:1.4; box-shadow:0 6px 20px rgba(0,0,0,.35); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .15s, transform .15s, visibility .15s; pointer-events:none; }
+  #say.on{ opacity:1; visibility:visible; transform:none; }
+  #say::after{ content:''; position:absolute; left:calc(var(--ax, 20px) - 6px); top:-6px; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); }
+  .action-row > .bar-n, .ln-top .ln-stat{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .xm-sec{ margin:10px 0 0; padding:14px; border-radius:16px; background:var(--card-bg); border:1px solid var(--border); }
   .xm-sh{ display:flex; gap:12px; align-items:center; } .xm-sh > div:first-child{ flex:1; min-width:0; }
   .xm-sec h3{ margin:0; font-size:1.05rem; }
@@ -1817,7 +1818,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"1 day in a row!": "1 hari beruntun!", "{0} days in a row!": "{0} hari beruntun!", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today!": "1 orang belajar hari ini!", "{0} people studied today!": "{0} orang belajar hari ini!",
@@ -3303,11 +3304,11 @@ const GP = [
     t => t.some((w, i) => w === '以' && i > 0 && i + 2 < t.length && !/^(除|所|可|難|足|得|予|加|用|藉|據|全力)$/.test(t[i - 1]) && !/^(防|免|便|後|前|上|下|來|內|外|及|為|至|致)$/.test(t[i + 1]) && !t.slice(i + 2, i + 6).some(x => /^為/.test(x)) && t.slice(i + 2, i + 7).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1) || /^(聞名|著名|出名|獲勝|成交|立國|謀生|領先|落後|參選|為生|告終|失敗|取勝)$/.test(x)))],
   [6, 'S + 在 + waktu + V', 'S + 在 + time + V', 'pada waktu itu V terjadi / dilakukan (在七月開始 = mulai pada bulan Juli)', 'V happens at that time (在七月開始 = starts in July)',
     t => t.some((w, i) => w === '在' && i + 2 < t.length && (/(年|月|世紀|年代|上旬|中旬|下旬|期間|時候|朝|季|週末|周末|暑假|寒假|假日|晚上|早上|上午|下午|中午|半夜|深夜|凌晨|春天|夏天|秋天|冬天|過去|未來|將來|古代|現代|近代|當時|那時|這時|最近|年底|年初|月底|月初|期末|期中|前夕|初期|末期|後期|中葉|時代|時期|今天|明天|昨天|後天|今年|明年|去年|今晚|明晚|下週|上週|本週|下星期|上星期|這星期|星期.|禮拜.|週.|黎明|傍晚|清晨|黃昏|天亮|天黑)$/.test(t[i + 1]) || /(年|月|世紀|年代|上旬|中旬|下旬|期間|時候|朝|季|週末|周末|暑假|寒假|假日|晚上|早上|上午|下午|中午|半夜|深夜|凌晨|春天|夏天|秋天|冬天|過去|未來|將來|古代|現代|近代|當時|那時|這時|最近|年底|年初|月底|月初|期末|期中|前夕|初期|末期|後期|中葉|時代|時期)$/.test(t[i + 2]) && (GP_NUM.test(t[i + 1]) || /^(下個|上個|這個|下|上|這|那)$/.test(t[i + 1])) || t[i + 1] === '同' && /^(年|月|天)$/.test(t[i + 3] || '')) && (t.slice(i + 2, i + 7).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1)) || i > 0 && t.length - i <= 4 && !gpVerb(t[i - 1]) && !/^(了|過|得|著|不|沒)$/.test(t[i - 1]))) || t.some((w, i) => w === '在' && i > 0 && i + 1 < t.length && t.length - i <= 4 && /(月|上旬|中旬|下旬|年|年底|年初|月底|月初|週末|暑假|寒假|明天|昨天|今天|後天|晚上|早上|下午|上午|星期.|禮拜.|週.)$/.test(t[t.length - 1]) && /([禮會賽季節試期]|活動|生日|假期|開學|畢業|面試|演出|表演|展覽)$/.test(t[i - 1]))],
-  [6, '很多 / 不少 / 許多 + benda', '很多 / 不少 / 許多 + noun', 'banyak … (很多人 = banyak orang)', 'many / a lot of … (很多人 = many people)',
-    t => t.some((w, i) => (w === '多' && /^(很|好)$/.test(t[i - 1] || '') || /^(不少|許多|很多)$/.test(w)) && i + 1 < t.length && !/^(了|的|嗎|吧|呢|啊|呀|倍|次|遍|久|不用|不必|還|就|所以|但是|可是|不過|因為)$/.test(t[i + 1]) && !GP_PRON.has(t[i + 1]) && !t.includes('比') && !gpVerb(t[i + 1]))],
 </script>
 <script>__ldp(68)</script>
-<script type="text/plain" class="appSrc">  [6, 'S + 很少 + V', 0, 'jarang V (很少下雨 = jarang hujan)', 'seldom V (很少下雨 = it seldom rains)',
+<script type="text/plain" class="appSrc">  [6, '很多 / 不少 / 許多 + benda', '很多 / 不少 / 許多 + noun', 'banyak … (很多人 = banyak orang)', 'many / a lot of … (很多人 = many people)',
+    t => t.some((w, i) => (w === '多' && /^(很|好)$/.test(t[i - 1] || '') || /^(不少|許多|很多)$/.test(w)) && i + 1 < t.length && !/^(了|的|嗎|吧|呢|啊|呀|倍|次|遍|久|不用|不必|還|就|所以|但是|可是|不過|因為)$/.test(t[i + 1]) && !GP_PRON.has(t[i + 1]) && !t.includes('比') && !gpVerb(t[i + 1]))],
+  [6, 'S + 很少 + V', 0, 'jarang V (很少下雨 = jarang hujan)', 'seldom V (很少下雨 = it seldom rains)',
     t => t.some((w, i) => w === '少' && /^(很|極|較|比較)$/.test(t[i - 1] || '') && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1])) || t.some((w, i) => /^(很少|極少)$/.test(w) && i + 1 < t.length && !/^(的|了|嗎|吧|呢|人|有|錢|數)$/.test(t[i + 1]))],
   [6, '第 + angka + 次 + V', '第 + number + 次 + V', 'V untuk yang ke-… kalinya (第一次來 = pertama kali datang)', 'V for the …th time (第一次來 = come for the first time)',
     (t, h) => /第[一二兩三四五六七八九十百幾\d]+次(?!$|[，。、的是]|世界)/.test(String(h).replace(/[。！？]+$/, ''))],
@@ -9643,19 +9644,35 @@ async function dcLoad(){
   }catch(e){}
   dcBusy = false; dcPaint();
 }
+const dcSay = () => !dcN ? tx('Counting…') : dcN === 1 ? tx('1 person studied today!') : tx('{0} people studied today!', dcN.toLocaleString('en-US'));
 function dcPaint(){
   const b = document.getElementById('dcBtn');
-  const say = !dcN ? tx('Counting…') : dcN === 1 ? tx('1 person studied today!') : tx('{0} people studied today!', dcN.toLocaleString('en-US'));
-  b.innerHTML = `<svg viewBox="3.3 3.3 17.4 18.2" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.8 20.5c0-4.4 3.6-7.2 8.2-7.2s8.2 2.8 8.2 7.2c0 .6-.4 1-1 1H4.8c-.6 0-1-.4-1-1z"/></svg>${dcN > 9999 ? '9999+' : dcN}<span class="dc-b" aria-hidden="true">${esc(say)}</span>`;
-  b.setAttribute('aria-label', say);
+  b.innerHTML = `<svg viewBox="3.3 3.3 17.4 18.2" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.8 20.5c0-4.4 3.6-7.2 8.2-7.2s8.2 2.8 8.2 7.2c0 .6-.4 1-1 1H4.8c-.6 0-1-.4-1-1z"/></svg>${dcN > 9999 ? '9999+' : dcN}`;
+  b.setAttribute('aria-label', dcSay());
 }
-let dcT = 0;
-document.addEventListener('click', e => {   // a tap: its words in a bubble, gone by itself or with a tap anywhere
-  const b = document.getElementById('dcBtn');
-  clearTimeout(dcT);
-  if(b.contains(e.target) && !b.classList.contains('on')){ b.classList.add('on'); dcT = setTimeout(() => b.classList.remove('on'), 3500); }
-  else b.classList.remove('on');
+// a tap on a number at the top (cards, people, days in a row; stars, the day's goal): its words in a bubble, gone by itself, with a tap anywhere or a scroll
+const sayEl = document.createElement('div'); sayEl.id = 'say'; sayEl.setAttribute('role', 'status'); document.body.appendChild(sayEl);
+let sayT = 0, sayOf = null;
+function sayText(b){
+  if(b.id === 'dcBtn') return dcSay();
+  if(b.id === 'stN'){ const n = lnStreak(lnLoad()); return n ? n === 1 ? tx('1 day in a row!') : tx('{0} days in a row!', n) : tx('No days in a row yet'); }
+  if(b.classList.contains('ln-allstars')){ const [got, all] = b.textContent.trim().split('/'); return tx('{0} of {1} stars collected', got, all); }
+  if(b.classList.contains('ln-goal')){ const n = LN_GOAL - (lnLoad().days[lnDay()] || 0); return n <= 0 ? tx('Today’s goal reached!') : n === 1 ? tx('1 more lesson for today’s goal') : tx('{0} more lessons for today’s goal', n); }
+  const n = b.textContent.trim(); return n === '1' ? tx('1 card shown') : tx('{0} cards shown', n);
+}
+function sayHide(){ clearTimeout(sayT); sayOf = null; sayEl.classList.remove('on'); }
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#dcBtn, .action-row > .bar-n, .ln-top .ln-stat'), was = sayOf;
+  sayHide();
+  if(!b || b === was) return;
+  sayOf = b; sayEl.textContent = sayText(b);
+  const k = b.getBoundingClientRect(), x = (b.querySelector('svg').getBoundingClientRect().left + k.right) / 2;
+  const left = Math.max(12, Math.min(k.left - 16, innerWidth - 12 - sayEl.offsetWidth));
+  sayEl.style.left = left + 'px'; sayEl.style.top = (k.top + k.bottom) / 2 + 21 + 'px'; sayEl.style.setProperty('--ax', x - left + 'px');
+  sayEl.classList.add('on'); sayT = setTimeout(sayHide, 3500);
 }, true);
+document.addEventListener('scroll', () => { if(sayOf) sayHide(); }, {capture: true, passive: true});
+document.addEventListener('touchmove', () => { if(sayOf) sayHide(); }, {passive: true});
 dcPaint(); stPaint(); setTimeout(dcLoad, 300);
 document.addEventListener('visibilitychange', () => { if(!document.hidden){ dcLoad(); stPaint(); } });
 function xmShowPanel(){ xmRender(); examEl.style.visibility = 'visible'; examEl.scrollTop = 0; }
@@ -10470,7 +10487,9 @@ function bpOpen(){
   }
   ov.querySelector('#bpTitle').textContent = tx('Pick your buddy');
   ov.querySelectorAll('.bp-opt').forEach(o => o.classList.toggle('on', o.dataset.v === mascotMineV));
-  // the lesson's sound: on / off and how fast (none to set with no voice or Sound off in Settings)
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">  // the lesson's sound: on / off and how fast (none to set with no voice or Sound off in Settings)
   ov.querySelector('.bp-snd').hidden = !(HAS_TTS && SOUND_ON);
   ov.querySelector('#bpSndL').textContent = LANG === 'id' ? 'Suara' : 'Voice';   // (tx('Voice') is Settings' "Jenis suara")
   ov.querySelectorAll('#bpSnd button').forEach(b => b.textContent = tx({off: 'Off', slow: 'Slow', normal: 'Normal', fast: 'Fast'}[b.dataset.v]));
@@ -10490,9 +10509,7 @@ const lsHearQ = q => q.k === 'a' || q.k === 'l' || (q.k === 'x' && q.it && q.it.
 function bpPick(v){
   if(v === mascotMineV) return;
   mascotMineV = v;
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  try{ localStorage.setItem(LS_MASCOT, v === 'brown' ? 'teddy' : 'ollie'); }catch(e){}
+  try{ localStorage.setItem(LS_MASCOT, v === 'brown' ? 'teddy' : 'ollie'); }catch(e){}
   if(v === 'brown') mascotBrownWarm();
   document.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => m.setAttribute('variant', m.closest('.ls-bear.b') ? mascotOther() : v));
   document.querySelectorAll('.ls-hint span').forEach(h => h.textContent = tx('Tap {0} to hear it again', mascotName()));
