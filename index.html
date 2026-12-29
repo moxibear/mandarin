@@ -8924,8 +8924,9 @@ function xmText(t, cur){
 // one question: its text or pictures, the question, the choices; reveal = show right / wrong (sel = the choice made)
 function xmQHTML(bk, i, sel, reveal){
   const it = xmIt(bk, i), g = xmGrp(bk, it), band = bk[0], part = it[1], opts = xmOpts(bk, it);
-  let h = XR && XR.sim ? `<div class="xm-tag">${tx('Part {0}', part)} · ${esc(xmPartName(bk, part))}</div>`
-    : `<div class="xm-tag xm-at"><span>${xmBand(bk)} · ${tx('Volume {0}', bk[1])}</span><small>${tx('Question {0}/{1}', it[0], XM_DATA_K[bk].i.length)}</small></div>`;
+  const [name, no, all] = XR && XR.sim ? [tx('Test simulation'), XR.resp.length + 1, XM_SIM_N]
+    : [`${xmBand(bk)} · ${tx('Volume {0}', bk[1])}`, ...(XR && XR.done ? [XR.rv + 1, XR.resp.length] : [it[0], XM_DATA_K[bk].i.length])];   // the answers of a test gone over: its own count, and the book each is from
+  let h = `<div class="xm-tag xm-at"><span>${name}</span><small>${tx('Question {0}/{1}', no, all)}</small></div>`;
   if(XM_KIND === 'l') {
     const sk = !(XR && XR.sim && !XR.done) && xaHas(bk);   // back and forward: with the recording, not while a test runs
     h += `<div class="xl-bar">${sk ? xlReBtn() + xlSkBtn(-1) : ''}<button type="button" class="xl-pb" data-xlplay aria-label="${tx('Play')}">${W_IC.play}</button>${sk ? xlSkBtn(1) + xlRateBtn() : ''}</div>`;
@@ -9580,7 +9581,7 @@ function xmReview(k){
   const r = XR; r.rv = Math.max(0, Math.min(r.resp.length - 1, k));
   const x = r.resp[r.rv]; r.rvCur = x;
   xmBar.style.width = ((r.rv + 1) / r.resp.length * 100) + '%';
-  r.sim = false;   // shows the book and number on the tag
+  r.sim = false;   // shows the book on the tag
   xmShow(xmQHTML(x.bk, x.i, x.sel, true), `<button type="button" class="cf-btn" id="xmPrev"${r.rv ? '' : ' disabled'}>${tx('Previous')}</button>` + (r.rv < r.resp.length - 1 ? xmFootBtn(tx('Next'), 'xmRvNext') : xmFootBtn(tx('Results'), 'xmRes')));
   r.sim = true;
 }
@@ -10495,11 +10496,11 @@ function bpOpen(){
       close();
     };
   }
-  ov.querySelector('#bpTitle').textContent = tx('Pick your buddy');
-  ov.querySelectorAll('.bp-opt').forEach(o => o.classList.toggle('on', o.dataset.v === mascotMineV));
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  // the lesson's sound: on / off and how fast (none to set with no voice or Sound off in Settings)
+<script type="text/plain" class="appSrc">  ov.querySelector('#bpTitle').textContent = tx('Pick your buddy');
+  ov.querySelectorAll('.bp-opt').forEach(o => o.classList.toggle('on', o.dataset.v === mascotMineV));
+  // the lesson's sound: on / off and how fast (none to set with no voice or Sound off in Settings)
   ov.querySelector('.bp-snd').hidden = !(HAS_TTS && SOUND_ON);
   ov.querySelector('#bpSndL').textContent = LANG === 'id' ? 'Suara' : 'Voice';   // (tx('Voice') is Settings' "Jenis suara")
   ov.querySelectorAll('#bpSnd button').forEach(b => b.textContent = tx({off: 'Off', slow: 'Slow', normal: 'Normal', fast: 'Fast'}[b.dataset.v]));
