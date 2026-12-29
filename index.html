@@ -8834,8 +8834,7 @@ function xmSimFinish(){
   xmRunDrop(); xmPauseBtn(false);
   const s = xmLoad(), was = xmRes700(s.h); if(n){ xmHistAdd(s, {v: 700, k: lv.k, score, right, n, d: Date.now()}); xmSaveSt(s); }   // (ended before the first answer: no result to keep)
   r.res = {lv, right, mins};
-  const go = xmSimResult(true);   // (its medal first, then the score climbs)
-  const m = xmMedal({k: lv.k, score}), had = was.length ? xmMedal(xmBest(was)) : ''; if(m) xmMedalShow(m, had, go); else go();
+  const m = xmMedal({k: lv.k, score}), had = was.length ? xmMedal(xmBest(was)) : ''; xmSimResult(true, m && (() => xmMedalShow(m, had)));
 }
 // the medal of a score: its level; below N1 none
 const xmMedal = x => x.k ? XM_LADDER[x.k][0] : xmNovK(x.score) ? 'N' + xmNovK(x.score) : '';
@@ -8846,16 +8845,16 @@ function xmMedals(){
     <div class="xm-mds">${LN_LEVELS.map((lv, i) => `<div class="${i > top ? 'no' : i === top ? 'top' : ''}">${lnMedal(lv)}<b>${lv}</b><small>${tx('score {0}+', from[i])}</small></div>`).join('')}</div>`);
 }
 // a test just done: its medal, big, before the score (rays turning behind it)
-function xmMedalShow(m, had, then){   // had: the best one before
+function xmMedalShow(m, had){   // had: the best one before
   const up = LN_LEVELS.indexOf(m) - LN_LEVELS.indexOf(had);   // a new one, the same again, or below the best
   const ov = document.createElement('div'); ov.className = 'ls-medal-ov'; ov.style.setProperty('--mg', lnMedalC(m));
   ov.innerHTML = `<div class="ls-mo-rays"></div><div class="ls-mo-m">${lnMedal(m)}${'<i></i>'.repeat(4)}</div>
     <div class="ls-mo-t">${up > 0 ? tx('New medal!') : up ? tx('{0} medal', m) : tx('Got it again!')}</div><div class="ls-mo-s"><span lang="zh-TW">${LN_LV_NAME[m]}</span><br>${up > 0 ? tx('Your first time at level {0}.', m) : up ? tx('Your best is still {0}.', had) : tx('You are at level {0} again.', m)}</div>
     <div class="ls-mo-foot"><button type="button" class="cf-btn cf-yes ls-go">${tx('Continue')}</button></div>`;
   xmRun.append(ov); playSfx('medal');
-  const b = ov.querySelector('button'); b.onclick = () => { ov.remove(); then(); }; b.focus({preventScroll: true});
+  const b = ov.querySelector('button'); b.onclick = () => ov.remove(); b.focus({preventScroll: true});
 }
-function xmSimResult(fresh){   // fresh (just done): stands at 0; gives back what sets it going
+function xmSimResult(fresh, medal){   // fresh (just done): it climbs from 0, then its medal (if it has one) comes
   const r = XR, {lv, right, mins} = r.res, S = lv.score, B = [0, XM_NOV_CAT[0], XM_NOV_CAT[1], ...XM_LADDER.slice(1).map(l => l[2]), 700], n = B.length - 1;
   xmBar.style.width = '100%'; xmTimerEl.textContent = '';
   xmShow(`<div class="sc-pg"><div class="xm-tag">${tx(XM_KIND === 'l' ? 'Listening score' : 'Reading score')}</div>
@@ -8876,13 +8875,15 @@ function xmSimResult(fresh){   // fresh (just done): stands at 0; gives back wha
     pg.querySelectorAll('.sc-r div').forEach((d, j) => d.className = j === k - 1 ? 'cur' : j < k ? 'ok' : '');
   };
   const done = () => { put(end); $('.sc-x').classList.add('on'); };
-  if(!fresh || matchMedia('(prefers-reduced-motion: reduce)').matches){ done(); return () => {}; }
+  if(!fresh){ done(); return; }
+  let mt = 0;   // (another page opened meanwhile: the medal waits until you are back)
+  const show = () => { clearTimeout(mt); if(pgNow || modeNow() !== 'x'){ mt = setTimeout(show, 600); return; } r.pend = null; if(pg.isConnected) medal(); }, stop = () => { done(); if(medal) mt = setTimeout(show, 900); };
+  if(medal) r.pend = () => { done(); show(); };   // a button tapped before that: straight to the medal, so none is missed
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ stop(); return; }
   put(0);
-  return () => {
-    const T = 1800 + 3200 * end, t0 = performance.now() + 350;   // fast at first, slower and slower
-    const go = t => { if(!pg.isConnected) return; const p = Math.max(0, Math.min(1, (t - t0) / T)); if(p >= 1){ done(); return; } put(end * (1 - (1 - p) ** 3)); requestAnimationFrame(go); };
-    requestAnimationFrame(go);
-  };
+  const T = 1800 + 3200 * end, t0 = performance.now() + 350;   // fast at first, slower and slower
+  const go = t => { if(!pg.isConnected || medal && !r.pend) return; const p = Math.max(0, Math.min(1, (t - t0) / T)); if(p >= 1){ stop(); return; } put(end * (1 - (1 - p) ** 3)); requestAnimationFrame(go); };
+  requestAnimationFrame(go);
 }
 // after a simulation: every answer with its explanation, back and forth
 function xmReview(k){
@@ -8907,6 +8908,7 @@ xmBody.addEventListener('click', e => {
 });
 xmFoot.addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b || b.disabled || !XR) return;
+  if(XR.pend){ XR.pend(); return; }
   if(b.id === 'xmNext'){ sfxWake(); if(XR.sim) xmSimConfirm(); else xmPracticeNext(); }
   else if(b.id === 'xmDone') xmShut();
   else if(b.id === 'xmReview') xmReview(0);
@@ -8916,6 +8918,7 @@ xmFoot.addEventListener('click', e => {
 });
 document.getElementById('xmClose').addEventListener('click', () => {
   if(!XR){ xmShut(); return; }
+  if(XR.pend){ XR.pend(); return; }
   if(XR.sim && !XR.done){
     if(XR.paused){ xmUnpause(); return; }   // ▶ on the pause screen: go on
     if(!XR.resp.length){ xmRunDrop(); xmShut(); return; }
@@ -9760,13 +9763,13 @@ function lsHeartsDraw(lost){
   const num = lsHeartsEl.querySelector('b');
   lsHeartsEl.classList.remove('fx'); void lsHeartsEl.offsetWidth; lsHeartsEl.classList.add('fx');
   num.innerHTML = `<span class="ph">${left}</span><span class="old">${left + 1}</span><span class="new">${left}</span>`;
-  const m = document.createElement('span'); m.className = 'ls-minus'; m.textContent = '-1'; lsHeartsEl.append(m);
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">  const m = document.createElement('span'); m.className = 'ls-minus'; m.textContent = '-1'; lsHeartsEl.append(m);
   setTimeout(() => { m.remove(); if(num.isConnected) num.textContent = left; lsHeartsEl.classList.remove('fx'); }, 900);
 }
 function lsSetGo(label, kind){ lsGo.textContent = label; lsGo.disabled = false; lsGo.style.visibility = ''; lsGo.className = 'cf-btn cf-yes ls-go' + (kind ? ' ' + kind : ''); }
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">function lsHideGo(){ lsGo.disabled = true; lsGo.className = 'cf-btn cf-yes ls-go'; lsGo.style.visibility = 'hidden'; }
+function lsHideGo(){ lsGo.disabled = true; lsGo.className = 'cf-btn cf-yes ls-go'; lsGo.style.visibility = 'hidden'; }
 function lsNext(){
   stopSpeech(); lsDlgSeq++; lsSaySeq++; clearTimeout(lsBearT);   // the next screen: whatever was still being read stops at once
   lsFb.className = 'ls-fb'; lsFb.innerHTML = ''; if(LS){ LS.mood = 'idle'; LS.replay = null; LS.listen = false; }
