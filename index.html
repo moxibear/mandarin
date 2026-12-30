@@ -105,6 +105,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .card.add-tile:hover, .card.add-tile:active{ color:var(--accent); border-color:var(--accent); }
   #formOverlay{ z-index:75; }   /* above the card preview (70), below confirm dialogs (80) */
   #formBox{ position:relative; z-index:1; }
+  #formOverlay.fm-out{ z-index:80; pointer-events:none; }   /* a dialog of a card, going */
   .confirm-overlay.fm-ghost{ z-index:65; pointer-events:none; transition:none; }   /* the dialog under a card, while a dialog of that card is open on top */
   /* the dialog a page was opened from, left visible underneath (dimmed like the card preview under a dialog) */
   #formOverlay .fm-under{ width:min(calc(100% - 40px), var(--dlg-m)); position:absolute; transform:none !important; transition:none; filter:brightness(.55); pointer-events:none; overflow:hidden; }
@@ -4846,6 +4847,8 @@ function peekLift(){
   g.appendChild(box); document.body.appendChild(g); box.scrollTop = top;
   fmGhost = {g, box, cls: fmBox.className, top, back: fmBack};
   peekEl.classList.remove('over-form');
+  // the dialog about to open comes in as any other (it would just replace the one that was there, already open)
+  fmOverlay.style.transition = fmBox.style.transition = 'none'; fmOverlay.classList.remove('on'); fmBox.offsetWidth; fmOverlay.style.transition = fmBox.style.transition = '';
 }
 function showPeek(r){
   stopSpeech();
@@ -6579,6 +6582,9 @@ function closeForm(){
   // a dialog opened from a card that sat above another dialog (photo, sentences): closing it brings that dialog back, the card on top again
   if(fmGhost){
     const s = fmGhost; fmGhost = null;
+    const out = fmOverlay.cloneNode(true); out.querySelectorAll('[id]:not(#formBox)').forEach(e => e.removeAttribute('id'));   // a still copy fades out, as when any dialog closes (it keeps the two ids its look hangs on; the real ones come first)
+    out.classList.add('fm-out'); out.inert = true; document.body.appendChild(out); out.querySelector('#formBox').scrollTop = fmBox.scrollTop;
+    out.offsetWidth; out.classList.remove('on'); setTimeout(() => out.remove(), 300);
     dropUnder(); fmBox.innerHTML = '';
     while(s.box.firstChild) fmBox.appendChild(s.box.firstChild);
     fmBox.className = s.cls; fmBack = s.back; s.g.remove(); fmBox.scrollTop = s.top;
