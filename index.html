@@ -1823,7 +1823,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Messages": "Pesan", "Messages, {0} new": "Pesan, {0} baru", "No name": "Tanpa nama", "Message": "Pesan", "Send": "Kirim", "Cheer the others on…": "Tulis penyemangat…", "Your name:": "Namamu:", "The messages couldn’t be loaded. Check your connection.": "Pesannya tidak bisa dimuat. Cek internetmu.", "No messages yet. Write the first one!": "Belum ada pesan. Tulis yang pertama!", "Loading…": "Memuat…", "Links, phone numbers and @ can’t be sent.": "Link, nomor HP, dan @ tidak bisa dikirim.", "There is a word in it that can’t be sent.": "Ada kata yang tidak bisa dikirim.", "That was your 5 messages for today. More tomorrow!": "Hari ini sudah 5 pesan. Lanjut besok ya!", "Not sent. Check your connection and try again.": "Belum terkirim. Cek internetmu, lalu coba lagi.", "Reported. You won’t see it again.": "Sudah dilaporkan. Pesan ini tidak akan muncul lagi.", "Pop up": "Muncul sendiri", "New messages pop up": "Pesan baru muncul sendiri", "Today": "Hari ini", "Yesterday": "Kemarin", "Report this message": "Laporkan", "{0} vocabulary": "Kosakata {0}", "{0} of {1} words": "{0} dari {1} kata", "Open all units": "Buka semua unit", "Close all units": "Tutup semua unit", "An estimate on the TOCFL scale, up to B2.": "Perkiraan pada skala TOCFL, sampai B2.", "{0} more points to {1}": "{0} poin lagi ke {1}", "The highest level here": "Level tertinggi di sini", "Below {0}": "Di bawah {0}", "1 group": "1 grup", "{0} groups": "{0} grup", "Medals": "Medali", "Your highest score in the listening simulation decides them.": "Ditentukan dari skor tertinggi simulasi mendengar.", "Your highest score in the reading simulation decides them.": "Ditentukan dari skor tertinggi simulasi membaca.", "score {0}+": "skor {0}+", "{0} medal": "Medali {0}", "Got it again!": "Dapat lagi!", "Your first time at level {0}.": "Pertama kali kamu mencapai level {0}.", "Your best is still {0}.": "Terbaikmu masih {0}.", "You are at level {0} again.": "Kamu mencapai level {0} lagi.", "Quiz, last 7 days": "Kuis, 7 hari terakhir", "Wrong": "Salah", "Tap Share": "Ketuk Bagikan", "Not there? Tap ••• first.": "Tidak kelihatan? Ketuk ••• dulu.", "Choose “Add to Home Screen”": "Pilih “Tambah ke Layar Utama”", "Scroll down if you don’t see it.": "Geser ke bawah kalau belum terlihat.", "Tap “Add”": "Ketuk “Tambah”", "Moxi gets its own icon and opens full screen, like any other app.": "Moxi jadi ikon di layar utama dan terbuka layar penuh, seperti aplikasi biasa.", "Your progress here does not move along. Export a backup in Settings first, then import it in the app.": "Progres di sini tidak ikut pindah. Ekspor cadangan dulu di Atur, lalu impor di aplikasinya.", "Day streak": "Hari beruntun", "Words learned": "Kata dipelajari", "Right answers": "Jawaban benar", "Last 7 days": "7 hari terakhir", "Earlier": "Sebelumnya", "Progress": "Progres", "{0} of {1} lessons": "{0} dari {1} pelajaran", "{0} quizzed": "{0} dikuis", "{0} mastered": "{0} dikuasai", "No quiz yet": "Belum ada kuis", "No simulation yet": "Belum ada simulasi", "See all {0}": "Lihat {0} kata", "Lessons finished": "Pelajaran selesai", "Lessons, last 7 days": "Pelajaran, 7 hari terakhir", "By level": "Per level", "Not started": "Belum mulai", "{0} stars": "{0} bintang", "{0} lessons": "{0} pelajaran", "How well you remember": "Ingatan kata", "New": "Baru", "Getting there": "Mulai ingat", "Strong": "Kuat", "The words of your lessons show here.": "Kata dari pelajaranmu muncul di sini.", "Cards quizzed": "Kartu dikuis", "Mastered": "Dikuasai", "No results yet. Answer a few cards in quiz mode, then come back here.": "Belum ada hasil. Jawab beberapa kartu di mode kuis, lalu kembali ke sini.", "By question type": "Per jenis soal", "weakest first": "paling lemah dulu", "1 answer": "1 jawaban", "{0} answers": "{0} jawaban", "Simulation scores": "Skor simulasi", "last {0} tests": "{0} ujian terakhir", "Your scores show here after a test simulation.": "Skormu muncul di sini setelah simulasi ujian.", "Practice": "Latihan", "Weakest parts": "Bagian terlemah", "Data": "Data", "Report history": "Riwayat Rapor", "Path progress": "Progres Path", "Spoken": "Ucapan", "General": "Umum", "Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Messages": "Pesan", "Messages, {0} new": "Pesan, {0} baru", "No name": "Tanpa nama", "Message": "Pesan", "Send": "Kirim", "Cheer the others on…": "Tulis penyemangat…", "Your name:": "Namamu:", "The messages couldn’t be loaded. Check your connection.": "Pesannya tidak bisa dimuat. Cek internetmu.", "No messages yet. Write the first one!": "Belum ada pesan. Tulis yang pertama!", "Loading…": "Memuat…", "Links, phone numbers and @ can’t be sent.": "Link, nomor HP, dan @ tidak bisa dikirim.", "Too many messages today. Try again tomorrow.": "Pesan hari ini sudah terlalu banyak. Coba lagi besok.", "There is a word in it that can’t be sent.": "Ada kata yang tidak bisa dikirim.", "That was your 5 messages for today. More tomorrow!": "Hari ini sudah 5 pesan. Lanjut besok ya!", "Not sent. Check your connection and try again.": "Belum terkirim. Cek internetmu, lalu coba lagi.", "Reported. You won’t see it again.": "Sudah dilaporkan. Pesan ini tidak akan muncul lagi.", "Pop up": "Muncul sendiri", "New messages pop up": "Pesan baru muncul sendiri", "Today": "Hari ini", "Yesterday": "Kemarin", "Report this message": "Laporkan", "{0} vocabulary": "Kosakata {0}", "{0} of {1} words": "{0} dari {1} kata", "Open all units": "Buka semua unit", "Close all units": "Tutup semua unit", "An estimate on the TOCFL scale, up to B2.": "Perkiraan pada skala TOCFL, sampai B2.", "{0} more points to {1}": "{0} poin lagi ke {1}", "The highest level here": "Level tertinggi di sini", "Below {0}": "Di bawah {0}", "1 group": "1 grup", "{0} groups": "{0} grup", "Medals": "Medali", "Your highest score in the listening simulation decides them.": "Ditentukan dari skor tertinggi simulasi mendengar.", "Your highest score in the reading simulation decides them.": "Ditentukan dari skor tertinggi simulasi membaca.", "score {0}+": "skor {0}+", "{0} medal": "Medali {0}", "Got it again!": "Dapat lagi!", "Your first time at level {0}.": "Pertama kali kamu mencapai level {0}.", "Your best is still {0}.": "Terbaikmu masih {0}.", "You are at level {0} again.": "Kamu mencapai level {0} lagi.", "Quiz, last 7 days": "Kuis, 7 hari terakhir", "Wrong": "Salah", "Tap Share": "Ketuk Bagikan", "Not there? Tap ••• first.": "Tidak kelihatan? Ketuk ••• dulu.", "Choose “Add to Home Screen”": "Pilih “Tambah ke Layar Utama”", "Scroll down if you don’t see it.": "Geser ke bawah kalau belum terlihat.", "Tap “Add”": "Ketuk “Tambah”", "Moxi gets its own icon and opens full screen, like any other app.": "Moxi jadi ikon di layar utama dan terbuka layar penuh, seperti aplikasi biasa.", "Your progress here does not move along. Export a backup in Settings first, then import it in the app.": "Progres di sini tidak ikut pindah. Ekspor cadangan dulu di Atur, lalu impor di aplikasinya.", "Day streak": "Hari beruntun", "Words learned": "Kata dipelajari", "Right answers": "Jawaban benar", "Last 7 days": "7 hari terakhir", "Earlier": "Sebelumnya", "Progress": "Progres", "{0} of {1} lessons": "{0} dari {1} pelajaran", "{0} quizzed": "{0} dikuis", "{0} mastered": "{0} dikuasai", "No quiz yet": "Belum ada kuis", "No simulation yet": "Belum ada simulasi", "See all {0}": "Lihat {0} kata", "Lessons finished": "Pelajaran selesai", "Lessons, last 7 days": "Pelajaran, 7 hari terakhir", "By level": "Per level", "Not started": "Belum mulai", "{0} stars": "{0} bintang", "{0} lessons": "{0} pelajaran", "How well you remember": "Ingatan kata", "New": "Baru", "Getting there": "Mulai ingat", "Strong": "Kuat", "The words of your lessons show here.": "Kata dari pelajaranmu muncul di sini.", "Cards quizzed": "Kartu dikuis", "Mastered": "Dikuasai", "No results yet. Answer a few cards in quiz mode, then come back here.": "Belum ada hasil. Jawab beberapa kartu di mode kuis, lalu kembali ke sini.", "By question type": "Per jenis soal", "weakest first": "paling lemah dulu", "1 answer": "1 jawaban", "{0} answers": "{0} jawaban", "Simulation scores": "Skor simulasi", "last {0} tests": "{0} ujian terakhir", "Your scores show here after a test simulation.": "Skormu muncul di sini setelah simulasi ujian.", "Practice": "Latihan", "Weakest parts": "Bagian terlemah", "Data": "Data", "Report history": "Riwayat Rapor", "Path progress": "Progres Path", "Spoken": "Ucapan", "General": "Umum", "Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today": "1 orang belajar hari ini", "{0} people studied today": "{0} orang belajar hari ini",
@@ -9114,9 +9114,9 @@ document.addEventListener('click', e => {
 }, true);
 document.addEventListener('scroll', () => { if(sayOf) sayHide(); }, {capture: true, passive: true});
 document.addEventListener('touchmove', () => { if(sayOf) sayHide(); }, {passive: true});
-dcPaint(); setTimeout(() => { dcLoad(); msLive(); }, 300);
+dcPaint(); setTimeout(() => { dcLoad(); msLoad(); }, 300);
 document.addEventListener('visibilitychange', () => {
-  msLive();
+  msLoad();
   if(document.hidden) return;
   dcLoad(); stPaint();
   if(lnDrawn && lnDrawn !== dayStr()){   // left open since another day: the day's goal, the reviews due and the report are today's
@@ -9140,11 +9140,11 @@ xmStartPractice = xmNeedImg(xmStartPractice); xmStartSim = xmNeedImg(xmStartSim)
 function closeExam(){ xmSettle(false); }
 // the bar at the bottom: a mode opens at once (a swipe slides to it); the one open now, tapped again, goes back to its top
 const tabsEl = document.getElementById('tabs'); tabsEl.querySelector('#brand img').src = bearHead();
-// ---------- messages between the people who study: a small chat behind the icon over the cards. They are kept in a Firebase Realtime
-// Database (m: the messages, r: who reported one); its rules say what may be written. MS_URL is its address. Empty: no icon, nothing asked
+// ---------- messages between the people who study: a small chat behind the icon over the cards. They are kept in a Google sheet;
+// MS_URL is the address of its script (Apps Script, a web app). Empty: no icon, nothing asked
 const MS_URL = '', LS_MS = 'tocfl-msg-v1', MS_MAX = 80, MS_NAME = 20;
 const msBtn = document.getElementById('msBtn');
-let msList = [], msAll = {}, msES = null, msGot = false, msErr = false, msRetry = 0, msQ = [], msPopT = 0, msPopId = '', msWait = null, msRep = '';
+let msList = [], msAt = 0, msBusy = false, msGot = false, msErr = false, msQ = [], msPopT = 0, msPopId = '', msWait = null, msRep = '';
 // kept on this device: d its own random name (for the day's limit), n the name to sign with, seen / pop: read / popped out up to then, me: your messages, hid: reported, off: no popping out, day / c: how many written that day
 let msMem = null;
 function msGet(){
@@ -9161,38 +9161,32 @@ function msSave(){ try{ localStorage.setItem(LS_MS, JSON.stringify(msGet())); }c
 const msOpenNow = () => fmOverlay.classList.contains('on') && fmBox.classList.contains('ms-dlg');
 const msShown = () => { const h = new Set(msGet().hid); return msList.filter(m => !h.has(m.id)); };
 const msNew = () => { const o = msGet(), me = new Set(o.me); return msShown().filter(m => m.t > o.seen && !me.has(m.id)); };
-async function msAsk(path, how, body){   // true: written, false: refused by the rules; no answer: it throws
-  const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
+async function msAsk(body){   // no answer: it throws
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
   try{
-    const r = await fetch(MS_URL + path + '.json?print=silent', {method: how, body: body === undefined ? undefined : JSON.stringify(body), credentials: 'omit', referrerPolicy: 'no-referrer', signal: c.signal});
-    if(!r.ok && r.status !== 401 && r.status !== 403) throw 0;
-    return r.ok;
+    const r = await fetch(MS_URL, {method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: c.signal});   // (a plain text body: no question asked beforehand)
+    if(!r.ok) throw 0;
+    return await r.json();
   }finally{ clearTimeout(t); }
 }
 const msClean = a => (Array.isArray(a) ? a : []).filter(m => m && typeof m.id === 'string' && typeof m.m === 'string' && m.m && Number.isFinite(m.t))
-  .map(m => ({id: m.id, m: m.m.slice(0, MS_MAX), n: typeof m.n === 'string' ? m.n.slice(0, MS_NAME) : '', t: m.t})).sort((a, b) => a.t - b.t).slice(-60);
-// open while the cards or the chat are on the screen: every new message comes by itself, at once
-function msLive(){
-  clearTimeout(msRetry);
-  const on = !!MS_URL && !document.hidden && navigator.onLine !== false && (msOpenNow() || (!pgNow && modeNow() === 'c'));
-  if(!on){ if(msES){ msES.close(); msES = null; } if(MS_URL && navigator.onLine === false) msFail(); return; }
-  if(msES && msES.readyState !== 2) return;
-  const es = msES = new EventSource(MS_URL + '/m.json?orderBy=%22t%22&limitToLast=60');
-  const got = merge => e => {
-    if(es !== msES) return;
-    let d = null; try{ d = JSON.parse(e.data); }catch(x){} if(!d || typeof d.path !== 'string') return;
-    const [id, k] = d.path.split('/').filter(Boolean), obj = v => v && typeof v === 'object' ? v : {};
-    if(!id) msAll = merge ? {...msAll, ...obj(d.data)} : {...obj(d.data)};
-    else if(!k) msAll[id] = merge ? {...obj(msAll[id]), ...obj(d.data)} : d.data;
-    else msAll[id] = {...obj(msAll[id]), [k]: d.data};
-    msList = msClean(Object.keys(msAll).map(i => ({...obj(msAll[i]), id: i}))); msGot = true; msErr = false;
-    msPaint(); if(msOpenNow()) msDraw(); else msPopNew();
-  };
-  es.addEventListener('put', got(false)); es.addEventListener('patch', got(true));
-  es.onerror = () => { if(es !== msES) return; msFail(); if(es.readyState === 2){ msES = null; msRetry = setTimeout(msLive, 30000); } };   // (else the browser tries again by itself)
+  .map(m => ({id: m.id, m: m.m.slice(0, MS_MAX), n: typeof m.n === 'string' ? m.n.slice(0, MS_NAME) : '', t: m.t, own: m.own})).sort((a, b) => a.t - b.t).slice(-60);
+// asked while the chat (every 10 s) or the cards (every 30 s) are on the screen
+async function msLoad(){
+  const open = msOpenNow();
+  if(!MS_URL || msBusy || document.hidden || !(open || (!pgNow && modeNow() === 'c')) || Date.now() - msAt < (open ? 9000 : 29000)) return;
+  if(navigator.onLine === false){ msErr = true; if(open && !msList.length) msDraw(); return; }
+  msBusy = true; msAt = Date.now();
+  try{
+    const r = await msAsk(); if(!r || !Array.isArray(r.list)) throw 0;
+    const got = msClean(r.list), ids = new Set(got.map(m => m.id));
+    msList = msClean(got.concat(msList.filter(m => m.own && Date.now() - m.t < 6e4 && !ids.has(m.id))));   // one just sent, not in this answer yet: kept
+    msGot = true; msErr = false;
+  }catch(e){ msErr = true; }
+  msBusy = false; msPaint();
+  if(msOpenNow()) msDraw(); else msPopNew();
 }
-function msFail(){ msErr = true; if(msOpenNow() && !msList.length) msDraw(); }
-addEventListener('online', msLive); addEventListener('offline', msLive);
+setInterval(msLoad, 5000); addEventListener('online', msLoad);
 function msPaint(){
   msBtn.hidden = !MS_URL; if(!MS_URL) return;
   const n = msNew().length;
@@ -9243,7 +9237,7 @@ function msOpen(){
     if(r){ msReport(r.dataset.id); return; }
     const id = b ? b.parentElement.dataset.id : ''; msRep = id === msRep ? '' : id; msDraw(true);
   };
-  msAs(); msDraw(); msLive();
+  msAs(); msDraw(); msLoad();
 }
 // the name it is signed with: a tap changes it
 function msAs(edit){
@@ -9273,7 +9267,7 @@ function msDraw(keep){
   else list.scrollTop = first || end || msWait ? list.scrollHeight : top;
   if(a.length && a[a.length - 1].t > o.seen){ o.seen = o.pop = a[a.length - 1].t; msSave(); msPaint(); }   // on the screen: read
 }
-const MS_WHY = {link: 'Links, phone numbers and @ can’t be sent.', bad: 'There is a word in it that can’t be sent.', limit: 'That was your 5 messages for today. More tomorrow!'}, MS_DAY = 5;
+const MS_WHY = {link: 'Links, phone numbers and @ can’t be sent.', bad: 'There is a word in it that can’t be sent.', limit: 'That was your 5 messages for today. More tomorrow!', full: 'Too many messages today. Try again tomorrow.'}, MS_DAY = 5;
 const msLink = s => /https?:|www\.|@|[a-z0-9-]\.(com|net|org|id|io|me|co|tw|link|xyz|app|ly|gg)\b/i.test(s) || /\d(?:[\s().+-]*\d){6,}/.test(s);
 async function msSend(){
   const inp = document.getElementById('msTxt'), text = inp.value.replace(/\s+/g, ' ').trim().slice(0, MS_MAX), o = msGet(); if(!text || msWait) return;
@@ -9284,18 +9278,19 @@ async function msSend(){
   const id = Array.from({length: 20}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
   o.me = o.me.concat(id).slice(-200); msSave();   // yours before it is sent: it can come back sooner than the answer
   msWait = {id, m: text, n: o.n, t: Date.now()}; inp.value = ''; inp.oninput(); msDraw();
-  let ok = null; try{ ok = await msAsk('/m/' + id, 'PUT', {m: text, ...(o.n ? {n: o.n} : {}), t: {'.sv': 'timestamp'}}); }catch(e){}
+  let r = null; try{ r = await msAsk({a: 'add', d: o.d, id, n: o.n, m: text}); }catch(e){}
+  let ok = !!(r && r.ok);
   if(!ok && msList.some(m => m.id === id)) ok = true;   // (it did arrive: only the answer got lost)
-  if(ok){ o.c++; msSave(); if(!msList.some(m => m.id === id)) msList = msClean(msList.concat({id, m: text, n: msWait.n, t: Date.now()})); }
+  if(ok){ o.c++; msSave(); if(!msList.some(m => m.id === id)) msList = msClean(msList.concat({id, m: text, n: msWait.n, t: Date.now(), own: true})); }
   msWait = null;
   const now = document.getElementById('msTxt'); if(!now || !msOpenNow()) return;
   if(!ok && !now.value) now.value = text;
-  now.oninput(); msDraw(); if(!ok) err(ok === false ? 'bad' : '');
+  now.oninput(); msDraw(); if(!ok) err(r && r.err);
 }
-// reported: gone here at once; the second device to report it takes it away for everyone (the rules allow it only then)
-async function msReport(id){
+// reported: gone here at once; reported from two devices, gone for everyone (the script counts)
+function msReport(id){
   const o = msGet(); o.hid = o.hid.concat(id).slice(-200); msSave(); msRep = ''; msDraw(true); msPaint(); toast(tx('Reported. You won’t see it again.'));
-  try{ if(!await msAsk('/r/' + id + '/a', 'PUT', o.d) && await msAsk('/r/' + id + '/b', 'PUT', o.d)) await msAsk('/m/' + id, 'DELETE'); }catch(e){}
+  msAsk({a: 'report', d: o.d, id}).catch(() => {});
 }
 // the phone's keyboard: the chat stays in the room left over it
 function msFit(){
@@ -9316,7 +9311,7 @@ function tabsNow(now = pgNow || modeNow()){
   clearTimeout(lnAheadT); if(now !== 'l') lnAheadT = setTimeout(() => { if(!G && modeNow() !== 'l') lnFresh(); }, 900);   // Path, drawn ahead while nothing moves
   if(now === 'l') stPaint();
   msPopHide();
-  setTimeout(msLive, 0);
+  setTimeout(msLoad, 0);
   if(now === 'c') dcLoad();   // the people who studied today, over the cards: asked again, at most once a minute
   tabsEl.querySelectorAll('[data-t]').forEach(b => { if(b.dataset.t === now) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
@@ -9872,9 +9867,7 @@ function lsGramIntro(g){
   const hl = hz => lnSeg(hz).map(t => !t.p && g.mark.includes(t.w) ? `<b class="ls-tw">${esc(t.w)}</b>` : esc(t.w)).join('');
   lsBody.innerHTML = `<div class="ls-tag">${tx('Grammar')}</div><div class="ls-gz" lang="zh-TW">${esc(L ? g.zhen || g.zh : g.zh)}</div><div class="ls-gt">${esc(g.t[L])}</div>
     <div class="ls-gd">${esc(g.d[L])}</div>
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">    <div class="ls-gex">${g.ex.map((x, i) => `<div class="ls-gx"><div><div class="h" lang="zh-TW">${hl(x[0])}</div><div class="p">${esc(exPy({hz: x[0], py: dictSentPy(x[0], x[1])}))}</div><div class="m">${esc(L ? x[3] : x[2])}</div></div>${lsCanHear() ? `<button type="button" class="ls-gplay" data-i="${i}" aria-label="${escAttr(tx('Play'))}">${PLAY_IC}</button>` : ''}</div>`).join('')}</div>`;
+    <div class="ls-gex">${g.ex.map((x, i) => `<div class="ls-gx"><div><div class="h" lang="zh-TW">${hl(x[0])}</div><div class="p">${esc(exPy({hz: x[0], py: dictSentPy(x[0], x[1])}))}</div><div class="m">${esc(L ? x[3] : x[2])}</div></div>${lsCanHear() ? `<button type="button" class="ls-gplay" data-i="${i}" aria-label="${escAttr(tx('Play'))}">${PLAY_IC}</button>` : ''}</div>`).join('')}</div>`;
   const gps = [...lsBody.querySelectorAll('.ls-gplay')];
   gps.forEach(b => {
     b.onclick = () => { if(b.classList.contains('playing')) stopSpeech(); else lsSay(g.ex[+b.dataset.i][0], b); };   // ▶︎ plays, ■ stops (as on the cards)
@@ -9885,7 +9878,9 @@ function lsGramIntro(g){
   LS.answered = true;
 }
 
-// ---- TOCFL-style practice: real-life texts to read, short dialogs to hear; questions and answers in Chinese, as in the test ----
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">// ---- TOCFL-style practice: real-life texts to read, short dialogs to hear; questions and answers in Chinese, as in the test ----
 function lsRealia(it){
   const L = esc, c = it.kind;
   if(c === 'sign') return `<div class="xr xr-sign">${it.lines.map((l, i) => `<div${i ? '' : ' class="t"'}>${L(l)}</div>`).join('')}</div>`;
