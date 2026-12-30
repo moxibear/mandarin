@@ -627,7 +627,6 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ms-row svg{ width:24px; height:24px; fill:currentColor; }
   .ms-err{ margin:0 0 8px 6px; color:#d64545; font-size:.78rem; line-height:1.4; } .ms-err:empty{ display:none; }
   /* a new message pops out of its icon, signed -mude */
-  body.ms-kb > :not(.confirm-overlay){ translate:0 var(--kbo); }
   #msPop{ position:fixed; z-index:57; box-sizing:border-box; width:max-content; max-width:min(290px, calc(100vw - 24px)); padding:9px 13px; border:1px solid var(--border); border-radius:14px; background:var(--card-bg); color:var(--text); font:inherit; font-size:.88rem; line-height:1.4; text-align:left; overflow-wrap:anywhere; box-shadow:0 6px 20px rgba(0,0,0,.35); cursor:pointer; -webkit-tap-highlight-color:transparent; opacity:0; visibility:hidden; transform:scale(.2); transform-origin:var(--ax, 20px) -8px; transition:opacity .15s, transform .15s, visibility 0s .15s; }
   #msPop.on{ opacity:1; visibility:visible; transform:none; transition:opacity .15s, transform .32s cubic-bezier(.3,1.5,.5,1); }
   #msPop::after{ content:''; position:absolute; left:calc(var(--ax, 20px) - 6px); top:-6px; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); }
@@ -9283,7 +9282,7 @@ function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. ask
   const left = () => o.n && o.nt && o.nt <= Date.now() ? Math.max(0, Math.ceil((o.nt + MS_REN - Date.now()) / 1000)) : 0;   // seconds until the name can change again (the colour always can)
   if(!ov){
     ov = document.createElement('div'); ov.id = 'msNameOv'; ov.className = 'confirm-overlay'; document.body.appendChild(ov);
-    ov._close = () => { clearInterval(ov._t); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); if(ov.contains(document.activeElement)) document.activeElement.blur(); msFit(); };
+    ov._close = () => { clearInterval(ov._t); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); if(ov.contains(document.activeElement)) document.activeElement.blur(); };
     ov.addEventListener('click', e => { if(e.target === ov || e.target.closest('.x-btn, .ms-no')) ov._close(); });
     window.addEventListener('keydown', e => { if(e.key === 'Escape' && ov.classList.contains('on')){ e.stopImmediatePropagation(); ov._close(); } }, true);   // (the chat under it stays)
   }
@@ -9369,30 +9368,25 @@ function msReport(id){
   const o = msGet(); o.hid = o.hid.concat(id).slice(-200); msSave(); msRep = ''; msDraw(true); msPaint(); toast(tx('Reported. You won’t see it again.'));
   msAsk({a: 'report', d: o.d, id}).catch(() => {});
 }
-// the phone's keyboard: the dialog goes up into the room over it; the page behind, with its tabs, stays where it is, under the keyboard
-let msPre = 0, msY = 0;   // msPre: until when it stands up for a keyboard that is still coming; msY: where the page stood
-function msFit(){
-  const v = window.visualViewport; if(!v || msPre > Date.now() && !(innerHeight - v.height > 120)) return;
-  const h = v.scale < 1.05 ? innerHeight - v.height : 0, up = msOpenNow() && h > 120, o = msGet(); msPre = 0;
-  if(up && innerHeight > innerWidth && Math.abs(h - o.kh) > 4){ o.kh = Math.round(h); msSave(); }
-  if(up && scrollY !== msY) scrollTo(0, msY);
-  msRoom(up ? h : 0, v.offsetTop);
-}
-function msRoom(h, off = 0){   // h: the keyboard's height; off: how far the phone pushed the page up all the same (put back by as much)
-  const list = fmBox.querySelector('.ms-list'), end = list && list.scrollHeight - list.scrollTop - list.clientHeight < 60;
-  [fmOverlay, document.getElementById('msNameOv')].forEach(x => { if(x) Object.assign(x.style, {top: h && off ? off + 'px' : '', bottom: h && off ? -off + 'px' : '', padding: h ? `calc(10px + env(safe-area-inset-top, 0px)) 20px ${h + 10}px` : ''}); });
-  document.body.classList.toggle('ms-kb', !!(h && off)); document.body.style.setProperty('--kbo', (h ? off : 0) + 'px');
+// the phone's keyboard: a field touched makes the dialog small enough to end above it (its top stays), so the phone has nothing to push up; left, it is as before
+let msAt0 = 0, msKbOn = false;   // msAt0: when the field was touched; msKbOn: the keyboard has shown its height
+const msRoomOf = h => {
+  const list = fmBox.querySelector('.ms-list'), end = list && list.scrollHeight - list.scrollTop - list.clientHeight < 60, ov = document.getElementById('msNameOv');
+  if(!h) fmOverlay.style.padding = ''; else fmOverlay.style.padding = `${fmOverlay.style.padding ? fmOverlay.style.paddingTop : Math.round(fmBox.getBoundingClientRect().top) + 'px'} 20px ${h + 10}px`;
+  if(ov) ov.style.padding = h ? `calc(10px + env(safe-area-inset-top, 0px)) 20px ${h + 10}px` : '';
   if(end) list.scrollTop = list.scrollHeight;
+};
+function msUp(){
+  if(!matchMedia('(pointer: coarse)').matches || fmOverlay.offsetHeight < innerWidth) return;
+  msAt0 = Date.now(); msRoomOf(msGet().kh || Math.min(400, Math.round(fmOverlay.offsetHeight * .56)));
 }
+function msDown(){ setTimeout(() => { if(!['msTxt', 'msName'].includes((document.activeElement || {}).id)){ msKbOn = false; msRoomOf(0); } }, 200); }   // (not before the tap that took it is done)
+if(window.visualViewport) visualViewport.addEventListener('resize', () => {   // its real height, kept for the next time; put away without leaving the field: as before
+  if(!fmOverlay.style.padding) return; const h = Math.round(fmOverlay.offsetHeight - visualViewport.height);
+  if(h > 120){ msKbOn = true; msRoomOf(h); const o = msGet(); if(o.kh !== h){ o.kh = h; msSave(); } } else if(msKbOn){ msKbOn = false; msRoomOf(0); }
+});
 // the field has moved away from under the finger by the time its tap ends: that tap must not go to what is there now (beside the dialog: it would close)
-document.addEventListener('click', e => { if(msPre - Date.now() > 400 && e.target !== document.activeElement){ e.stopPropagation(); e.preventDefault(); } }, true);
-function msDown(){ msPre = 0; setTimeout(msFit, 200); }   // (not before the tap that took it is done)
-function msUp(){   // a field touched: up before the keyboard is, else the phone pushes the whole page up to show it
-  if(!window.visualViewport || !matchMedia('(pointer: coarse)').matches || innerHeight < innerWidth) return;
-  if(innerHeight - visualViewport.height > 120) return;   // (up already)
-  msY = scrollY; msPre = Date.now() + 900; msRoom(msGet().kh || Math.min(350, Math.round(innerHeight * .56)), visualViewport.offsetTop); setTimeout(msFit, 950);   // (none comes: down again)
-}
-if(window.visualViewport) ['resize', 'scroll'].forEach(t => visualViewport.addEventListener(t, msFit));
+document.addEventListener('click', e => { if(Date.now() - msAt0 < 500 && e.target !== document.activeElement){ e.stopPropagation(); e.preventDefault(); } }, true);
 msPaint();
 function stPaint(){   // the days in a row (lessons, reviews or quizzes), over Path
   const s = lnLoad(), b = document.getElementById('stN'); if(!b) return;   // (Path not drawn yet)
@@ -9865,14 +9859,14 @@ function lnSrsTidy(s){
   lnList().forEach(l => { if(s.done[l.key] && l.words) l.words.forEach(hz => taught.add(l.lv + '|' + hz)); });
   let n = 0;
   Object.keys(s.srs).forEach(k => { if(!taught.has(k)){ delete s.srs[k]; n++; } });
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  taught.forEach(k => { if(!s.srs[k]){ s.srs[k] = [lnToday() + 1 + n % 14, 0]; n++; } });   // words a lesson once left out (牌(子), 鏡(子) …): into the daily review, spread over two weeks
+  taught.forEach(k => { if(!s.srs[k]){ s.srs[k] = [lnToday() + 1 + n % 14, 0]; n++; } });   // words a lesson once left out (牌(子), 鏡(子) …): into the daily review, spread over two weeks
   return n > 0;
 }
 // ---- grammar: a card that explains a pattern with two examples, then sentences of the bank that use it (blank, order, meaning) ----
 // The pattern word in a sentence can be another word that is written the same (過得 = to spend, 走過來 = over here, 這把刀 = a
-// measure word, 睡不著 = zháo, 開除了 = to expel): such a sentence teaches nothing of the lesson. w: its words, i: the pattern word's place.
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">// measure word, 睡不著 = zháo, 開除了 = to expel): such a sentence teaches nothing of the lesson. w: its words, i: the pattern word's place.
 // More wrong words for a fill-in, used only when the pattern's own run short; each one plainly can't fill that gap
 const LS_GRAM_MORE = {
   'B2.g.juran': ['而且'], 'B2.g.guoran': ['從來'], 'B2.g.nandao': ['而且'], 'B2.g.duiyu': ['從來'], 'B2.g.suizhe': ['正在'], 'B2.g.bujin': ['曾經'],
