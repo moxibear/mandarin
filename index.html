@@ -606,7 +606,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .xm-tabs button{ flex:1; padding:10px 0 12px; margin:0 0 -1px; font:inherit; font-size:.88rem; font-weight:600; color:var(--sub); background:#1f1e19; border:1px solid var(--border); border-radius:13px 13px 0 0; cursor:pointer; }
   .xm-tabs .on{ color:var(--accent); background:var(--card-bg); border-bottom-color:var(--card-bg); }
   .xm-fold{ background:var(--card-bg); border:1px solid var(--border); border-radius:0 0 15px 15px; overflow:hidden; }
-  .xm-book{ display:flex; align-items:center; gap:13px; width:100%; padding:10px 12px; border:0; border-bottom:1px solid var(--border); background:transparent; color:var(--text); font:inherit; text-align:left; cursor:pointer; }
+  .xm-book{ display:flex; align-items:center; gap:13px; width:100%; padding:10px 14px; border:0; border-bottom:1px solid var(--border); background:transparent; color:var(--text); font:inherit; text-align:left; cursor:pointer; }
   .xm-book:last-child{ border-bottom:0; }
   .xm-book .xm-bt b{ display:block; font-size:.95rem; font-weight:600; } .xm-book .xm-bt small{ display:block; color:var(--sub); font-size:.79rem; margin-top:2px; font-variant-numeric:tabular-nums; }
   @media (max-width:350px){ .xm-book{ gap:9px; } .xm-book .xm-bt b{ font-size:.84rem; white-space:nowrap; } .xm-book .xm-pill{ padding:5px 10px; font-size:.75rem; } }   /* a narrow phone: the name on one line */
@@ -1008,11 +1008,11 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .lw-uk{ display:block; font-size:.72rem; opacity:.75; } .lw-un{ display:block; margin-top:1px; font-size:1rem; font-weight:700; }
   .lw-u > .rp-wd{ grid-template-columns:repeat(auto-fill,minmax(68px,1fr)); padding:1px 0 15px; } .lw-u:not([open]) > .rp-wd{ padding:0; } .lw-u .no b{ color:var(--sub); } .lw-u .rp-wd b.x{ font-size:.76rem; line-height:1.8rem; } .lw-u .rp-wd b.xx{ font-size:.68rem; line-height:.9rem; white-space:normal; } .lw-u .rp-wd button{ padding:10px 3px; } .lw-u .rp-wd button:active{ opacity:.6; }   /* not learnt yet: grey */
     .ln-lva:active{ opacity:.6; }
-  .ln-unit{ margin:16px 0 0; padding:12px 12px; border-radius:15px; background:var(--card-bg); border:1px solid var(--border); }
+  .ln-unit{ margin:16px 0 0; padding:12px 14px; border-radius:15px; background:var(--card-bg); border:1px solid var(--border); }
   .ln-path + .ln-unit{ margin-top:10px; }   /* as far apart as the cards */
   .ln-unit[data-u]{ position:relative; padding-right:110px; cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none; }
   .ln-unit[data-u]:active{ opacity:.8; }
-  .ln-chev{ position:absolute; right:12px; top:50%; width:22px; height:22px; margin-top:-11px; color:var(--sub); transition:transform .2s ease; }
+  .ln-chev{ position:absolute; right:9px;   /* (drawn 5px inside its box: ends where the card's other texts do) */ top:50%; width:22px; height:22px; margin-top:-11px; color:var(--sub); transition:transform .2s ease; }
   .ln-unit.open .ln-chev{ transform:rotate(180deg); }
   .ln-path.shut{ display:none; }
   .ln-unit.cur:not(.open)::after{ content:''; position:absolute; top:-5px; right:-5px; width:14px; height:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 2.5px var(--bg); pointer-events:none; }   /* the unit you are in, closed: a dot like Sort's, bigger */
