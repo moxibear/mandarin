@@ -1011,7 +1011,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ln-top .ln-stat{ position:relative; top:-3px; }   /* its icon and number level with the buttons */
   .ln-top .ln-allstars svg{ margin-left:-2px; } .ln-top .ln-goal svg{ margin-right:-1px; }   /* the room around the drawings, as over the cards */
   .ln-top .ln-goal{ margin-left:3px; }   /* side by side, the same make */
-  .ln-top #stN svg{ margin:0 -2px; }   /* (the flame is narrow in its box) */
+  .ln-top #stN svg{ margin:0 -2px 0 -1px; transform:translateY(calc(9.5px - .36em - 2.6px)) scale(.853); transform-origin:50% 100%; }   /* the flame fills its box: smaller, on the star's foot, as much room around it */
   @media (max-width:350px){ .ln-top .ln-tot{ display:none; } }   /* a narrow phone: the stars got, not the total */
   .ln-top .ln-jump{ --in:16px; margin-left:auto; display:flex; align-items:baseline; gap:6px; height:34px; padding:0 11px 0 5px; border-radius:11px; border:1px solid var(--border); background:var(--card-bg); color:var(--text);
     font-family:inherit; font-size:.84rem; font-weight:600; line-height:1; white-space:nowrap; cursor:pointer; flex:none; -webkit-tap-highlight-color:transparent; }   /* and which way it is (lnJumpDir) */
