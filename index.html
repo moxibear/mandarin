@@ -9142,7 +9142,7 @@ function closeExam(){ xmSettle(false); }
 const tabsEl = document.getElementById('tabs'); tabsEl.querySelector('#brand img').src = bearHead();
 // ---------- messages between the people who study: a small chat behind the icon over the cards. They are kept in a Google sheet;
 // MS_URL is the address of its script (Apps Script, a web app). Empty: no icon, nothing asked
-const MS_URL = '', LS_MS = 'tocfl-msg-v1', MS_MAX = 80, MS_NAME = 20;
+const MS_URL = 'https://script.google.com/macros/s/AKfycbw0t2zieXiPWNCrvN3v5HN3hOQinb0tUuRDHnb4NV4SU7MQYbJ4oNTSbR7KbhBwznLp/exec', LS_MS = 'tocfl-msg-v1', MS_MAX = 80, MS_NAME = 20;
 const msBtn = document.getElementById('msBtn');
 let msList = [], msAt = 0, msBusy = false, msGot = false, msErr = false, msQ = [], msPopT = 0, msPopId = '', msWait = null, msRep = '';
 // kept on this device: d its own random name (for the day's limit), n the name to sign with, seen / pop: read / popped out up to then, me: your messages, hid: reported, off: no popping out, day / c: how many written that day
@@ -9872,15 +9872,15 @@ function lsGramIntro(g){
   gps.forEach(b => {
     b.onclick = () => { if(b.classList.contains('playing')) stopSpeech(); else lsSay(g.ex[+b.dataset.i][0], b); };   // ▶︎ plays, ■ stops (as on the cards)
     // while one plays the others are off; they come back when it is stopped or ends (its ■ turns back to ▶︎)
-    new MutationObserver(() => { const on = b.classList.contains('playing'); gps.forEach(o => { if(o !== b) o.disabled = on; }); }).observe(b, {attributes: true, attributeFilter: ['class']});
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">    new MutationObserver(() => { const on = b.classList.contains('playing'); gps.forEach(o => { if(o !== b) o.disabled = on; }); }).observe(b, {attributes: true, attributeFilter: ['class']});
   });
   lsSetGo(tx('Continue'));
   LS.answered = true;
 }
 
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">// ---- TOCFL-style practice: real-life texts to read, short dialogs to hear; questions and answers in Chinese, as in the test ----
+// ---- TOCFL-style practice: real-life texts to read, short dialogs to hear; questions and answers in Chinese, as in the test ----
 function lsRealia(it){
   const L = esc, c = it.kind;
   if(c === 'sign') return `<div class="xr xr-sign">${it.lines.map((l, i) => `<div${i ? '' : ' class="t"'}>${L(l)}</div>`).join('')}</div>`;
