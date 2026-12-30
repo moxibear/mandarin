@@ -1010,7 +1010,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
     .ln-lva:active{ opacity:.6; }
   .ln-unit{ margin:16px 0 0; padding:12px 14px; border-radius:15px; background:var(--card-bg); border:1px solid var(--border); }
   .ln-path + .ln-unit{ margin-top:10px; }   /* as far apart as the cards */
-  .ln-unit[data-u]{ position:relative; padding-right:110px; cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none; }
+  .ln-unit[data-u]{ position:relative; padding-right:calc(50px + 3.75rem); cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none; }
   .ln-unit[data-u]:active{ opacity:.8; }
   .ln-chev{ position:absolute; right:9px;   /* (drawn 5px inside its box: ends where the card's other texts do) */ top:50%; width:22px; height:22px; margin-top:-11px; color:var(--sub); transition:transform .2s ease; }
   .ln-unit.open .ln-chev{ transform:rotate(180deg); }
