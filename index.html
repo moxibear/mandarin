@@ -591,7 +591,6 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   #formBox.ms-dlg .x-close{ position:absolute; top:0; right:0; } #formBox.ms-dlg .x-btn{ top:14px; right:9px; }
   .ms-dlg > .fm-title{ flex:none; margin:0; padding:0 88px; line-height:62px; border-bottom:1px solid var(--border); }
   .ms-top{ position:absolute; z-index:3; top:12px; left:8px; display:grid; place-items:center; width:38px; height:38px; padding:0; border:0; background:none; color:var(--sub); cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-top svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }   /* the chat's settings */
-  #msBtn .x, #msBtn .x2{ display:none; fill:none; stroke-linecap:round; } #msBtn.off .x{ display:block; stroke:var(--bg); stroke-width:4.6; } #msBtn.off .x2{ display:block; stroke:var(--accent); stroke-width:1.8; }   /* no pop-ups: the icon over the cards crossed out */
   .ms-list{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:0 16px 14px; }
   .ms-in{ display:flex; flex-direction:column; justify-content:flex-end; min-height:100%; }
   .ms-day{ margin:16px 0 3px; text-align:center; font-size:.76rem; color:var(--sub); }
@@ -605,11 +604,11 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ms-rep{ margin:2px 0 0 9px; padding:6px; border:0; background:none; color:#e2605c; font:inherit; font-size:.8rem; font-weight:600; cursor:pointer; }
   .ms-none{ margin:auto; padding:20px; text-align:center; color:var(--sub); font-size:.88rem; line-height:1.55; }
   .ms-foot{ flex:none; padding:0 16px 16px; }
-  .ms-you{ display:flex; align-items:center; gap:6px; max-width:100%; height:34px; margin:0; padding:0 8px; border:0; background:none; color:var(--sub); font:inherit; font-size:.84rem; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-you[hidden]{ display:none; }
+  .ms-you{ display:flex; align-items:center; gap:6px; max-width:100%; height:34px; margin:0; padding:0 8px; border:0; background:none; color:var(--sub); font:inherit; font-size:.84rem; white-space:nowrap;  } .ms-you[hidden]{ display:none; }
   .ms-you .no{ font-weight:400; font-style:italic; } .ms-you b{ min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--b); }
   /* your name and its colour: a dialog over the chat */
   #msNameOv{ z-index:80; }
-  .ms-ncard .fm-field{ text-align:left; } .ms-ncard .fm-field + .fm-field{ margin-top:16px; } .ms-ncard .fm-field:nth-last-child(2){ margin-bottom:0; } .ms-ncard label{ margin-bottom:6px; } .ms-ncard input[readonly]{ color:var(--sub); } .ms-ncard .fm-sub b{ color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; }
+  .confirm-card.ms-ncard{ max-height:min(var(--dlg-h), 100%); } .ms-ncard .fm-field{ text-align:left; } .ms-ncard .fm-field + .fm-field{ margin-top:16px; } .ms-ncard .fm-field:nth-last-child(2){ margin-bottom:0; } .ms-ncard label{ margin-bottom:6px; } .ms-ncard input[readonly]{ color:var(--sub); } .ms-ncard .fm-sub b{ color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; }
   .ms-cols{ display:flex; justify-content:space-between; margin:0 -3px; } .ms-cols button{ display:grid; place-items:center; width:32px; height:36px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-cols i{ width:26px; height:26px; border-radius:50%; background:var(--b); } .ms-cols [aria-checked="true"] i{ box-shadow:0 0 0 2px var(--card-bg), 0 0 0 4px var(--text); }   /* flush with the field at both ends */
   @media (max-width:350px){ .ms-cols button{ width:28px; } .ms-cols i{ width:22px; height:22px; } }
   .ms-ncard .st-seg button{ flex:1; min-height:38px; font-size:.88rem; }
@@ -628,6 +627,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ms-row svg{ width:24px; height:24px; fill:currentColor; }
   .ms-err{ margin:0 0 8px 6px; color:#d64545; font-size:.78rem; line-height:1.4; } .ms-err:empty{ display:none; }
   /* a new message pops out of its icon, signed -mude */
+  body.ms-kb > :not(.confirm-overlay){ translate:0 var(--kbo); }
   #msPop{ position:fixed; z-index:57; box-sizing:border-box; width:max-content; max-width:min(290px, calc(100vw - 24px)); padding:9px 13px; border:1px solid var(--border); border-radius:14px; background:var(--card-bg); color:var(--text); font:inherit; font-size:.88rem; line-height:1.4; text-align:left; overflow-wrap:anywhere; box-shadow:0 6px 20px rgba(0,0,0,.35); cursor:pointer; -webkit-tap-highlight-color:transparent; opacity:0; visibility:hidden; transform:scale(.2); transform-origin:var(--ax, 20px) -8px; transition:opacity .15s, transform .15s, visibility 0s .15s; }
   #msPop.on{ opacity:1; visibility:visible; transform:none; transition:opacity .15s, transform .32s cubic-bezier(.3,1.5,.5,1); }
   #msPop::after{ content:''; position:absolute; left:calc(var(--ax, 20px) - 6px); top:-6px; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); }
@@ -1458,7 +1458,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   <div class="quiz-score" id="quizScore" role="status" aria-live="polite" hidden></div>
   <div class="bar-n"><svg viewBox="4 4 16 16" aria-hidden="true"><path d="M10.92 12.31V13.18H4.78V15.06H10.92V17.52C10.92 17.75 10.82 17.82 10.49 17.82C10.16 17.82 8.9 17.82 7.9 17.79C8.23 18.31 8.62 19.21 8.76 19.8C10.13 19.8 11.18 19.77 11.96 19.47C12.78 19.17 13.03 18.63 13.03 17.57V15.06H19.22V13.18H13.03V12.92C14.43 12.11 15.74 11.03 16.71 10.03L15.39 9L14.93 9.1H7.6V10.94H12.93C12.31 11.45 11.6 11.96 10.92 12.31ZM10.41 4.79C10.64 5.11 10.85 5.5 11.03 5.88H4.84V9.68H6.79V7.75H17.06V9.68H19.11V5.88H13.39C13.16 5.36 12.78 4.7 12.39 4.2Z"/></svg><span id="countSub"></span></div>
   <button type="button" class="dc" id="dcBtn"></button>
-  <button type="button" class="dc" id="msBtn" hidden><svg viewBox="3.3 3.3 17.4 18.2" aria-hidden="true"><path d="M6.6 4.4h10.8a3 3 0 0 1 3 3v6.8a3 3 0 0 1-3 3h-4.9l-4.3 3.6a.6.6 0 0 1-1-.46V17.2h-.6a3 3 0 0 1-3-3V7.4a3 3 0 0 1 3-3z"/><path class="x" d="M4.4 4.4l15.2 15.2"/><path class="x2" d="M4.4 4.4l15.2 15.2"/></svg><span>0</span></button>
+  <button type="button" class="dc" id="msBtn" hidden><svg viewBox="3.3 3.3 17.4 18.2" aria-hidden="true"><path d="M6.6 4.4h10.8a3 3 0 0 1 3 3v6.8a3 3 0 0 1-3 3h-4.9l-4.3 3.6a.6.6 0 0 1-1-.46V17.2h-.6a3 3 0 0 1-3-3V7.4a3 3 0 0 1 3-3z"/></svg><span>0</span></button>
   <div class="bar-tools">
   <button id="quizBtn" title="Start quiz" aria-label="Start quiz"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></button>
   <button id="sortBtn" title="Sort" aria-label="Sort" data-tx-title="Sort"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 10.4 6 2.6l3.4 7.8M3.8 7.8h4.4M3 13.6h6l-6 7.8h6"/><path d="M17 2.6v18.8M12.8 17.2l4.2 4.2 4.2-4.2"/></svg></button>
@@ -9206,7 +9206,6 @@ function msPaint(){
   msBtn.hidden = !MS_URL; if(!MS_URL) return;
   const n = msNew().length;
   msBtn.lastElementChild.textContent = n > 99 ? '99+' : n;
-  msBtn.classList.toggle('off', msGet().off);
   msBtn.setAttribute('aria-label', n ? tx('Messages, {0} new', n) : tx('Messages'));
 }
 // a new one pops out of the icon, one after another (at most three), a few seconds each; a tap on it opens the chat
@@ -9255,7 +9254,7 @@ function msDay(t){
 function msOpen(){
   msPopHide(); msRep = '';
   openForm(`<div class="fm-title">${tx('Messages')}</div><button type="button" class="ms-top" aria-label="${escAttr(tx('Settings'))}" title="${escAttr(tx('Settings'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18.600 7H20M4 17h1.400M11 17h9"/><circle cx="15.800" cy="7" r="2.800"/><circle cx="8.200" cy="17" r="2.800"/></svg></button><div class="ms-list"><div class="ms-in"></div></div>
-    <form class="ms-foot" autocomplete="off"><button type="button" class="ms-you"></button><div class="ms-err" role="alert"></div><div class="ms-tray" hidden></div>
+    <form class="ms-foot" autocomplete="off"><div class="ms-you"></div><div class="ms-err" role="alert"></div><div class="ms-tray" hidden></div>
     <div class="ms-row"><input id="msTxt" type="text" maxlength="${MS_MAX}" enterkeyhint="send" autocomplete="off" placeholder="${escAttr(tx('Cheer the others on…'))}" aria-label="${escAttr(tx('Message'))}"><button type="button" class="ms-sk" aria-expanded="false" aria-label="${escAttr(tx('Stickers'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.5V8a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h4.500zM20 12.500h-3.500a4 4 0 0 0-4 4V20"/><path d="M9 9.500v.2M15 9.500v.2M8.700 13.200c.6.9 1.400 1.400 2.300 1.500"/></svg></button><button type="submit" aria-label="${escAttr(tx('Send'))}" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.3"/><ellipse cx="4.7" cy="11.3" rx="2" ry="2.6" transform="rotate(-24 4.7 11.3)"/><ellipse cx="9.2" cy="7" rx="2.1" ry="2.8" transform="rotate(-8 9.2 7)"/><ellipse cx="14.8" cy="7" rx="2.1" ry="2.8" transform="rotate(8 14.8 7)"/><ellipse cx="19.3" cy="11.3" rx="2" ry="2.6" transform="rotate(24 19.3 11.3)"/></svg></button></div></form>`);
   fmBox.classList.add('ms-dlg');
   fmBox.querySelector('.ms-top').onclick = () => msNameOpen();
@@ -9268,14 +9267,9 @@ function msOpen(){
     if(r){ msReport(r.dataset.id); return; }
     const id = b ? b.closest('.ms-m').dataset.id : ''; msRep = id === msRep ? '' : id; msDraw(true);
   };
-  fmBox.querySelector('.ms-you').onclick = () => msNameOpen(true);
   sk.onclick = () => { const on = fmBox.querySelector('.ms-tray').hidden; if(on) inp.blur(); msTray(on); };
   fmBox.querySelector('.ms-tray').onclick = e => { const b = e.target.closest('[data-m]'); if(b){ if(msGet().n) msTray(false); msSend(b.dataset.m); } };
-  inp.onfocus = () => {   // up before the keyboard is: a field it would cover makes the phone push the whole page up
-    msTray(false); if(!window.visualViewport || !matchMedia('(pointer: coarse)').matches || innerHeight < innerWidth) return;
-    msPre = Date.now() + 900; msLift(msGet().kh || Math.min(350, Math.round(innerHeight * .56)), visualViewport.offsetTop); setTimeout(msFit, 950);   // (none comes: down again)
-  };
-  inp.onblur = () => { msPre = 0; setTimeout(msFit, 200); };   // (not before the tap that took it is done)
+  inp.onfocus = () => { msTray(false); msUp(); }; inp.onblur = msDown;
   inp.oninput(); msYou(); msDraw(); msLoad();
 }
 // your name (needed to write) and its colour
@@ -9308,6 +9302,7 @@ function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. ask
     const n = name.value.replace(/[\uFE00-\uFE0F]+$/, '').replace(/\s+/g, ' ').trim().slice(0, MS_NAME); if(!n && o.n) return;
     const first = !o.n; if(!first && n !== o.n) o.nt = Date.now(); o.n = n; if(n || k !== k0) o.k = k; o.off = off; msSave(); ov._close(); msYou(); msDraw(); msPaint(); if(first && n && asked && fmBox.querySelector('.ms-tray').hidden) document.getElementById('msTxt').focus();   // back to what was being written: sent with another tap
   };
+  name.onfocus = msUp; name.onblur = msDown;
   name.onkeydown = e => { if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); ok.onclick(); } };
   const sub = ov.querySelector('.fm-sub'), tick = () => {
     const n = left(); name.readOnly = n > 0; sub.innerHTML = n ? tx('You can change your name again in {0}', `<b>${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}</b>`) : tx('You can change your name every 10 minutes.');
@@ -9374,22 +9369,28 @@ function msReport(id){
   const o = msGet(); o.hid = o.hid.concat(id).slice(-200); msSave(); msRep = ''; msDraw(true); msPaint(); toast(tx('Reported. You won’t see it again.'));
   msAsk({a: 'report', d: o.d, id}).catch(() => {});
 }
-// the phone's keyboard, as in a chat app: the dialog and all behind it stay where they are, the keyboard lies over them; only the
-// field goes up onto it, and the messages with it. (The dialog with the name goes to the middle of the room left)
-let msPre = 0;   // until when the field stands up for a keyboard that is still coming
+// the phone's keyboard: the dialog goes up into the room over it; the page behind, with its tabs, stays where it is, under the keyboard
+let msPre = 0, msY = 0;   // msPre: until when it stands up for a keyboard that is still coming; msY: where the page stood
 function msFit(){
-  const v = window.visualViewport; if(!v) return;
-  const h = v.scale < 1.05 ? innerHeight - v.height : 0, up = msOpenNow() && h > 120, o = msGet(), inp = document.getElementById('msTxt');
-  const st = fmOverlay.style; st.top = up && v.offsetTop ? v.offsetTop + 'px' : ''; st.bottom = up && v.offsetTop ? -v.offsetTop + 'px' : '';   // the page pushed up by the phone: the dialog not
-  const ov = document.getElementById('msNameOv'), nu = up && ov && ov.classList.contains('on');
-  if(ov) Object.assign(ov.style, {top: nu ? v.offsetTop + 'px' : '', bottom: nu ? 'auto' : '', height: nu ? v.height + 'px' : '', padding: nu ? '10px 20px' : ''});
-  if(up){ msPre = 0; if(innerHeight > innerWidth && Math.abs(h - o.kh) > 4){ o.kh = Math.round(h); msSave(); } }
-  if(inp && msOpenNow() && !(msPre > Date.now())) msLift(up && !nu && document.activeElement === inp ? h : 0, v.offsetTop);
+  const v = window.visualViewport; if(!v || msPre > Date.now() && !(innerHeight - v.height > 120)) return;
+  const h = v.scale < 1.05 ? innerHeight - v.height : 0, up = msOpenNow() && h > 120, o = msGet(); msPre = 0;
+  if(up && innerHeight > innerWidth && Math.abs(h - o.kh) > 4){ o.kh = Math.round(h); msSave(); }
+  if(up && scrollY !== msY) scrollTo(0, msY);
+  msRoom(up ? h : 0, v.offsetTop);
 }
-function msLift(h, off = 0){
-  const list = fmBox.querySelector('.ms-list'), foot = fmBox.querySelector('.ms-foot'), end = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
-  foot.style.marginBottom = h ? Math.max(0, fmBox.getBoundingClientRect().bottom - off - (innerHeight - h)) + 'px' : '';
+function msRoom(h, off = 0){   // h: the keyboard's height; off: how far the phone pushed the page up all the same (put back by as much)
+  const list = fmBox.querySelector('.ms-list'), end = list && list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+  [fmOverlay, document.getElementById('msNameOv')].forEach(x => { if(x) Object.assign(x.style, {top: h && off ? off + 'px' : '', bottom: h && off ? -off + 'px' : '', padding: h ? `calc(10px + env(safe-area-inset-top, 0px)) 20px ${h + 10}px` : ''}); });
+  document.body.classList.toggle('ms-kb', !!(h && off)); document.body.style.setProperty('--kbo', (h ? off : 0) + 'px');
   if(end) list.scrollTop = list.scrollHeight;
+}
+// the field has moved away from under the finger by the time its tap ends: that tap must not go to what is there now (beside the dialog: it would close)
+document.addEventListener('click', e => { if(msPre - Date.now() > 400 && e.target !== document.activeElement){ e.stopPropagation(); e.preventDefault(); } }, true);
+function msDown(){ msPre = 0; setTimeout(msFit, 200); }   // (not before the tap that took it is done)
+function msUp(){   // a field touched: up before the keyboard is, else the phone pushes the whole page up to show it
+  if(!window.visualViewport || !matchMedia('(pointer: coarse)').matches || innerHeight < innerWidth) return;
+  if(innerHeight - visualViewport.height > 120) return;   // (up already)
+  msY = scrollY; msPre = Date.now() + 900; msRoom(msGet().kh || Math.min(350, Math.round(innerHeight * .56)), visualViewport.offsetTop); setTimeout(msFit, 950);   // (none comes: down again)
 }
 if(window.visualViewport) ['resize', 'scroll'].forEach(t => visualViewport.addEventListener(t, msFit));
 msPaint();
@@ -9864,12 +9865,12 @@ function lnSrsTidy(s){
   lnList().forEach(l => { if(s.done[l.key] && l.words) l.words.forEach(hz => taught.add(l.lv + '|' + hz)); });
   let n = 0;
   Object.keys(s.srs).forEach(k => { if(!taught.has(k)){ delete s.srs[k]; n++; } });
-  taught.forEach(k => { if(!s.srs[k]){ s.srs[k] = [lnToday() + 1 + n % 14, 0]; n++; } });   // words a lesson once left out (牌(子), 鏡(子) …): into the daily review, spread over two weeks
-  return n > 0;
-}
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">// ---- grammar: a card that explains a pattern with two examples, then sentences of the bank that use it (blank, order, meaning) ----
+<script type="text/plain" class="appSrc">  taught.forEach(k => { if(!s.srs[k]){ s.srs[k] = [lnToday() + 1 + n % 14, 0]; n++; } });   // words a lesson once left out (牌(子), 鏡(子) …): into the daily review, spread over two weeks
+  return n > 0;
+}
+// ---- grammar: a card that explains a pattern with two examples, then sentences of the bank that use it (blank, order, meaning) ----
 // The pattern word in a sentence can be another word that is written the same (過得 = to spend, 走過來 = over here, 這把刀 = a
 // measure word, 睡不著 = zháo, 開除了 = to expel): such a sentence teaches nothing of the lesson. w: its words, i: the pattern word's place.
 // More wrong words for a fill-in, used only when the pattern's own run short; each one plainly can't fill that gap
