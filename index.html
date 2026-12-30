@@ -1001,6 +1001,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ln-lvw, .ln-lva{ position:absolute; top:38px; left:calc(50% + var(--x)); transform:translate(-50%,-50%); width:44px; height:44px; padding:0; display:grid; place-items:center; background:none; border:0; border-radius:10px; color:var(--sub); cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .ln-lvw{ left:calc(50% - var(--x)); } .ln-lvw svg{ width:22px; height:22px; stroke-width:2; } .ln-lvw:active{ opacity:.6; }
   .ln-lva svg{ width:24px; height:24px; transition:transform .2s ease; } .ln-lva.on svg{ transform:rotate(180deg); }
+  .lw-side{ display:none; }   /* (a laptop only) */
   .lw-u{ border-top:1px solid var(--border); } .lw-u > summary{ display:flex; align-items:center; gap:8px; padding:12px 0; list-style:none; cursor:pointer; font-size:.88rem; font-weight:600; -webkit-tap-highlight-color:transparent; } .lw-u > summary::-webkit-details-marker{ display:none; }
   .lw-u > summary em{ margin-left:auto; color:var(--sub); font-style:normal; font-weight:500; font-size:.8rem; font-variant-numeric:tabular-nums; } .lw-u > summary svg{ flex:none; width:18px; height:18px; color:var(--sub); transition:transform .2s ease; } .lw-u[open] > summary svg{ transform:rotate(180deg); }
   .lw-r{ grid-template-columns:auto 1fr auto; width:100%; border:0; border-bottom:1px solid var(--border); background:none; color:var(--text); font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; } .lw-r:active{ opacity:.6; }   /* a row as in a lesson's list (.ln-w), and its tick */
@@ -1363,6 +1364,11 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
     .xm-kind, .rp-tabs{ width:calc(50% - 10px); }
     .ln-wrap{ display:grid; grid-template-columns:minmax(300px,360px) minmax(0,1fr); column-gap:28px; align-items:start; }
     .ln-wrap > *{ grid-column:2; } .ln-wrap > .ln-head{ grid-column:1; grid-row:1 / span 20; } .ln-head::after{ display:none; }
+    .ln-head{ display:flex; flex-direction:column; height:100vh; box-sizing:border-box; padding-bottom:20px; } .ln-head > *{ flex:none; } .ln-lvw{ display:none; }
+    .ln-wrap{ padding-bottom:0; } .ln-wrap > :last-child{ padding-bottom:32px; }   /* the end's room belongs to the list, so the column at the left stays put there */
+    .ln-head > .lw-side{ display:flex; flex-direction:column; flex:0 1 auto; min-height:0; margin-top:16px; border:1px solid var(--border); border-radius:15px; background:var(--card-bg); overflow:hidden; }   /* the words of the level on screen, always open */
+    .lw-h{ flex:none; display:flex; align-items:baseline; justify-content:space-between; padding:13px 14px; font-weight:700; font-size:.95rem; } .lw-h small{ color:var(--sub); font-size:.8rem; font-weight:500; font-variant-numeric:tabular-nums; }
+    .lw-b{ min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0 14px; }
     .xm-wrap{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; align-content:start; align-items:start; }
     .xm-wrap > *{ grid-column:1 / -1; } .xm-wrap > .wd{ display:block; grid-column:auto; min-width:0; }
     #pgBox > .wd:has(.rp-r:nth-child(5)){ grid-column:2; grid-row:auto / span 2; }   /* a long list: the right column, the others beside it */
@@ -7590,7 +7596,7 @@ function lnRender(){
   const due = lnDue(s).length, learned = Object.keys(s.srs).length;
   // the levels as folders, the one on screen open (lnTlSpot fills it in), then the two reviews: the day's (one takes 20 words: done / all of today) and the units you pick
   html += `<div class="xm-tabs ln-tabs" role="tablist">${LN_LEVELS.map(lv => { const ls = list.filter(x => x.lv === lv); return `<button type="button" role="tab" class="ln-tl-p" data-lv="${lv}" data-n="${ls.filter(x => s.done[x.key]).length}" data-all="${ls.length}">${lv}</button>`; }).join('')}</div><div class="xm-fold ln-card"><div class="ln-cl"></div>`
-    + `<div class="ln-cr"><button type="button" id="lnDaily" class="${due || kept ? '' : 'off'}"${due ? '' : ' disabled'}>${tx('Daily review')}${due ? `<em>${kept}/${kept + Math.ceil(due / LN_DAILY_N)}</em>` : kept ? '<em>✓</em>' : ''}</button><button type="button" id="lnPrac"${learned ? '' : ' class="off" disabled'}>${tx('Review practice')}</button></div></div></div>`;   // off: nothing to go over yet (the day's: none due today); ✓: all of today's done
+    + `<div class="ln-cr"><button type="button" id="lnDaily" class="${due || kept ? '' : 'off'}"${due ? '' : ' disabled'}>${tx('Daily review')}${due ? `<em>${kept}/${kept + Math.ceil(due / LN_DAILY_N)}</em>` : kept ? '<em>✓</em>' : ''}</button><button type="button" id="lnPrac"${learned ? '' : ' class="off" disabled'}>${tx('Review practice')}</button></div></div><div class="lw-side"></div></div>`;   // off: nothing to go over yet (the day's: none due today); ✓: all of today's done
   let lastLv = '', lastUnit = '', lessonNo = 0;
   const opened = lnOpenLoad(), curUk = cur >= 0 && !list[cur].test && !list[cur].exam && !list[cur].tryout ? list[cur].lv + '.' + list[cur].ui : '';
   // moved on to a new unit: it opens, even if it was closed with its arrow before
@@ -7657,7 +7663,7 @@ function lnTlSpot(){
   const y = top + (bot - top) / 3;
   let lv = '';
   lnWrap.querySelectorAll('.ln-lv[data-lv]').forEach(h => { if(!lv || h.getBoundingClientRect().top <= y) lv = h.dataset.lv; });
-  const c = lnWrap.querySelector('.ln-cl'); if(c.dataset.lv === lv) return;
+  const c = lnWrap.querySelector('.ln-cl'); lnSide(lv, !!c.dataset.lv); if(c.dataset.lv === lv) return;
   c.dataset.lv = lv; pts.forEach(p => { const on = p.dataset.lv === lv; p.classList.toggle('on', on); p.setAttribute('aria-selected', on); if(!on) return;
     const n = +p.dataset.n, all = +p.dataset.all, pc = rpPct(n, all);
     c.innerHTML = `${rpRing(n ? Math.max(1, pc) : 0, lv, RP_C[0])}<div><b lang="zh-TW">${LN_LV_NAME[lv]}</b><small>${tx('{0} of {1} lessons', n, all)}</small></div><strong>${pc}%</strong>`; });
@@ -7680,19 +7686,38 @@ function lnToggleLevel(b){
   lnLvPaint(b); lnTlSpot();
 }
 // a level's words, unit by unit (a tick: learnt); a word tapped: its card (‹ › through the unit). A long level opens only at your unit
-function lnWords(lv, at){   // at: as it was left ({open, top}), when something opened from a card is closed again
+function lwOf(lv){
   const s = lnLoad(), ls = lnList().filter(l => l.lv === lv && l.words), next = ls.find(l => !s.done[l.key]) || ls[0], us = [];
   ls.forEach(l => { let u = us.find(x => x.ui === l.ui); if(!u) us.push(u = {ui: l.ui, name: l.name, rows: []}); l.words.forEach(w => { const r = lnRow(w, lv); if(r && !u.rows.includes(r)) u.rows.push(r); }); });
-  const knows = r => !!s.srs[lnKey(r)], n = us.reduce((a, u) => a + u.rows.length, 0), k = us.reduce((a, u) => a + u.rows.filter(knows).length, 0);
-  openForm(`<div class="fm-title">${tx('{0} vocabulary', lv)}</div><div class="fm-sub">${tx('{0} of {1} words', k, n)}</div>`
-    + us.map((u, i) => `<details class="lw-u"${(at ? at.open.includes(i) : n <= 500 || u.ui === next.ui) ? ' open' : ''}><summary>${tx('Unit {0}', u.ui + 1)} · ${esc(u.name)}<em>${u.rows.filter(knows).length}/${u.rows.length}</em><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div></div></details>`).join(''));
-  const ds = [...fmBox.querySelectorAll('.lw-u')], fill = i => { const box = ds[i].lastElementChild; if(ds[i].open && !box.firstChild) box.innerHTML = us[i].rows.map((r, j) => `<button type="button" class="ln-w lw-r" data-j="${j}"><span class="h" lang="zh-TW">${esc(r[0])}</span><span class="p">${colorPinyin(pyOf(r))}</span><span class="m">${esc(shortMeaning(r))}</span>${knows(r) ? `<svg viewBox="0 0 24 24" role="img" aria-label="${escAttr(tx('Learned'))}"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>` : ''}</button>`).join(''); };
-  ds.forEach((d, i) => { fill(i); d.addEventListener('toggle', () => fill(i));
-    d.lastElementChild.addEventListener('click', e => { const b = e.target.closest('.lw-r'); if(!b) return;
-      peekScope = {rows: us[i].rows, move: () => {}}; showPeek(us[i].rows[+b.dataset.j]); peekEl.classList.add('stay', 'over-form', 'can-back');
-      const was = {open: ds.map((x, q) => x.open ? q : -1), top: fmBox.scrollTop}; peekUnder = () => lnWords(lv, was); peekHeld = false; suppressUntil = Date.now() + 150; }); });
-  if(at) fmBox.scrollTop = at.top; dlgScrollCheck(fmBox);
+  const knows = r => !!s.srs[lnKey(r)], sum = f => us.reduce((a, u) => a + f(u), 0), n = sum(u => u.rows.length);
+  return {us, knows, n, open: us.map((u, i) => n <= 500 || u.ui === next.ui ? i : -1), title: tx('{0} vocabulary', lv), sub: tx('{0} of {1} words', sum(u => u.rows.filter(knows).length), n)};
 }
+// box: where the units go; sc: what scrolls; at: as it was left ({open, top}); card(rows, r): shows a word's card
+function lwFill(box, sc, w, at, card){
+  box.insertAdjacentHTML('beforeend', w.us.map((u, i) => `<details class="lw-u"${(at ? at.open : w.open).includes(i) ? ' open' : ''}><summary>${tx('Unit {0}', u.ui + 1)} · ${esc(u.name)}<em>${u.rows.filter(w.knows).length}/${u.rows.length}</em><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div></div></details>`).join(''));
+  const ds = [...box.querySelectorAll('.lw-u')], fill = i => { const el = ds[i].lastElementChild; if(ds[i].open && !el.firstChild) el.innerHTML = w.us[i].rows.map((r, j) => `<button type="button" class="ln-w lw-r" data-j="${j}"><span class="h" lang="zh-TW">${esc(r[0])}</span><span class="p">${colorPinyin(pyOf(r))}</span><span class="m">${esc(shortMeaning(r))}</span>${w.knows(r) ? `<svg viewBox="0 0 24 24" role="img" aria-label="${escAttr(tx('Learned'))}"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>` : ''}</button>`).join(''); };
+  ds.forEach((d, i) => { fill(i); d.addEventListener('toggle', () => fill(i));
+    d.lastElementChild.addEventListener('click', e => { const b = e.target.closest('.lw-r'); if(b) card(w.us[i].rows, w.us[i].rows[+b.dataset.j]); }); });
+  if(at) sc.scrollTop = at.top;
+  return () => ({open: ds.map((x, q) => x.open ? q : -1), top: sc.scrollTop});   // as it is now
+}
+function lwCard(rows, r){ peekScope = {rows, move: () => {}}; showPeek(r); peekEl.classList.add('stay'); peekHeld = false; suppressUntil = Date.now() + 150; }
+function lnWords(lv, at){   // in a dialog
+  const w = lwOf(lv);
+  openForm(`<div class="fm-title">${w.title}</div><div class="fm-sub">${w.sub}</div>`);
+  const now = lwFill(fmBox, fmBox, w, at, (rows, r) => { lwCard(rows, r); peekEl.classList.add('over-form', 'can-back'); const was = now(); peekUnder = () => lnWords(lv, was); });
+  dlgScrollCheck(fmBox);
+}
+let lwNow = null, lwLv = '', lwTop = 0, lwT = 0;
+function lnSide(lv, soon){   // in a wide window: under the level's card, for the level on screen (a moment after the scrolling, so it does not hold it up)
+  clearTimeout(lwT); const el = lnWrap.querySelector('.lw-side'); if(!el || !lv || !WIDE.matches || el.dataset.lv === lv) return;
+  if(soon){ lwT = setTimeout(lnSide, 140, lv); return; }
+  const w = lwOf(lv), at = lwLv === lv && lwNow ? {open: lwNow().open, top: lwTop} : null;   // drawn again: as it was
+  el.dataset.lv = lwLv = lv; el.innerHTML = `<div class="lw-h">${w.title}<small>${w.sub}</small></div><div class="lw-b"></div>`;
+  const b = el.lastElementChild; lwTop = at ? at.top : 0; b.onscroll = () => { if(b.isConnected) lwTop = b.scrollTop; };
+  lwNow = lwFill(b, b, w, at, lwCard);
+}
+WIDE.addEventListener('change', () => lnSide(lnWrap.querySelector('.ln-cl')?.dataset.lv));
 function lnUnitSet(h, open){
   h.classList.toggle('open', open); h.setAttribute('aria-expanded', open);
   const p = h.nextElementSibling; if(p && p.classList.contains('ln-path')) p.classList.toggle('shut', !open);
