@@ -1002,10 +1002,11 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ln-lvw{ left:calc(50% - var(--x)); } .ln-lvw svg{ width:22px; height:22px; stroke-width:2; } .ln-lvw:active{ opacity:.6; }
   .ln-lva svg{ width:24px; height:24px; transition:transform .2s ease; } .ln-lva.on svg{ transform:rotate(180deg); }
   .lw-side{ display:none; }   /* (a laptop only) */
-  .lw-u{ border-top:1px solid var(--border); } .lw-u > summary{ display:flex; align-items:center; gap:8px; padding:12px 0; list-style:none; cursor:pointer; font-size:.88rem; font-weight:600; -webkit-tap-highlight-color:transparent; } .lw-u > summary::-webkit-details-marker{ display:none; }
-  .lw-u > summary em{ margin-left:auto; color:var(--sub); font-style:normal; font-weight:500; font-size:.8rem; font-variant-numeric:tabular-nums; } .lw-u > summary svg{ flex:none; width:18px; height:18px; color:var(--sub); transition:transform .2s ease; } .lw-u[open] > summary svg{ transform:rotate(180deg); }
-  .lw-u > div{ display:flex; flex-wrap:wrap; gap:6px; padding:1px 0 15px; } .lw-u:not([open]) > div{ padding:0; } .lw-w.no:not(.on){ color:var(--sub); }   /* the words as under a photo (.ph-w, .ph-det); not learnt yet: grey */
-  .ln-lva:active{ opacity:.6; }
+  .lw-u{ border-top:1px solid var(--border); } .lw-u > summary{ display:flex; align-items:center; gap:12px; padding:12px 0; list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent; } .lw-u > summary::-webkit-details-marker{ display:none; }   /* its head as a unit's on Path, its words as the report's (.rp-wd) */
+  .lw-u > summary > span{ flex:1; min-width:0; } .lw-u > summary em{ flex:none; color:var(--sub); font-style:normal; font-size:.95rem; font-variant-numeric:tabular-nums; } .lw-u > summary svg{ flex:none; width:22px; height:22px; color:var(--sub); stroke-width:2; transition:transform .2s ease; } .lw-u[open] > summary svg{ transform:rotate(180deg); }
+  .lw-uk{ display:block; font-size:.72rem; opacity:.75; } .lw-un{ display:block; margin-top:1px; font-size:1rem; font-weight:700; }
+  .lw-u > .rp-wd{ grid-template-columns:repeat(auto-fill,minmax(68px,1fr)); padding:1px 0 15px; } .lw-u:not([open]) > .rp-wd{ padding:0; } .lw-u .no b{ color:var(--sub); } .lw-u .rp-wd b.x{ font-size:.76rem; line-height:1.8rem; } .lw-u .rp-wd b.xx{ font-size:.68rem; line-height:.9rem; white-space:normal; } .lw-u .rp-wd button:active{ opacity:.6; }   /* not learnt yet: grey */
+    .ln-lva:active{ opacity:.6; }
   .ln-unit{ margin:16px 0 0; padding:12px 12px; border-radius:15px; background:var(--card-bg); border:1px solid var(--border); }
   .ln-path + .ln-unit{ margin-top:10px; }   /* as far apart as the cards */
   .ln-unit[data-u]{ position:relative; padding-right:110px; cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none; }
@@ -7692,24 +7693,13 @@ function lwOf(lv){
   const knows = r => !!s.srs[lnKey(r)], sum = f => us.reduce((a, u) => a + f(u), 0), n = sum(u => u.rows.length);
   return {us, knows, n, open: us.map((u, i) => n <= 500 || u.ui === next.ui ? i : -1), title: tx('{0} vocabulary', lv), sub: tx('{0} of {1} words', sum(u => u.rows.filter(knows).length), n)};
 }
-// box: where the units go; sc: what scrolls; at: as it was left ({open, top}); card(rows, r): shows a word's card. A word tapped: what it means, under its line, as with a photo's words
+// box: where the units go; sc: what scrolls; at: as it was left ({open, top}); card(rows, r): what a word tapped opens
 function lwFill(box, sc, w, at, card){
-  box.insertAdjacentHTML('beforeend', w.us.map((u, i) => `<details class="lw-u"${(at ? at.open : w.open).includes(i) ? ' open' : ''}><summary>${tx('Unit {0}', u.ui + 1)} · ${esc(u.name)}<em>${u.rows.filter(w.knows).length}/${u.rows.length}</em><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div></div></details>`).join(''));
-  const ds = [...box.querySelectorAll('.lw-u')], fill = i => { const el = ds[i].lastElementChild; if(ds[i].open && !el.firstChild) el.innerHTML = w.us[i].rows.map((r, j) => `<button type="button" class="ph-w lw-w${w.knows(r) ? '' : ' no'}" data-j="${j}" lang="zh-TW">${esc(r[0])}</button>`).join(''); };
-  const det = document.createElement('div'); det.className = 'ph-det'; let cur = null;
-  const pick = (b, r) => {   // b: the word; the one open closes
-    const y = b.getBoundingClientRect().top, on = b !== cur; stopSpeech(); det.remove(); if(cur) cur.classList.remove('on'); cur = on ? b : null;
-    if(on){
-      b.classList.add('on'); const line = b.offsetTop; let last = b; while(last.nextElementSibling && Math.abs(last.nextElementSibling.offsetTop - line) < 4) last = last.nextElementSibling;
-      det.innerHTML = `<div class="ph-dtop"><div class="ph-dh" lang="zh-TW">${colorHanzi(r[0], pyOf(r))}</div>${HAS_TTS ? `<button type="button" class="play ph-play" aria-label="${tx('Play pronunciation')}">${PLAY_IC}</button>` : ''}</div><div class="ph-dp">${colorPinyin(pyOf(r))}</div><div class="ph-dm">${esc(meaningOf(r))}</div><button type="button" class="ph-card">${tx('Open card')} ›</button>`;
-      last.after(det);
-    }
-    sc.scrollTop += b.getBoundingClientRect().top - y;   // the word stays under the finger, and its box is on screen
-    if(on) sc.scrollTop += Math.max(0, det.getBoundingClientRect().bottom + 12 - sc.getBoundingClientRect().bottom);
-  };
-  ds.forEach((d, i) => { const rows = w.us[i].rows; fill(i); d.addEventListener('toggle', () => fill(i));
-    d.lastElementChild.addEventListener('click', e => { const b = e.target.closest('.lw-w'), r = cur && rows[+cur.dataset.j], p = e.target.closest('.ph-play');
-      if(b) pick(b, rows[+b.dataset.j]); else if(p) toggleSpeak(p, fullWord(r[0])); else if(e.target.closest('.ph-card')) card(rows, r); }); });
+  box.insertAdjacentHTML('beforeend', w.us.map((u, i) => `<details class="lw-u"${(at ? at.open : w.open).includes(i) ? ' open' : ''}><summary><span><span class="lw-uk">${tx('Unit {0}', u.ui + 1)}</span><span class="lw-un">${esc(u.name)}</span></span><em>${u.rows.filter(w.knows).length}/${u.rows.length}</em><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="rp-wd"></div></details>`).join(''));
+  const size = n => n > 6 ? ' class="xx"' : n > 4 ? ' class="x"' : n > 3 ? ' class="l"' : '';
+  const ds = [...box.querySelectorAll('.lw-u')], fill = i => { const el = ds[i].lastElementChild; if(ds[i].open && !el.firstChild) el.innerHTML = w.us[i].rows.map((r, j) => { const h = fullWord(r[0]); return `<button type="button"${w.knows(r) ? '' : ' class="no"'} data-j="${j}"><b lang="zh-TW"${size([...h].length)}>${esc(h)}</b><small>${esc(pyOf(r))}</small></button>`; }).join(''); };
+  ds.forEach((d, i) => { fill(i); d.addEventListener('toggle', () => fill(i));
+    d.lastElementChild.addEventListener('click', e => { const b = e.target.closest('button'); if(b) card(w.us[i].rows, w.us[i].rows[+b.dataset.j]); }); });
   if(at) sc.scrollTop = at.top;
   return () => ({open: ds.map((x, q) => x.open ? q : -1), top: sc.scrollTop});   // as it is now
 }
