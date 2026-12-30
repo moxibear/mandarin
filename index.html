@@ -1075,14 +1075,14 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
     padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + var(--sab));
     background:rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:opacity .15s;
   }
-  #peek.on{ opacity:1; }
+  #peek.on{ opacity:1; } #peek:not(.on){ transition:opacity .15s, z-index 0s .18s; }   /* going: over the dialog it was opened from until it is gone */
   #peek.stay{ pointer-events:auto; cursor:pointer; }
   .peek-card{
     width:min(100%, var(--dlg-l)); max-height:var(--dlg-h); overflow-x:hidden; overflow-y:auto; text-align:center;
     overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y;
     background:var(--card-bg); color:var(--text); border:1px solid var(--border); border-radius:20px;
     position:relative; padding:26px 22px; box-shadow:0 20px 60px rgba(0,0,0,.35);
-    transform:scale(.85); transition:transform .18s ease;
+    transform:scale(.9); transition:transform .18s ease;   /* as any dialog */
   }
   #peek.on .peek-card{ transform:scale(1); }
   .confirm-overlay{
