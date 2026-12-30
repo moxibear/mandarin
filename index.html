@@ -590,8 +590,8 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   #formBox.ms-dlg{ position:relative; display:flex; flex-direction:column; height:650px; max-height:100%; padding:0; overflow:hidden; }
   #formBox.ms-dlg .x-close{ position:absolute; top:0; right:0; } #formBox.ms-dlg .x-btn{ top:14px; right:9px; }
   .ms-dlg > .fm-title{ flex:none; margin:0; padding:0 88px; line-height:62px; border-bottom:1px solid var(--border); }
-  .ms-top{ position:absolute; z-index:3; top:14px; left:16px; } .ms-top button{ display:grid; place-items:center; width:32px; padding:0; }   /* new ones pop out of the icon: on or off, a switch as in the settings */
-  .ms-top svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .ms-top{ position:absolute; z-index:3; top:12px; left:8px; display:grid; place-items:center; width:38px; height:38px; padding:0; border:0; background:none; color:var(--sub); cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-top svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }   /* the chat's settings */
+  #msBtn .x, #msBtn .x2{ display:none; fill:none; stroke-linecap:round; } #msBtn.off .x{ display:block; stroke:var(--bg); stroke-width:4.6; } #msBtn.off .x2{ display:block; stroke:var(--accent); stroke-width:1.8; }   /* no pop-ups: the icon over the cards crossed out */
   .ms-list{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:0 16px 14px; }
   .ms-in{ display:flex; flex-direction:column; justify-content:flex-end; min-height:100%; }
   .ms-day{ margin:16px 0 3px; text-align:center; font-size:.76rem; color:var(--sub); }
@@ -605,14 +605,14 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ms-rep{ margin:2px 0 0 9px; padding:6px; border:0; background:none; color:#e2605c; font:inherit; font-size:.8rem; font-weight:600; cursor:pointer; }
   .ms-none{ margin:auto; padding:20px; text-align:center; color:var(--sub); font-size:.88rem; line-height:1.55; }
   .ms-foot{ flex:none; padding:0 16px 16px; }
-  .ms-line{ display:flex; align-items:center; height:34px; } .ms-n{ flex:none; margin-left:auto; padding:0 8px; color:var(--sub); font-size:.78rem; font-variant-numeric:tabular-nums; } .ms-n.full{ color:#e2605c; }
-  .ms-you{ min-width:0; display:flex; align-items:center; gap:6px; max-width:100%; height:34px; margin:0; padding:0 8px; border:0; background:none; color:var(--sub); font:inherit; font-size:.84rem; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-you[hidden]{ display:none; }
-  .ms-you .no{ font-weight:400; font-style:italic; } .ms-you b{ min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--b); } .ms-you svg{ flex:none; width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .ms-you{ display:flex; align-items:center; gap:6px; max-width:100%; height:34px; margin:0; padding:0 8px; border:0; background:none; color:var(--sub); font:inherit; font-size:.84rem; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-you[hidden]{ display:none; }
+  .ms-you .no{ font-weight:400; font-style:italic; } .ms-you b{ min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--b); }
   /* your name and its colour: a dialog over the chat */
   #msNameOv{ z-index:80; }
-  .ms-ncard .fm-field{ margin:0; text-align:left; } .ms-ncard input[readonly]{ color:var(--sub); } .ms-ncard .fm-sub b{ color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; }
-  .ms-cols{ display:flex; justify-content:space-between; margin:12px -3px -8px; } .ms-cols button{ display:grid; place-items:center; width:32px; height:44px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-cols i{ width:26px; height:26px; border-radius:50%; background:var(--b); } .ms-cols [aria-checked="true"] i{ box-shadow:0 0 0 2px var(--card-bg), 0 0 0 4px var(--text); }   /* the circles flush with the field at both ends, the ring around the one picked */
+  .ms-ncard .fm-field{ text-align:left; } .ms-ncard .fm-field + .fm-field{ margin-top:16px; } .ms-ncard .fm-field:nth-last-child(2){ margin-bottom:0; } .ms-ncard label{ margin-bottom:6px; } .ms-ncard input[readonly]{ color:var(--sub); } .ms-ncard .fm-sub b{ color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; }
+  .ms-cols{ display:flex; justify-content:space-between; margin:0 -3px; } .ms-cols button{ display:grid; place-items:center; width:32px; height:36px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-cols i{ width:26px; height:26px; border-radius:50%; background:var(--b); } .ms-cols [aria-checked="true"] i{ box-shadow:0 0 0 2px var(--card-bg), 0 0 0 4px var(--text); }   /* flush with the field at both ends */
   @media (max-width:350px){ .ms-cols button{ width:28px; } .ms-cols i{ width:22px; height:22px; } }
+  .ms-ncard .st-seg button{ flex:1; min-height:38px; font-size:.88rem; }
   .ms-row{ position:relative; }
   .ms-row input{ display:block; box-sizing:border-box; width:100%; height:50px; padding:0 92px 0 19px; text-overflow:ellipsis; border:1px solid transparent; border-radius:25px; outline:none; background:var(--border); color:var(--text); font-family:inherit; font-size:16px; }
   .ms-row input:focus{ border-color:var(--accent); caret-color:var(--accent); }
@@ -1458,7 +1458,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   <div class="quiz-score" id="quizScore" role="status" aria-live="polite" hidden></div>
   <div class="bar-n"><svg viewBox="4 4 16 16" aria-hidden="true"><path d="M10.92 12.31V13.18H4.78V15.06H10.92V17.52C10.92 17.75 10.82 17.82 10.49 17.82C10.16 17.82 8.9 17.82 7.9 17.79C8.23 18.31 8.62 19.21 8.76 19.8C10.13 19.8 11.18 19.77 11.96 19.47C12.78 19.17 13.03 18.63 13.03 17.57V15.06H19.22V13.18H13.03V12.92C14.43 12.11 15.74 11.03 16.71 10.03L15.39 9L14.93 9.1H7.6V10.94H12.93C12.31 11.45 11.6 11.96 10.92 12.31ZM10.41 4.79C10.64 5.11 10.85 5.5 11.03 5.88H4.84V9.68H6.79V7.75H17.06V9.68H19.11V5.88H13.39C13.16 5.36 12.78 4.7 12.39 4.2Z"/></svg><span id="countSub"></span></div>
   <button type="button" class="dc" id="dcBtn"></button>
-  <button type="button" class="dc" id="msBtn" hidden><svg viewBox="3.3 3.3 17.4 18.2" aria-hidden="true"><path d="M6.6 4.4h10.8a3 3 0 0 1 3 3v6.8a3 3 0 0 1-3 3h-4.9l-4.3 3.6a.6.6 0 0 1-1-.46V17.2h-.6a3 3 0 0 1-3-3V7.4a3 3 0 0 1 3-3z"/></svg><span>0</span></button>
+  <button type="button" class="dc" id="msBtn" hidden><svg viewBox="3.3 3.3 17.4 18.2" aria-hidden="true"><path d="M6.6 4.4h10.8a3 3 0 0 1 3 3v6.8a3 3 0 0 1-3 3h-4.9l-4.3 3.6a.6.6 0 0 1-1-.46V17.2h-.6a3 3 0 0 1-3-3V7.4a3 3 0 0 1 3-3z"/><path class="x" d="M4.4 4.4l15.2 15.2"/><path class="x2" d="M4.4 4.4l15.2 15.2"/></svg><span>0</span></button>
   <div class="bar-tools">
   <button id="quizBtn" title="Start quiz" aria-label="Start quiz"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></button>
   <button id="sortBtn" title="Sort" aria-label="Sort" data-tx-title="Sort"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 10.4 6 2.6l3.4 7.8M3.8 7.8h4.4M3 13.6h6l-6 7.8h6"/><path d="M17 2.6v18.8M12.8 17.2l4.2 4.2 4.2-4.2"/></svg></button>
@@ -1835,7 +1835,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"not set": "belum diisi", "Up to {0} characters": "Maks. {0} huruf", "Stickers": "Stiker", "{0}, locked": "{0}, terkunci", "Messages": "Pesan", "Messages, {0} new": "Pesan, {0} baru", "No name": "Tanpa nama", "Message": "Pesan", "Send": "Kirim", "Cheer the others on…": "Tulis penyemangat…", "The messages couldn’t be loaded. Check your connection.": "Pesannya tidak bisa dimuat. Cek internetmu.", "No messages yet. Write the first one!": "Belum ada pesan. Tulis yang pertama!", "Loading…": "Memuat…", "Too many messages today. Try again tomorrow.": "Pesan hari ini sudah terlalu banyak. Coba lagi besok.", "You just sent that one.": "Pesan ini barusan kamu kirim.", "Too fast. Wait a minute.": "Terlalu cepat. Tunggu 1 menit ya.", "Let the others have a turn first.": "Kasih giliran yang lain dulu ya.", "That looks like spam.": "Ini kelihatan seperti spam.", "That’s enough for today. More tomorrow!": "Hari ini sudah cukup. Lanjut besok ya!", "Not sent. Check your connection and try again.": "Belum terkirim. Cek internetmu, lalu coba lagi.", "Reported. You won’t see it again.": "Sudah dilaporkan. Pesan ini tidak akan muncul lagi.", "New messages pop up": "Pesan baru muncul sendiri", "Your name:": "Namamu:", "Your name": "Namamu", "You can change your name every 10 minutes.": "Ganti nama bisa tiap 10 menit.", "You can change your name again in {0}": "Bisa ganti nama lagi dalam {0}", "Colour": "Warna", "Shows on your messages": "Muncul di pesanmu", "New messages no longer pop up": "Pesan baru tidak muncul sendiri lagi", "Today": "Hari ini", "Yesterday": "Kemarin", "Report this message": "Laporkan", "{0} vocabulary": "Kosakata {0}", "{0} of {1} words": "{0} dari {1} kata", "Open all units": "Buka semua unit", "Close all units": "Tutup semua unit", "An estimate on the TOCFL scale, up to B2.": "Perkiraan pada skala TOCFL, sampai B2.", "{0} more points to {1}": "{0} poin lagi ke {1}", "The highest level here": "Level tertinggi di sini", "Below {0}": "Di bawah {0}", "1 group": "1 grup", "{0} groups": "{0} grup", "Medals": "Medali", "Your highest score in the listening simulation decides them.": "Ditentukan dari skor tertinggi simulasi mendengar.", "Your highest score in the reading simulation decides them.": "Ditentukan dari skor tertinggi simulasi membaca.", "score {0}+": "skor {0}+", "{0} medal": "Medali {0}", "Got it again!": "Dapat lagi!", "Your first time at level {0}.": "Pertama kali kamu mencapai level {0}.", "Your best is still {0}.": "Terbaikmu masih {0}.", "You are at level {0} again.": "Kamu mencapai level {0} lagi.", "Quiz, last 7 days": "Kuis, 7 hari terakhir", "Wrong": "Salah", "Tap Share": "Ketuk Bagikan", "Not there? Tap ••• first.": "Tidak kelihatan? Ketuk ••• dulu.", "Choose “Add to Home Screen”": "Pilih “Tambah ke Layar Utama”", "Scroll down if you don’t see it.": "Geser ke bawah kalau belum terlihat.", "Tap “Add”": "Ketuk “Tambah”", "Moxi gets its own icon and opens full screen, like any other app.": "Moxi jadi ikon di layar utama dan terbuka layar penuh, seperti aplikasi biasa.", "Your progress here does not move along. Export a backup in Settings first, then import it in the app.": "Progres di sini tidak ikut pindah. Ekspor cadangan dulu di Atur, lalu impor di aplikasinya.", "Day streak": "Hari beruntun", "Words learned": "Kata dipelajari", "Right answers": "Jawaban benar", "Last 7 days": "7 hari terakhir", "Earlier": "Sebelumnya", "Progress": "Progres", "{0} of {1} lessons": "{0} dari {1} pelajaran", "{0} quizzed": "{0} dikuis", "{0} mastered": "{0} dikuasai", "No quiz yet": "Belum ada kuis", "No simulation yet": "Belum ada simulasi", "See all {0}": "Lihat {0} kata", "Lessons finished": "Pelajaran selesai", "Lessons, last 7 days": "Pelajaran, 7 hari terakhir", "By level": "Per level", "Not started": "Belum mulai", "{0} stars": "{0} bintang", "{0} lessons": "{0} pelajaran", "How well you remember": "Ingatan kata", "New": "Baru", "Getting there": "Mulai ingat", "Strong": "Kuat", "The words of your lessons show here.": "Kata dari pelajaranmu muncul di sini.", "Cards quizzed": "Kartu dikuis", "Mastered": "Dikuasai", "No results yet. Answer a few cards in quiz mode, then come back here.": "Belum ada hasil. Jawab beberapa kartu di mode kuis, lalu kembali ke sini.", "By question type": "Per jenis soal", "weakest first": "paling lemah dulu", "1 answer": "1 jawaban", "{0} answers": "{0} jawaban", "Simulation scores": "Skor simulasi", "last {0} tests": "{0} ujian terakhir", "Your scores show here after a test simulation.": "Skormu muncul di sini setelah simulasi ujian.", "Practice": "Latihan", "Weakest parts": "Bagian terlemah", "Data": "Data", "Report history": "Riwayat Rapor", "Path progress": "Progres Path", "Spoken": "Ucapan", "General": "Umum", "Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Name": "Nama", "Message pop-ups": "Pop-up pesan", "Personalize": "Personalisasi", "You can change your name every 10 minutes.": "Ganti nama bisa tiap 10 menit.", "You can change your name again in {0}": "Bisa ganti nama lagi dalam {0}", "not set": "belum diisi", "Stickers": "Stiker", "{0}, locked": "{0}, terkunci", "Messages": "Pesan", "Messages, {0} new": "Pesan, {0} baru", "No name": "Tanpa nama", "Message": "Pesan", "Send": "Kirim", "Cheer the others on…": "Tulis penyemangat…", "The messages couldn’t be loaded. Check your connection.": "Pesannya tidak bisa dimuat. Cek internetmu.", "No messages yet. Write the first one!": "Belum ada pesan. Tulis yang pertama!", "Loading…": "Memuat…", "Too many messages today. Try again tomorrow.": "Pesan hari ini sudah terlalu banyak. Coba lagi besok.", "You just sent that one.": "Pesan ini barusan kamu kirim.", "Too fast. Wait a minute.": "Terlalu cepat. Tunggu 1 menit ya.", "Let the others have a turn first.": "Kasih giliran yang lain dulu ya.", "That looks like spam.": "Ini kelihatan seperti spam.", "That’s enough for today. More tomorrow!": "Hari ini sudah cukup. Lanjut besok ya!", "Not sent. Check your connection and try again.": "Belum terkirim. Cek internetmu, lalu coba lagi.", "Reported. You won’t see it again.": "Sudah dilaporkan. Pesan ini tidak akan muncul lagi.", "Your name:": "Namamu:", "Colour": "Warna", "Today": "Hari ini", "Yesterday": "Kemarin", "Report this message": "Laporkan", "{0} vocabulary": "Kosakata {0}", "{0} of {1} words": "{0} dari {1} kata", "Open all units": "Buka semua unit", "Close all units": "Tutup semua unit", "An estimate on the TOCFL scale, up to B2.": "Perkiraan pada skala TOCFL, sampai B2.", "{0} more points to {1}": "{0} poin lagi ke {1}", "The highest level here": "Level tertinggi di sini", "Below {0}": "Di bawah {0}", "1 group": "1 grup", "{0} groups": "{0} grup", "Medals": "Medali", "Your highest score in the listening simulation decides them.": "Ditentukan dari skor tertinggi simulasi mendengar.", "Your highest score in the reading simulation decides them.": "Ditentukan dari skor tertinggi simulasi membaca.", "score {0}+": "skor {0}+", "{0} medal": "Medali {0}", "Got it again!": "Dapat lagi!", "Your first time at level {0}.": "Pertama kali kamu mencapai level {0}.", "Your best is still {0}.": "Terbaikmu masih {0}.", "You are at level {0} again.": "Kamu mencapai level {0} lagi.", "Quiz, last 7 days": "Kuis, 7 hari terakhir", "Wrong": "Salah", "Tap Share": "Ketuk Bagikan", "Not there? Tap ••• first.": "Tidak kelihatan? Ketuk ••• dulu.", "Choose “Add to Home Screen”": "Pilih “Tambah ke Layar Utama”", "Scroll down if you don’t see it.": "Geser ke bawah kalau belum terlihat.", "Tap “Add”": "Ketuk “Tambah”", "Moxi gets its own icon and opens full screen, like any other app.": "Moxi jadi ikon di layar utama dan terbuka layar penuh, seperti aplikasi biasa.", "Your progress here does not move along. Export a backup in Settings first, then import it in the app.": "Progres di sini tidak ikut pindah. Ekspor cadangan dulu di Atur, lalu impor di aplikasinya.", "Day streak": "Hari beruntun", "Words learned": "Kata dipelajari", "Right answers": "Jawaban benar", "Last 7 days": "7 hari terakhir", "Earlier": "Sebelumnya", "Progress": "Progres", "{0} of {1} lessons": "{0} dari {1} pelajaran", "{0} quizzed": "{0} dikuis", "{0} mastered": "{0} dikuasai", "No quiz yet": "Belum ada kuis", "No simulation yet": "Belum ada simulasi", "See all {0}": "Lihat {0} kata", "Lessons finished": "Pelajaran selesai", "Lessons, last 7 days": "Pelajaran, 7 hari terakhir", "By level": "Per level", "Not started": "Belum mulai", "{0} stars": "{0} bintang", "{0} lessons": "{0} pelajaran", "How well you remember": "Ingatan kata", "New": "Baru", "Getting there": "Mulai ingat", "Strong": "Kuat", "The words of your lessons show here.": "Kata dari pelajaranmu muncul di sini.", "Cards quizzed": "Kartu dikuis", "Mastered": "Dikuasai", "No results yet. Answer a few cards in quiz mode, then come back here.": "Belum ada hasil. Jawab beberapa kartu di mode kuis, lalu kembali ke sini.", "By question type": "Per jenis soal", "weakest first": "paling lemah dulu", "1 answer": "1 jawaban", "{0} answers": "{0} jawaban", "Simulation scores": "Skor simulasi", "last {0} tests": "{0} ujian terakhir", "Your scores show here after a test simulation.": "Skormu muncul di sini setelah simulasi ujian.", "Practice": "Latihan", "Weakest parts": "Bagian terlemah", "Data": "Data", "Report history": "Riwayat Rapor", "Path progress": "Progres Path", "Spoken": "Ucapan", "General": "Umum", "Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today": "1 orang belajar hari ini", "{0} people studied today": "{0} orang belajar hari ini",
@@ -9165,7 +9165,7 @@ function msGet(){
     if(!o || typeof o !== 'object' || Array.isArray(o)) o = {};
     const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string').slice(-200) : [], num = v => Number.isFinite(v) && v > 0 && v < Date.now() + 864e5 ? v : 0;
     msMem = {d: typeof o.d === 'string' && /^[a-z0-9]{16}$/.test(o.d) ? o.d : Array.from({length: 16}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join(''),
-      n: typeof o.n === 'string' ? o.n.slice(0, MS_NAME) : '', k: Number.isInteger(o.k) && o.k >= 0 && o.k < 8 ? o.k : -1, nt: num(o.nt), seen: num(o.seen), pop: num(o.pop), me: ids(o.me), hid: ids(o.hid), off: o.off === true};
+      n: typeof o.n === 'string' ? o.n.slice(0, MS_NAME) : '', k: Number.isInteger(o.k) && o.k >= 0 && o.k < 8 ? o.k : -1, nt: num(o.nt), kh: num(o.kh) < 900 ? num(o.kh) : 0, seen: num(o.seen), pop: num(o.pop), me: ids(o.me), hid: ids(o.hid), off: o.off === true};
   }
   return msMem;
 }
@@ -9206,6 +9206,7 @@ function msPaint(){
   msBtn.hidden = !MS_URL; if(!MS_URL) return;
   const n = msNew().length;
   msBtn.lastElementChild.textContent = n > 99 ? '99+' : n;
+  msBtn.classList.toggle('off', msGet().off);
   msBtn.setAttribute('aria-label', n ? tx('Messages, {0} new', n) : tx('Messages'));
 }
 // a new one pops out of the icon, one after another (at most three), a few seconds each; a tap on it opens the chat
@@ -9221,7 +9222,7 @@ function msPopNext(){
   const m = msQ.shift(); if(!m) return;
   msPopT = setTimeout(() => {
     if(!msBtn.offsetWidth || document.querySelector('.confirm-overlay.on') || peekOn){ msQ = []; return; }
-    msPopEl.innerHTML = `<b style="--b:${msColors(msShown()).get(m.n) || ''}">${esc(m.n || tx('No name'))}</b>` + msIn(m);   // set out as in the chat
+    msPopEl.innerHTML = `<b style="--b:${msCol(m, msColors(msShown()))}">${esc(m.n || tx('No name'))}</b>` + msIn(m);   // set out as in the chat
     msPopId = m.id;
     const k = msBtn.querySelector('svg').getBoundingClientRect(), x = k.left + k.width / 2, left = Math.max(12, Math.min(k.left - 16, innerWidth - 12 - msPopEl.offsetWidth));
     msPopEl.style.left = left + 'px'; msPopEl.style.top = k.bottom + 13 + 'px'; msPopEl.style.setProperty('--ax', x - left + 'px');
@@ -9253,15 +9254,13 @@ function msDay(t){
 }
 function msOpen(){
   msPopHide(); msRep = '';
-  openForm(`<div class="fm-title">${tx('Messages')}</div><div class="ms-top st-seg" role="group" aria-label="${escAttr(tx('New messages pop up'))}">${['on', 'off'].map(v => `<button type="button" data-v="${v}" aria-label="${escAttr(tx(v === 'on' ? 'On' : 'Off'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5M10 19.5a2.2 2.2 0 0 0 4 0"/>${v === 'on' ? '' : '<path d="M4 4l16 16"/>'}</svg></button>`).join('')}</div><div class="ms-list"><div class="ms-in"></div></div>
-    <form class="ms-foot" autocomplete="off"><div class="ms-line"><button type="button" class="ms-you"></button><small class="ms-n"></small></div><div class="ms-err" role="alert"></div><div class="ms-tray" hidden></div>
+  openForm(`<div class="fm-title">${tx('Messages')}</div><button type="button" class="ms-top" aria-label="${escAttr(tx('Settings'))}" title="${escAttr(tx('Settings'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18.600 7H20M4 17h1.400M11 17h9"/><circle cx="15.800" cy="7" r="2.800"/><circle cx="8.200" cy="17" r="2.800"/></svg></button><div class="ms-list"><div class="ms-in"></div></div>
+    <form class="ms-foot" autocomplete="off"><button type="button" class="ms-you"></button><div class="ms-err" role="alert"></div><div class="ms-tray" hidden></div>
     <div class="ms-row"><input id="msTxt" type="text" maxlength="${MS_MAX}" enterkeyhint="send" autocomplete="off" placeholder="${escAttr(tx('Cheer the others on…'))}" aria-label="${escAttr(tx('Message'))}"><button type="button" class="ms-sk" aria-expanded="false" aria-label="${escAttr(tx('Stickers'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.5V8a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h4.500zM20 12.500h-3.500a4 4 0 0 0-4 4V20"/><path d="M9 9.500v.2M15 9.500v.2M8.700 13.200c.6.9 1.400 1.400 2.300 1.500"/></svg></button><button type="submit" aria-label="${escAttr(tx('Send'))}" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.3"/><ellipse cx="4.7" cy="11.3" rx="2" ry="2.6" transform="rotate(-24 4.7 11.3)"/><ellipse cx="9.2" cy="7" rx="2.1" ry="2.8" transform="rotate(-8 9.2 7)"/><ellipse cx="14.8" cy="7" rx="2.1" ry="2.8" transform="rotate(8 14.8 7)"/><ellipse cx="19.3" cy="11.3" rx="2" ry="2.6" transform="rotate(24 19.3 11.3)"/></svg></button></div></form>`);
   fmBox.classList.add('ms-dlg');
-  const bell = fmBox.querySelector('.ms-top'), ring = () => bell.querySelectorAll('button').forEach(b => { const on = (b.dataset.v === 'off') === msGet().off; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  bell.onclick = e => { const b = e.target.closest('button'); if(!b) return; const o = msGet(), off = b.dataset.v === 'off'; if(off === o.off) return; o.off = off; msSave(); ring(); toast(tx(off ? 'New messages no longer pop up' : 'New messages pop up')); }; ring();
+  fmBox.querySelector('.ms-top').onclick = () => msNameOpen();
   const inp = document.getElementById('msTxt'), go = fmBox.querySelector('.ms-row [type=submit]'), sk = fmBox.querySelector('.ms-sk');
-  const cnt = fmBox.querySelector('.ms-n');   // how long it may be; while typing: how long it is
-  inp.oninput = () => { cnt.textContent = inp.value ? `${inp.value.length}/${MS_MAX}` : tx('Up to {0} characters', MS_MAX); cnt.classList.toggle('full', inp.value.length >= MS_MAX); go.disabled = !inp.value.trim() || !!msWait; fmBox.querySelector('.ms-foot .ms-err').textContent = ''; };
+  inp.oninput = () => { go.disabled = !inp.value.trim() || !!msWait; fmBox.querySelector('.ms-foot .ms-err').textContent = ''; };
   fmBox.querySelector('.ms-foot').onsubmit = e => { e.preventDefault(); msSend(); };
   go.onpointerdown = e => e.preventDefault();   // the keyboard stays
   fmBox.querySelector('.ms-list').onclick = e => {
@@ -9269,20 +9268,24 @@ function msOpen(){
     if(r){ msReport(r.dataset.id); return; }
     const id = b ? b.closest('.ms-m').dataset.id : ''; msRep = id === msRep ? '' : id; msDraw(true);
   };
-  fmBox.querySelector('.ms-you').onclick = () => msNameOpen();
+  fmBox.querySelector('.ms-you').onclick = () => msNameOpen(true);
   sk.onclick = () => { const on = fmBox.querySelector('.ms-tray').hidden; if(on) inp.blur(); msTray(on); };
   fmBox.querySelector('.ms-tray').onclick = e => { const b = e.target.closest('[data-m]'); if(b){ if(msGet().n) msTray(false); msSend(b.dataset.m); } };
-  inp.onfocus = () => msTray(false);
+  inp.onfocus = () => {   // up before the keyboard is: a field it would cover makes the phone push the whole page up
+    msTray(false); if(!window.visualViewport || !matchMedia('(pointer: coarse)').matches || innerHeight < innerWidth) return;
+    msPre = Date.now() + 900; msLift(msGet().kh || Math.min(350, Math.round(innerHeight * .56)), visualViewport.offsetTop); setTimeout(msFit, 950);   // (none comes: down again)
+  };
+  inp.onblur = () => { msPre = 0; setTimeout(msFit, 200); };   // (not before the tap that took it is done)
   inp.oninput(); msYou(); msDraw(); msLoad();
 }
 // your name (needed to write) and its colour
 function msYou(){   // the line over the field: the name in its colour; a tap opens the dialog
   const o = msGet(), you = fmBox.querySelector('.ms-you'); if(!you) return;
-  you.style.setProperty('--b', o.n ? msMine() : 'var(--sub)'); you.innerHTML = `${tx('Your name:')} <b${o.n ? '' : ' class="no"'}>${esc(o.n || tx('not set'))}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
+  you.style.setProperty('--b', o.n ? msMine() : 'var(--sub)'); you.innerHTML = `${tx('Your name:')} <b${o.n ? '' : ' class="no"'}>${esc(o.n || tx('not set'))}</b>`;
 }
 const MS_REN = 6e5;
-function msNameOpen(){
-  const o = msGet(); let ov = document.getElementById('msNameOv'), k = MS_COL.indexOf(msMine());
+function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. asked: for the name, straight to it
+  const o = msGet(); let ov = document.getElementById('msNameOv'), k = MS_COL.indexOf(msMine()), off = o.off;
   const left = () => o.n && o.nt && o.nt <= Date.now() ? Math.max(0, Math.ceil((o.nt + MS_REN - Date.now()) / 1000)) : 0;   // seconds until the name can change again (the colour always can)
   if(!ov){
     ov = document.createElement('div'); ov.id = 'msNameOv'; ov.className = 'confirm-overlay'; document.body.appendChild(ov);
@@ -9291,17 +9294,19 @@ function msNameOpen(){
     window.addEventListener('keydown', e => { if(e.key === 'Escape' && ov.classList.contains('on')){ e.stopImmediatePropagation(); ov._close(); } }, true);   // (the chat under it stays)
   }
   ov.innerHTML = `<div class="confirm-card ms-ncard" role="dialog" aria-modal="true" aria-labelledby="msNameT"><span class="x-close"><button type="button" class="x-btn" aria-label="${escAttr(tx('Close'))}">✕</button></span>
-    <div class="fm-title" id="msNameT">${tx('Your name')}</div><div class="fm-sub"></div>
-    <div class="fm-field"><input id="msName" type="text" aria-labelledby="msNameT" maxlength="${MS_NAME}" enterkeyhint="done" autocomplete="off" value="${escAttr(o.n)}" placeholder="${escAttr(tx('Shows on your messages'))}"></div>
-    <div class="ms-cols" role="radiogroup" aria-label="${escAttr(tx('Colour'))}">${MS_COL.map((c, i) => `<button type="button" role="radio" aria-label="${i + 1}" style="--b:${c}"><i></i></button>`).join('')}</div>
+    <div class="fm-title" id="msNameT">${tx('Personalize')}</div><div class="fm-sub"></div>
+    <div class="fm-field"><label for="msName">${tx('Name')}</label><input id="msName" type="text" maxlength="${MS_NAME}" enterkeyhint="done" autocomplete="off" value="${escAttr(o.n)}" placeholder="${escAttr(tx('not set'))}"></div>
+    <div class="fm-field"><label>${tx('Colour')}</label><div class="ms-cols" role="radiogroup" aria-label="${escAttr(tx('Colour'))}">${MS_COL.map((c, i) => `<button type="button" role="radio" aria-label="${i + 1}" style="--b:${c}"><i></i></button>`).join('')}</div></div>
+    <div class="fm-field"><label>${tx('Message pop-ups')}</label><div class="st-seg">${[['on', 'On'], ['off', 'Off']].map(([v, t]) => `<button type="button" data-v="${v}">${tx(t)}</button>`).join('')}</div></div>
     <div class="fm-actions"><button type="button" class="cf-btn ms-no">${tx('Cancel')}</button><button type="button" class="cf-btn cf-yes">${tx('Save')}</button></div></div>`;
   const name = document.getElementById('msName'), ok = ov.querySelector('.cf-yes'), cols = [...ov.querySelectorAll('.ms-cols button')];
-  const paint = () => cols.forEach((b, i) => b.setAttribute('aria-checked', i === k));
+  const k0 = k, segs = [...ov.querySelectorAll('.st-seg button')], paint = () => { cols.forEach((b, i) => b.setAttribute('aria-checked', i === k)); segs.forEach(b => { const on = (b.dataset.v === 'off') === off; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+  segs.forEach(b => { b.onclick = () => { off = b.dataset.v === 'off'; paint(); }; });
   cols.forEach((b, i) => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => { k = i; paint(); }; });
-  name.oninput = () => { ok.disabled = !name.value.trim(); };
+  name.oninput = () => { ok.disabled = !!o.n && !name.value.trim(); };
   ok.onclick = () => {
-    const n = name.value.replace(/[\uFE00-\uFE0F]+$/, '').replace(/\s+/g, ' ').trim().slice(0, MS_NAME); if(!n) return;
-    const first = !o.n; if(!first && n !== o.n) o.nt = Date.now(); o.n = n; o.k = k; msSave(); ov._close(); msYou(); msDraw(); if(first && fmBox.querySelector('.ms-tray').hidden) document.getElementById('msTxt').focus();   // back to what was being written: sent with another tap
+    const n = name.value.replace(/[\uFE00-\uFE0F]+$/, '').replace(/\s+/g, ' ').trim().slice(0, MS_NAME); if(!n && o.n) return;
+    const first = !o.n; if(!first && n !== o.n) o.nt = Date.now(); o.n = n; if(n || k !== k0) o.k = k; o.off = off; msSave(); ov._close(); msYou(); msDraw(); msPaint(); if(first && n && asked && fmBox.querySelector('.ms-tray').hidden) document.getElementById('msTxt').focus();   // back to what was being written: sent with another tap
   };
   name.onkeydown = e => { if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); ok.onclick(); } };
   const sub = ov.querySelector('.fm-sub'), tick = () => {
@@ -9310,36 +9315,36 @@ function msNameOpen(){
   };
   clearInterval(ov._t); if(left()) ov._t = setInterval(tick, 500); tick();
   paint(); name.oninput(); ov.setAttribute('aria-hidden', 'false'); void ov.offsetWidth; ov.classList.add('on');
-  if(!o.n) name.focus();   // the first time: straight to it
+  if(!o.n && asked) name.focus();
 }
-// a colour for each name: the one picked for it (the latest), else its own by the letters, the next free one if somebody else has it
+// a message keeps the colour it was sent with; without one: its name's own by the letters, the next free one if somebody else has it
 const MS_COL = ['#5db4f5', '#ff86bd', '#84d363', '#ffcb3d', '#b795ff', '#3fd1ba', '#ff9d4d', '#ff7468'];
 const msAuto = n => [...n].reduce((x, c) => (x * 31 + c.codePointAt(0)) % 9973, 7) % MS_COL.length;
 function msColors(a){
   const by = new Map();
-  a.forEach(m => { if(m.n && m.k >= 0) by.set(m.n, MS_COL[m.k]); });
   a.forEach(m => {
-    if(!m.n || by.has(m.n)) return;
+    if(!m.n || m.k >= 0 || by.has(m.n)) return;
     let k = msAuto(m.n); const used = new Set(by.values());
     for(let i = 0; i < MS_COL.length && used.has(MS_COL[k]); i++) k = (k + 1) % MS_COL.length;
     by.set(m.n, MS_COL[k]);
   });
   return by;
 }
+const msCol = (m, by) => m.k >= 0 ? MS_COL[m.k] : by.get(m.n) || '';
 const msMine = () => { const o = msGet(); return o.k >= 0 ? MS_COL[o.k] : msColors(msShown()).get(o.n) || MS_COL[msAuto(o.n)]; };
 function msDraw(keep){
   const list = fmBox.querySelector('.ms-list'), box = fmBox.querySelector('.ms-in'); if(!box) return;
   const o = msGet(), me = new Set(o.me), a = msShown(), end = list.scrollHeight - list.scrollTop - list.clientHeight < 40, top = list.scrollTop, first = !box.firstChild || !!box.querySelector('.ms-none');
   // a chat: one person's messages in a row stand close, the name in the first (without a name nobody knows whose: each on its own)
   const all = a.concat(msWait && !a.some(m => m.id === msWait.id) ? msWait : []), own = m => m === msWait || me.has(m.id);
-  const same = (x, y) => x && y && msDay(x.t) === msDay(y.t) && (own(x) ? own(y) && x.n === y.n : !own(y) && !!x.n && x.n === y.n);
+  const same = (x, y) => x && y && x.k === y.k && msDay(x.t) === msDay(y.t) && (own(x) ? own(y) && x.n === y.n : !own(y) && !!x.n && x.n === y.n);
   const col = msColors(all);
   let html = '';
   all.forEach((m, i) => {
     const d = msDay(m.t), mine = own(m), up = same(all[i - 1], m), kl = msStk(m.m) ? 'ms-b ms-st' : 'ms-b', text = msIn(m);
     if(!i || d !== msDay(all[i - 1].t)) html += `<div class="ms-day">${d}</div>`;
     html += `<div class="ms-m${mine ? ' me' : ''}${up ? ' same' : ''}${m === msWait ? ' wait' : ''}" data-id="${escAttr(m.id)}">`
-      + (mine ? `<div class="${kl}">${up || !m.n ? '' : `<b style="--b:${m.n === o.n ? msMine() : col.get(m.n)}">${esc(m.n)}</b>`}${text}</div>` : `<button type="button" class="${kl}">${up ? '' : `<b${m.n ? ` style="--b:${col.get(m.n)}"` : ''}>${esc(m.n || tx('No name'))}</b>`}${text}</button>`)
+      + (mine ? `<div class="${kl}">${up || !m.n ? '' : `<b style="--b:${msCol(m, col)}">${esc(m.n)}</b>`}${text}</div>` : `<button type="button" class="${kl}">${up ? '' : `<b${m.n ? ` style="--b:${msCol(m, col)}"` : ''}>${esc(m.n || tx('No name'))}</b>`}${text}</button>`)
       + (m.id === msRep && !mine ? `<button type="button" class="ms-rep" data-id="${escAttr(m.id)}">${tx('Report this message')}</button>` : '') + '</div>';
   });
   box.innerHTML = html || `<div class="ms-none">${msErr ? tx('The messages couldn’t be loaded. Check your connection.') : msGot ? tx('No messages yet. Write the first one!') : tx('Loading…')}</div>`;
@@ -9351,10 +9356,10 @@ const MS_WHY = {same: 'You just sent that one.', fast: 'Too fast. Wait a minute.
 async function msSend(stk){   // stk: a sticker, not what is in the field
   const inp = document.getElementById('msTxt'), text = stk || inp.value.replace(/\s+/g, ' ').trim().slice(0, MS_MAX), o = msGet(); if(!text || msWait) return;
   const err = k => { if(!msOpenNow()) return; fmBox.querySelector('.ms-foot .ms-err').textContent = noEnd(tx(MS_WHY[k] || 'Not sent. Check your connection and try again.')); };
-  if(!o.n){ msNameOpen(); return; }   // no name yet: that first
+  if(!o.n){ msNameOpen(true); return; }   // no name yet: that first
   const id = Array.from({length: 20}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
   o.me = o.me.concat(id).slice(-200); msSave();   // yours before it is sent: it can come back sooner than the answer
-  msWait = {id, m: text, n: o.n, t: Date.now()}; if(!stk) inp.value = ''; inp.oninput(); msDraw();
+  msWait = {id, m: text, n: o.n, ...(o.k >= 0 ? {k: o.k} : {}), t: Date.now()}; if(!stk) inp.value = ''; inp.oninput(); msDraw();
   let r = null; try{ r = await msAsk({a: 'add', d: o.d, id, n: msMark(o.n, o.k), m: text}); }catch(e){}
   let ok = !!(r && r.ok);
   if(!ok && msList.some(m => m.id === id)) ok = true;   // (it did arrive: only the answer got lost)
@@ -9369,11 +9374,21 @@ function msReport(id){
   const o = msGet(); o.hid = o.hid.concat(id).slice(-200); msSave(); msRep = ''; msDraw(true); msPaint(); toast(tx('Reported. You won’t see it again.'));
   msAsk({a: 'report', d: o.d, id}).catch(() => {});
 }
-// the phone's keyboard: the chat stays in the room left over it
+// the phone's keyboard, as in a chat app: the dialog and all behind it stay where they are, the keyboard lies over them; only the
+// field goes up onto it, and the messages with it. (The dialog with the name goes to the middle of the room left)
+let msPre = 0;   // until when the field stands up for a keyboard that is still coming
 function msFit(){
-  const v = window.visualViewport, kb = v && msOpenNow() && innerHeight - v.height > 120 && v.scale < 1.05;
-  const list = fmBox.querySelector('.ms-list'), end = list && list.scrollHeight - list.scrollTop - list.clientHeight < 60;
-  [fmOverlay, document.getElementById('msNameOv')].forEach(x => { if(!x) return; const st = x.style; st.top = kb ? v.offsetTop + 'px' : ''; st.bottom = kb ? 'auto' : ''; st.height = kb ? v.height + 'px' : ''; st.padding = kb ? '10px 20px' : ''; });
+  const v = window.visualViewport; if(!v) return;
+  const h = v.scale < 1.05 ? innerHeight - v.height : 0, up = msOpenNow() && h > 120, o = msGet(), inp = document.getElementById('msTxt');
+  const st = fmOverlay.style; st.top = up && v.offsetTop ? v.offsetTop + 'px' : ''; st.bottom = up && v.offsetTop ? -v.offsetTop + 'px' : '';   // the page pushed up by the phone: the dialog not
+  const ov = document.getElementById('msNameOv'), nu = up && ov && ov.classList.contains('on');
+  if(ov) Object.assign(ov.style, {top: nu ? v.offsetTop + 'px' : '', bottom: nu ? 'auto' : '', height: nu ? v.height + 'px' : '', padding: nu ? '10px 20px' : ''});
+  if(up){ msPre = 0; if(innerHeight > innerWidth && Math.abs(h - o.kh) > 4){ o.kh = Math.round(h); msSave(); } }
+  if(inp && msOpenNow() && !(msPre > Date.now())) msLift(up && !nu && document.activeElement === inp ? h : 0, v.offsetTop);
+}
+function msLift(h, off = 0){
+  const list = fmBox.querySelector('.ms-list'), foot = fmBox.querySelector('.ms-foot'), end = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+  foot.style.marginBottom = h ? Math.max(0, fmBox.getBoundingClientRect().bottom - off - (innerHeight - h)) + 'px' : '';
   if(end) list.scrollTop = list.scrollHeight;
 }
 if(window.visualViewport) ['resize', 'scroll'].forEach(t => visualViewport.addEventListener(t, msFit));
@@ -9852,7 +9867,9 @@ function lnSrsTidy(s){
   taught.forEach(k => { if(!s.srs[k]){ s.srs[k] = [lnToday() + 1 + n % 14, 0]; n++; } });   // words a lesson once left out (牌(子), 鏡(子) …): into the daily review, spread over two weeks
   return n > 0;
 }
-// ---- grammar: a card that explains a pattern with two examples, then sentences of the bank that use it (blank, order, meaning) ----
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">// ---- grammar: a card that explains a pattern with two examples, then sentences of the bank that use it (blank, order, meaning) ----
 // The pattern word in a sentence can be another word that is written the same (過得 = to spend, 走過來 = over here, 這把刀 = a
 // measure word, 睡不著 = zháo, 開除了 = to expel): such a sentence teaches nothing of the lesson. w: its words, i: the pattern word's place.
 // More wrong words for a fill-in, used only when the pattern's own run short; each one plainly can't fill that gap
@@ -9864,9 +9881,7 @@ const LS_GRAM_MORE = {
   'N1.g.neng': ['了', '過'], 'N1.g.hen': ['了', '在'], 'N1.g.bumei': ['的', '在'], 'N1.g.le': ['在', '也'],
   'N1.g.guo': ['很', '是'], 'N1.g.yedou': ['了', '在'], 'N2.g.dedeg': ['在', '過'], 'N2.g.bi': ['在', '對'],
   'N2.g.zui': ['在', '了', '過'], 'N2.g.yiyang': ['在', '了'], 'N2.g.buyao': ['的', '了'], 'A1.g.kuaile': ['很'],
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  'A1.g.jieguo': ['很', '的'], 'A1.g.zhe': ['很', '是'], 'A1.g.yijing': ['很', '最'], 'A1.g.li': ['比', '給'],
+  'A1.g.jieguo': ['很', '的'], 'A1.g.zhe': ['很', '是'], 'A1.g.yijing': ['很', '最'], 'A1.g.li': ['比', '給'],
   'A1.g.cong': ['給', '對'], 'A1.g.quxiang': ['的', '很'], 'A1.g.shide': ['很', '把'], 'A1.g.ba': ['很', '在'],
   'B1.g.kongpa': ['正在', '從來'], 'B1.g.daodi': ['正在', '剛才'], 'B1.g.chadian': ['正在', '從來'], 'B1.g.zhongyu': ['從來'], 'B1.g.zengjing': ['從來'],
   'B1.g.shenzhi': ['雖然'], 'B1.g.faner': ['一起'], 'B1.g.yinci': ['因為'], 'B1.g.fouze': ['雖然'], 'B1.g.jiusuan': ['雖然'], 'B1.g.zhiyou': ['但是'],
