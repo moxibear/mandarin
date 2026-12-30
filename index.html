@@ -8956,10 +8956,10 @@ function dcAsk(path){
   return new Promise((ok, no) => {
     const f = document.createElement('iframe'); f.hidden = true; f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('aria-hidden', 'true');
     const end = (fn, v) => { clearTimeout(t); removeEventListener('message', on); f.remove(); fn(v); };
-    const on = e => { if(e.source === f.contentWindow) (Number.isInteger(e.data) && e.data > 0 ? end(ok, e.data) : end(no)); };
+    const on = e => { if(e.source === f.contentWindow) (Number.isInteger(e.data) && e.data >= 0 ? end(ok, e.data) : end(no)); };
     const t = setTimeout(() => end(no), 10000);
     addEventListener('message', on);
-    f.srcdoc = `<${'script'}>fetch('${DC_URL + path}',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():0).then(o=>parent.postMessage(o&&o.value||0,'*'),()=>parent.postMessage(0,'*'))</${'script'}>`;
+    f.srcdoc = `<${'script'}>fetch('${DC_URL + path}',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():{value:r.status===404?0:-1}).then(o=>parent.postMessage(o.value,'*'),()=>parent.postMessage(-1,'*'))</${'script'}>`;
     document.body.appendChild(f);
   });
 }
@@ -8968,10 +8968,15 @@ async function dcLoad(){
   if(dcDay !== d){ dcN = 0; dcDay = d; dcAt = 0; dcPaint(); }
   if(dcBusy || navigator.onLine === false || Date.now() - dcAt < 6e4) return;
   dcBusy = true; dcAt = Date.now();
-  let seen = null; try{ seen = localStorage.getItem(DC_LS); }catch(e){}
+  // never twice for one device: read first (is the counter there? 0: nobody yet), then marked here BEFORE it is added, so an answer
+  // that gets lost adds nothing again; where nothing can be kept (a preview, storage off) it only reads
+  const seen = () => { try{ return localStorage.getItem(DC_LS) === d; }catch(e){ return true; } };
   try{
-    dcN = await dcAsk(`${seen === d ? 'get' : 'hit'}/${DC_NS}/d-${d}`);
-    if(seen !== d) try{ localStorage.setItem(DC_LS, d); }catch(e){}
+    dcN = await dcAsk(`get/${DC_NS}/d-${d}`);
+    if(!seen()){
+      try{ localStorage.setItem(DC_LS, d); }catch(e){}
+      if(seen()) dcN = await dcAsk(`hit/${DC_NS}/d-${d}`);
+    }
   }catch(e){}
   dcBusy = false; dcPaint();
 }
@@ -9768,13 +9773,13 @@ function lsHeartsDraw(lost){
   lsHeartsEl.setAttribute('aria-label', tx('{0} hearts left', left));
   lsHeartsEl.classList.toggle('none', !left);
   if(!lost || !lsHeartsEl.firstChild){ lsHeartsEl.innerHTML = `<i>${LN_HEART}</i><b>${left}</b>`; lsHeartsAlign(); return; }
-  // one lost: the heart shakes, the number rolls down, a "-1" floats up and fades
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">  // one lost: the heart shakes, the number rolls down, a "-1" floats up and fades
   const num = lsHeartsEl.querySelector('b');
   lsHeartsEl.classList.remove('fx'); void lsHeartsEl.offsetWidth; lsHeartsEl.classList.add('fx');
   num.innerHTML = `<span class="ph">${left}</span><span class="old">${left + 1}</span><span class="new">${left}</span>`;
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  const m = document.createElement('span'); m.className = 'ls-minus'; m.textContent = '-1'; lsHeartsEl.append(m);
+  const m = document.createElement('span'); m.className = 'ls-minus'; m.textContent = '-1'; lsHeartsEl.append(m);
   setTimeout(() => { m.remove(); if(num.isConnected) num.textContent = left; lsHeartsEl.classList.remove('fx'); }, 900);
 }
 function lsSetGo(label, kind){ lsGo.textContent = label; lsGo.disabled = false; lsGo.style.visibility = ''; lsGo.className = 'cf-btn cf-yes ls-go' + (kind ? ' ' + kind : ''); }
