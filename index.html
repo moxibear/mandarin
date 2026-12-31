@@ -609,7 +609,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ms-lk{ display:flex; width:max-content; align-items:center; gap:4px; position:relative; margin:-7px 0 0 12px; padding:2px 8px 2px 7px; border:1px solid var(--border); border-radius:999px; background:var(--card-bg); color:var(--text); font-size:.7rem; line-height:1.5; font-variant-numeric:tabular-nums; } .ms-lk svg{ width:14px; height:14px; fill:#ff4d4f; } .ms-lk.on{ border-color:rgba(255,77,79,.55); } .ms-m.me .ms-lk{ margin:-7px 12px 0 auto; } .ms-st + .ms-lk{ margin-top:5px; margin-left:4px; } .ms-m.me .ms-st + .ms-lk{ margin:5px 4px 0 auto; }   /* a sticker's time stands there */
   .ms-gone{ color:var(--text); opacity:.62; }
   .ms-you.go{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .ms-act button{ padding:6px 8px; border:0; background:none; color:var(--accent); font:inherit; font-size:.8rem; font-weight:600; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .ms-act button{ padding:6px 8px; border:0; background:none; color:var(--text); font:inherit; font-size:.8rem; font-weight:600; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .ms-re{ display:flex; align-items:center; gap:6px; min-width:0; color:var(--sub); font-size:.78rem; line-height:1.4; white-space:nowrap; } .ms-re b{ flex:none; max-width:60%; overflow:hidden; text-overflow:ellipsis; color:var(--b, var(--sub)); font-weight:700; } .ms-re span{ min-width:0; overflow:hidden; text-overflow:ellipsis; } .ms-re > svg{ flex:none; width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; } .ms-re i{ flex:none; } .ms-re i svg{ display:block; width:19px; height:auto; }
   .ms-m .ms-re{ max-width:100%; box-sizing:border-box; margin:3px 0 5px; padding:0 8px; } .ms-m:has(.ms-re){ display:flex; flex-direction:column; align-items:flex-start; } .ms-m.me:has(.ms-re){ align-items:flex-end; }
   .ms-to{ display:flex; align-items:center; gap:6px; margin:-4px 0 6px; padding-left:8px; } .ms-to[hidden]{ display:none; } .ms-to .ms-re{ flex:1; } .ms-to button{ flex:none; width:34px; height:30px; padding:0; border:0; background:none; color:var(--sub); font:inherit; font-size:.9rem; cursor:pointer; -webkit-tap-highlight-color:transparent; }
@@ -1478,7 +1478,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
     #msNameOv, #msDevOv{ justify-content:flex-end; padding-right:36px; } #msNameOv > .confirm-card, #msDevOv > .confirm-card{ width:380px; }
     @media (hover:hover){
       .grid .card:not(.flipped):hover .front{ border-color:rgba(255,255,255,.2); } .bar-tools button:hover, .action-row .dc:hover{ background:rgba(255,255,255,.05); border-radius:10px; }
-      .ms-act button:hover, .ms-dev:hover, .ms-more:hover, .ms-top:hover, .ms-sk:hover{ color:var(--text); }
+      .ms-dev:hover, .ms-more:hover, .ms-top:hover, .ms-sk:hover{ color:var(--text); }
     }
   }
 </style>
@@ -9366,6 +9366,7 @@ function msOpen(){
   fmBox.querySelector('.ms-foot').onsubmit = e => { e.preventDefault(); msSend(); };
   go.onpointerdown = e => e.preventDefault();   // the keyboard stays
   fmBox.querySelector('.ms-list').onclick = e => {
+    if(!fmBox.querySelector('.ms-tray').hidden){ msTray(false); return; }   // a tap in the chat puts the stickers away, no more
     const r = e.target.closest('.ms-act button'), b = e.target.closest('button.ms-b');
     if(r && r.classList.contains('ms-like')){ msLike(r.closest('.ms-m').dataset.id); return; }
     if(r && r.classList.contains('ms-del')){ const id = r.closest('.ms-m').dataset.id; if(msSure === id) msDel(id); else { msSure = id; msDraw(true); } return; }
@@ -9513,9 +9514,11 @@ function msDraw(keep){
       + (m.l && !m.x ? `<div class="ms-lk${o.lk.includes(m.id) ? ' on' : ''}" aria-label="${escAttr(tx('Likes: {0}', m.l))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5.500 16.200 2.500 12.700 2.500 8.900 2.500 6 4.700 3.800 7.500 3.800c1.800 0 3.500.900 4.500 2.400 1-1.500 2.700-2.400 4.500-2.400 2.800 0 5 2.200 5 5.100 0 3.800-3 7.300-9.500 12.100z"/></svg>${m.l}</div>` : '')
       + (m.id === msRep && m !== msWait && (!mine || o.dk) ? `<div class="ms-act">${[mine ? '' : `<button type="button">${tx('Reply')}</button>`, mine ? '' : `<button type="button" class="ms-like">${o.lk.includes(m.id) ? tx('Unlike') : tx('Like')}</button>`, o.dk ? `<button type="button" class="ms-del">${msSure === m.id ? tx('Sure? Delete') : tx('Delete')}</button>` : ''].filter(Boolean).join('<span>·</span>')}</div>` : '') + '</div>';
   });
-  box.innerHTML = html || `<div class="ms-none">${msErr ? tx('The messages couldn’t be loaded. Check your connection.') : msGot ? tx('No messages yet. Write the first one!') : tx('Loading…')}</div>`;
+  html = html || `<div class="ms-none">${msErr ? tx('The messages couldn’t be loaded. Check your connection.') : msGot ? tx('No messages yet. Write the first one!') : tx('Loading…')}</div>`;
+  const sig = html.replace(/md\d+/g, '');   // (each medal drawn has a number of its own)
+  if(box._was !== sig){ box._was = sig; box.innerHTML = html; }   // nothing new: left as it is, so nothing flickers
   const mb = box.querySelector('.ms-more'); if(mb) mb.onclick = msGetMore;
-  if(keep){ list.scrollTop = top; const r = box.querySelector('.ms-act'); if(r) r.scrollIntoView({block: 'nearest'}); }
+  if(keep){ list.scrollTop = top; const r = box.querySelector('.ms-act'); if(r) r.scrollIntoView({block: 'nearest'}); if(end || list.scrollHeight - list.scrollTop - list.clientHeight < 40) list.scrollTop = list.scrollHeight; }   // at the end at once, not at the next look for messages
   else list.scrollTop = first || end || msWait ? list.scrollHeight : top;
   const last = a.filter(m => !m.own).pop();   // on the screen: read (by the sheet's clock: this phone's own may be ahead)
   if(last && last.t > o.seen){ o.seen = o.pop = last.t; msSave(); msPaint(); }
@@ -9848,14 +9851,14 @@ function lnKnown(l, s){
 }
 const LN_SLEN = {N1: 14, N2: 16, A1: 22, A2: 26, B1: 30, B2: 34};
 // Is the word read in the sentence as on the card? Tone by tone; a neutral tone, 一 / 不 (they change their tone) and the
-// readings Taiwan also uses (場 cháng, 熟 shú, 和 hàn) count as the same. A sentence whose pinyin can't be lined up: yes.
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">// readings Taiwan also uses (場 cháng, 熟 shú, 和 hàn) count as the same. A sentence whose pinyin can't be lined up: yes.
 const LN_ALSO_READ = {'場': 'chang2', '熟': 'shu2', '和': 'han4'};
 // the card's word in a sentence, but in another sense (a place name, an idiom, another word round it): not that card's sentence
 const LN_SENSE_NOT = {'謝': ['花都謝了'], '結': ['結交'], '兇': ['下得很兇'], '排': ['雞排'], '投': ['北投'], '鐵': ['高鐵'], '土': ['有點土', '土雞'],
   '玉': ['玉山'], '腦': ['虎頭虎腦'], '生': ['服務生', '肉還是生的'], '寸': ['一寸光陰'], '刻': ['刻了', '時時刻刻'], '堂': ['堂哥', '堂弟', '堂姊', '堂妹'], '數': ['少數', '比數'],
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  '白': ['空白'], '黃': ['蛋黃'], '綠': ['綠島'], '厚': ['臉皮'], '認': ['乾哥哥'], '助': ['助跑'], '活': ['很活'], '配': ['新配'], '指': ['指教'],
+  '白': ['空白'], '黃': ['蛋黃'], '綠': ['綠島'], '厚': ['臉皮'], '認': ['乾哥哥'], '助': ['助跑'], '活': ['很活'], '配': ['新配'], '指': ['指教'],
   '知': ['知名'], '挺': ['挺直'], '開放': ['分開放'], '十分': [/[0-9一二三四五六七八九百點]十分/], '出租': ['出租車'], '實在': ['很實在'],
     // B1
   '個人': [/[一二三四五六七八九十兩幾每這那]個人/], '情': ['一見鍾情', '留情'], '冷淡': ['生意'], '佈置': ['功課'], '燒': ['燒餅'], '酒吧': [/喝.*酒吧/],
