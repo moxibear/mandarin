@@ -564,7 +564,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   html.app{ min-height:min(100lvh, calc(100% + env(safe-area-inset-top,0px))); }   /* once the page is as tall as the screen: no more than that, nothing to scroll */
   html.droid{ --dn:0px; }   /* its buttons fill their room, unlike the iPhone's thin home bar: nothing lowered into it */
   html.short{ --sab:0px; }   /* an installed app that iOS gives a page shorter than the screen (by the status bar): it ends over the home bar already */
-  html.short #tabs::after{ content:''; position:absolute; left:0; right:0; top:100%; height:60px; background:inherit; }   /* the bar's colour down to the edge of the screen */
+  html.short #tabs::after{ content:''; position:absolute; left:0; right:0; top:100%; height:70vh; background:inherit; }   /* the bar's colour down to the edge of the screen */
   #tabs{ position:fixed; left:0; right:0; bottom:0; z-index:55; background:#1f1e1a; border-top:1px solid var(--border); padding:calc(5px + var(--dn)) 6px calc(6px + var(--sab) - var(--dn)); }
   #tabs > div{ display:grid; grid-template-columns:repeat(5,1fr); max-width:560px; margin:0 auto; }
   #tabs button{ height:50px; padding:0; border:0; background:none; font-family:inherit; font-size:.72rem; font-weight:600; line-height:1.2; color:var(--sub); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
@@ -603,11 +603,15 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ms-m.wait{ opacity:.6; }
   .ms-more{ display:block; margin:2px auto 4px; padding:7px 16px; border:1px solid var(--border); border-radius:999px; background:none; color:var(--sub); font:inherit; font-size:.8rem; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .ms-dv{ margin-left:5px; color:var(--text); opacity:.68; font-size:.92em; font-style:normal; font-weight:400; }
-  #msDevOv{ z-index:82; } #msDevOv .fm-title{ margin-bottom:16px; } #msDevOv .ms-err{ margin:10px 0 0; text-align:center; }
+  /* past the bottom of the screen: with the keyboard up iPhone moves the page, and what stood under the bar shows round the keys. The bar's colour goes on there, dimmed with it */
+  @media (max-width:1023px){ #tabs::after, .confirm-overlay::after{ content:''; position:absolute; left:0; right:0; top:100%; height:70vh; background:#1f1e1a; pointer-events:none; } .confirm-overlay::after{ background:rgba(0,0,0,.45); } }
+  #msDevOv, .confirm-overlay#confirmOverlay{ z-index:82; } @media (max-width:1023px){ #msDevOv{ align-items:flex-start; padding-top:calc(min(9vh, 76px) + env(safe-area-inset-top,0px)); } } #msDevOv .fm-title{ margin-bottom:16px; } #msDevOv .ms-err{ margin:10px 0 0; text-align:center; }
   .ms-dev{ display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin:12px 0 -8px; padding:8px; border:0; background:none; color:var(--sub); font:inherit; font-size:.8rem; cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-dev svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .ms-act{ margin:2px 0 0 7px; } .ms-m.me .ms-act{ text-align:right; margin:2px 7px 0 0; } .ms-act .ms-del{ color:#e57368; } .ms-act span{ color:var(--sub); font-size:.8rem; }
-  .ms-lk{ display:table; position:relative; margin:-7px 0 0 12px; padding:1px 8px; border:1px solid var(--border); border-radius:999px; background:var(--card-bg); color:var(--text); font-size:.7rem; line-height:1.5; font-variant-numeric:tabular-nums; } .ms-lk i{ color:#ff4d4f; font-style:normal; } .ms-lk.on{ border-color:rgba(255,77,79,.55); } .ms-m.me .ms-lk{ margin:-7px 12px 0 auto; }
+  .ms-lk{ display:flex; width:max-content; align-items:center; gap:4px; position:relative; margin:-7px 0 0 12px; padding:2px 8px 2px 7px; border:1px solid var(--border); border-radius:999px; background:var(--card-bg); color:var(--text); font-size:.7rem; line-height:1.5; font-variant-numeric:tabular-nums; } .ms-lk svg{ width:14px; height:14px; fill:#ff4d4f; } .ms-lk.on{ border-color:rgba(255,77,79,.55); } .ms-m.me .ms-lk{ margin:-7px 12px 0 auto; } .ms-st + .ms-lk{ margin-top:5px; margin-left:4px; } .ms-m.me .ms-st + .ms-lk{ margin:5px 4px 0 auto; }   /* a sticker's time stands there */
   .ms-gone{ color:var(--text); opacity:.62; }
+  .ms-you.go{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .ms-act button{ padding:6px 8px; border:0; background:none; color:var(--accent); font:inherit; font-size:.8rem; font-weight:600; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .ms-re{ display:flex; align-items:center; gap:6px; min-width:0; color:var(--sub); font-size:.78rem; line-height:1.4; white-space:nowrap; } .ms-re b{ flex:none; max-width:60%; overflow:hidden; text-overflow:ellipsis; color:var(--b, var(--sub)); font-weight:700; } .ms-re span{ min-width:0; overflow:hidden; text-overflow:ellipsis; } .ms-re > svg{ flex:none; width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; } .ms-re i{ flex:none; } .ms-re i svg{ display:block; width:19px; height:auto; }
   .ms-m .ms-re{ max-width:100%; box-sizing:border-box; margin:3px 0 5px; padding:0 8px; } .ms-m:has(.ms-re){ display:flex; flex-direction:column; align-items:flex-start; } .ms-m.me:has(.ms-re){ align-items:flex-end; }
   .ms-to{ display:flex; align-items:center; gap:6px; margin:-4px 0 6px; padding-left:8px; } .ms-to[hidden]{ display:none; } .ms-to .ms-re{ flex:1; } .ms-to button{ flex:none; width:34px; height:30px; padding:0; border:0; background:none; color:var(--sub); font:inherit; font-size:.9rem; cursor:pointer; -webkit-tap-highlight-color:transparent; }
@@ -1879,7 +1883,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"Continue learning": "Lanjut belajar", "Open chat": "Buka chat", "Like": "Suka", "Unlike": "Batal suka", "Likes: {0}": "Suka: {0}", "Deleted message": "Pesan dihapus", "This message failed its TOCFL exam.": "Pesan ini gagal ujian TOCFL.", "Deleted by dev. Finally, something to do.": "Dihapus dev. Akhirnya dia ada kerjaan.", "Dev deletes messages faster than bugs.": "Dev lebih cepat hapus pesan daripada benerin bug.", "Deleted by dev, who still gets hanzi wrong too.": "Dihapus dev yang hanzinya juga masih salah.", "Dev got sensitive. Message deleted.": "Dev baper, pesannya dihapus.", "Join as dev": "Masuk sebagai dev", "Leave dev mode": "Keluar dari mode dev", "Password": "Password", "Join": "Masuk", "Checking…": "Memeriksa…", "No connection. Try again.": "Nggak ada koneksi. Coba lagi.", "Wrong ID or password.": "ID atau password salah.", "Too many tries. Wait 10 minutes.": "Terlalu banyak percobaan. Tunggu 10 menit.", "Dev mode isn’t set up yet.": "Mode dev belum disiapkan.", "Sure? Delete": "Yakin? Hapus", "Not deleted. Try again.": "Belum terhapus. Coba lagi.", "Join as dev again.": "Masuk sebagai dev lagi.", "Older messages": "Pesan sebelumnya", "Sending…": "Mengirim…", "Didn’t load. Try again": "Gagal memuat. Coba lagi", "Send a message here": "Kirim pesan di sini", "You can write again in {0}": "Bisa kirim lagi dalam {0}", "Sticker": "Stiker", "Reply": "Balas", "Replying to {0}": "Membalas {0}", "Name": "Nama", "New message pop-ups": "Pop-up pesan baru", "Change colour": "Ganti warna", "Personalize": "Personalisasi", "You can change your name every 10 minutes.": "Ganti nama bisa tiap 10 menit.", "You can change your name again in {0}": "Bisa ganti nama lagi dalam {0}", "not set": "belum diisi", "Stickers": "Stiker", "{0}, locked": "{0}, terkunci", "Messages": "Pesan", "Messages, {0} new": "Pesan, {0} baru", "No name": "Tanpa nama", "Message": "Pesan", "Send": "Kirim", "Cheer the others on…": "Tulis penyemangat…", "The messages couldn’t be loaded. Check your connection.": "Pesannya tidak bisa dimuat. Cek internetmu.", "No messages yet. Write the first one!": "Belum ada pesan. Tulis yang pertama!", "Loading…": "Memuat…", "Too many messages today. Try again tomorrow.": "Pesan hari ini sudah terlalu banyak. Coba lagi besok.", "You just sent that one.": "Pesan ini barusan kamu kirim.", "Too fast. Wait a minute.": "Terlalu cepat. Tunggu 1 menit ya.", "Let the others have a turn first.": "Kasih giliran yang lain dulu ya.", "That looks like spam.": "Ini kelihatan seperti spam.", "That’s enough for today. More tomorrow!": "Hari ini sudah cukup. Lanjut besok ya!", "Not sent. Check your connection and try again.": "Belum terkirim. Cek internetmu, lalu coba lagi.", "Your name:": "Namamu:", "Today": "Hari ini", "Yesterday": "Kemarin", "{0} vocabulary": "Kosakata {0}", "{0} of {1} words": "{0} dari {1} kata", "Open all units": "Buka semua unit", "Close all units": "Tutup semua unit", "An estimate on the TOCFL scale, up to B2.": "Perkiraan pada skala TOCFL, sampai B2.", "{0} more points to {1}": "{0} poin lagi ke {1}", "The highest level here": "Level tertinggi di sini", "Below {0}": "Di bawah {0}", "1 group": "1 grup", "{0} groups": "{0} grup", "Medals": "Medali", "Your highest score in the listening simulation decides them.": "Ditentukan dari skor tertinggi simulasi mendengar.", "Your highest score in the reading simulation decides them.": "Ditentukan dari skor tertinggi simulasi membaca.", "score {0}+": "skor {0}+", "{0} medal": "Medali {0}", "Got it again!": "Dapat lagi!", "Your first time at level {0}.": "Pertama kali kamu mencapai level {0}.", "Your best is still {0}.": "Terbaikmu masih {0}.", "You are at level {0} again.": "Kamu mencapai level {0} lagi.", "Quiz, last 7 days": "Kuis, 7 hari terakhir", "Wrong": "Salah", "Tap Share": "Ketuk Bagikan", "Not there? Tap ••• first.": "Tidak kelihatan? Ketuk ••• dulu.", "Choose “Add to Home Screen”": "Pilih “Tambah ke Layar Utama”", "Scroll down if you don’t see it.": "Geser ke bawah kalau belum terlihat.", "Tap “Add”": "Ketuk “Tambah”", "Moxi gets its own icon and opens full screen, like any other app.": "Moxi jadi ikon di layar utama dan terbuka layar penuh, seperti aplikasi biasa.", "Your progress here does not move along. Export a backup in Settings first, then import it in the app.": "Progres di sini tidak ikut pindah. Ekspor cadangan dulu di Atur, lalu impor di aplikasinya.", "Day streak": "Hari beruntun", "Words learned": "Kata dipelajari", "Right answers": "Jawaban benar", "Last 7 days": "7 hari terakhir", "Earlier": "Sebelumnya", "Progress": "Progres", "{0} of {1} lessons": "{0} dari {1} pelajaran", "{0} quizzed": "{0} dikuis", "{0} mastered": "{0} dikuasai", "No quiz yet": "Belum ada kuis", "No simulation yet": "Belum ada simulasi", "See all {0}": "Lihat {0} kata", "Lessons finished": "Pelajaran selesai", "Lessons, last 7 days": "Pelajaran, 7 hari terakhir", "By level": "Per level", "Not started": "Belum mulai", "{0} stars": "{0} bintang", "{0} lessons": "{0} pelajaran", "How well you remember": "Ingatan kata", "New": "Baru", "Getting there": "Mulai ingat", "Strong": "Kuat", "The words of your lessons show here.": "Kata dari pelajaranmu muncul di sini.", "Cards quizzed": "Kartu dikuis", "Mastered": "Dikuasai", "No results yet. Answer a few cards in quiz mode, then come back here.": "Belum ada hasil. Jawab beberapa kartu di mode kuis, lalu kembali ke sini.", "By question type": "Per jenis soal", "weakest first": "paling lemah dulu", "1 answer": "1 jawaban", "{0} answers": "{0} jawaban", "Simulation scores": "Skor simulasi", "last {0} tests": "{0} ujian terakhir", "Your scores show here after a test simulation.": "Skormu muncul di sini setelah simulasi ujian.", "Practice": "Latihan", "Weakest parts": "Bagian terlemah", "Data": "Data", "Report history": "Riwayat Rapor", "Path progress": "Progres Path", "Spoken": "Ucapan", "General": "Umum", "Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Leave": "Keluar", "To delete messages again, you’ll need your ID and password.": "Buat hapus pesan lagi, kamu perlu masuk pakai ID dan password.", "Leave developer mode?": "Keluar dari mode developer?", "Continue learning": "Lanjut belajar", "Open chat": "Buka chat", "Like": "Suka", "Unlike": "Batal suka", "Likes: {0}": "Suka: {0}", "Deleted message": "Pesan dihapus", "This message failed its TOCFL exam.": "Pesan ini gagal ujian TOCFL.", "Deleted by dev. Finally, something to do.": "Dihapus dev. Akhirnya dia ada kerjaan.", "Dev deletes messages faster than bugs.": "Dev lebih cepat hapus pesan daripada benerin bug.", "Deleted by dev, who still gets hanzi wrong too.": "Dihapus dev yang hanzinya juga masih salah.", "Dev got sensitive. Message deleted.": "Dev baper, pesannya dihapus.", "Join as developer": "Masuk sebagai developer", "Leave developer mode": "Keluar dari mode developer", "Password": "Password", "Join": "Masuk", "Checking…": "Memeriksa…", "No connection. Try again.": "Nggak ada koneksi. Coba lagi.", "Wrong ID or password.": "ID atau password salah.", "Too many tries. Wait 10 minutes.": "Terlalu banyak percobaan. Tunggu 10 menit.", "Developer mode isn’t set up yet.": "Mode developer belum disiapkan.", "Sure? Delete": "Yakin? Hapus", "Not deleted. Try again.": "Belum terhapus. Coba lagi.", "Join as dev again.": "Masuk sebagai dev lagi.", "Older messages": "Pesan sebelumnya", "Sending…": "Mengirim…", "Didn’t load. Try again": "Gagal memuat. Coba lagi", "Send a message here": "Kirim pesan di sini", "You can write again in {0}": "Bisa kirim lagi dalam {0}", "Sticker": "Stiker", "Reply": "Balas", "Replying to {0}": "Membalas {0}", "Name": "Nama", "New message pop-ups": "Pop-up pesan baru", "Change colour": "Ganti warna", "Personalize": "Personalisasi", "You can change your name every 10 minutes.": "Ganti nama bisa tiap 10 menit.", "You can change your name again in {0}": "Bisa ganti nama lagi dalam {0}", "not set": "belum diisi", "Stickers": "Stiker", "{0}, locked": "{0}, terkunci", "Messages": "Pesan", "Messages, {0} new": "Pesan, {0} baru", "No name": "Tanpa nama", "Message": "Pesan", "Send": "Kirim", "Cheer the others on…": "Tulis penyemangat…", "The messages couldn’t be loaded. Check your connection.": "Pesannya tidak bisa dimuat. Cek internetmu.", "No messages yet. Write the first one!": "Belum ada pesan. Tulis yang pertama!", "Loading…": "Memuat…", "Too many messages today. Try again tomorrow.": "Pesan hari ini sudah terlalu banyak. Coba lagi besok.", "You just sent that one.": "Pesan ini barusan kamu kirim.", "Too fast. Wait a minute.": "Terlalu cepat. Tunggu 1 menit ya.", "Let the others have a turn first.": "Kasih giliran yang lain dulu ya.", "That looks like spam.": "Ini kelihatan seperti spam.", "That’s enough for today. More tomorrow!": "Hari ini sudah cukup. Lanjut besok ya!", "Not sent. Check your connection and try again.": "Belum terkirim. Cek internetmu, lalu coba lagi.", "Name:": "Nama:", "Today": "Hari ini", "Yesterday": "Kemarin", "{0} vocabulary": "Kosakata {0}", "{0} of {1} words": "{0} dari {1} kata", "Open all units": "Buka semua unit", "Close all units": "Tutup semua unit", "An estimate on the TOCFL scale, up to B2.": "Perkiraan pada skala TOCFL, sampai B2.", "{0} more points to {1}": "{0} poin lagi ke {1}", "The highest level here": "Level tertinggi di sini", "Below {0}": "Di bawah {0}", "1 group": "1 grup", "{0} groups": "{0} grup", "Medals": "Medali", "Your highest score in the listening simulation decides them.": "Ditentukan dari skor tertinggi simulasi mendengar.", "Your highest score in the reading simulation decides them.": "Ditentukan dari skor tertinggi simulasi membaca.", "score {0}+": "skor {0}+", "{0} medal": "Medali {0}", "Got it again!": "Dapat lagi!", "Your first time at level {0}.": "Pertama kali kamu mencapai level {0}.", "Your best is still {0}.": "Terbaikmu masih {0}.", "You are at level {0} again.": "Kamu mencapai level {0} lagi.", "Quiz, last 7 days": "Kuis, 7 hari terakhir", "Wrong": "Salah", "Tap Share": "Ketuk Bagikan", "Not there? Tap ••• first.": "Tidak kelihatan? Ketuk ••• dulu.", "Choose “Add to Home Screen”": "Pilih “Tambah ke Layar Utama”", "Scroll down if you don’t see it.": "Geser ke bawah kalau belum terlihat.", "Tap “Add”": "Ketuk “Tambah”", "Moxi gets its own icon and opens full screen, like any other app.": "Moxi jadi ikon di layar utama dan terbuka layar penuh, seperti aplikasi biasa.", "Your progress here does not move along. Export a backup in Settings first, then import it in the app.": "Progres di sini tidak ikut pindah. Ekspor cadangan dulu di Atur, lalu impor di aplikasinya.", "Day streak": "Hari beruntun", "Words learned": "Kata dipelajari", "Right answers": "Jawaban benar", "Last 7 days": "7 hari terakhir", "Earlier": "Sebelumnya", "Progress": "Progres", "{0} of {1} lessons": "{0} dari {1} pelajaran", "{0} quizzed": "{0} dikuis", "{0} mastered": "{0} dikuasai", "No quiz yet": "Belum ada kuis", "No simulation yet": "Belum ada simulasi", "See all {0}": "Lihat {0} kata", "Lessons finished": "Pelajaran selesai", "Lessons, last 7 days": "Pelajaran, 7 hari terakhir", "By level": "Per level", "Not started": "Belum mulai", "{0} stars": "{0} bintang", "{0} lessons": "{0} pelajaran", "How well you remember": "Ingatan kata", "New": "Baru", "Getting there": "Mulai ingat", "Strong": "Kuat", "The words of your lessons show here.": "Kata dari pelajaranmu muncul di sini.", "Cards quizzed": "Kartu dikuis", "Mastered": "Dikuasai", "No results yet. Answer a few cards in quiz mode, then come back here.": "Belum ada hasil. Jawab beberapa kartu di mode kuis, lalu kembali ke sini.", "By question type": "Per jenis soal", "weakest first": "paling lemah dulu", "1 answer": "1 jawaban", "{0} answers": "{0} jawaban", "Simulation scores": "Skor simulasi", "last {0} tests": "{0} ujian terakhir", "Your scores show here after a test simulation.": "Skormu muncul di sini setelah simulasi ujian.", "Practice": "Latihan", "Weakest parts": "Bagian terlemah", "Data": "Data", "Report history": "Riwayat Rapor", "Path progress": "Progres Path", "Spoken": "Ucapan", "General": "Umum", "Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today": "1 orang belajar hari ini", "{0} people studied today": "{0} orang belajar hari ini",
@@ -3323,11 +3327,11 @@ const GP = [
   [6, 'S + 用 / 拿 + alat + V', 'S + 用 / 拿 + tool + V', 'memakai / dengan X untuk melakukan V (用筷子吃飯 = makan pakai sumpit)', 'do V with / using X (用筷子吃飯 = eat with chopsticks)',
     t => t.some((w, i) => w === '拿' && i > 0 && i + 2 < t.length && !gpVerb(t[i + 1]) && !GP_PRON.has(t[i + 1]) && !GP_NUM.test(t[i + 1]) && !/^(了|過|到|出|起|著|給|來|去|走|在|下|上|回|好|不|得|的|錢|東西|什麼|這|那|這個|那個|獎|手|主意|薪水|一下|出來|出去|回來|回去|過來|過去|起來|下來|新)$/.test(t[i + 1]) && t[i - 1] !== '把' && !t.slice(0, i).includes('把') && (gpVerb(t[i + 2]) || t[i + 2] === '把' || /^(當|開刀)$/.test(t[i + 2])) && !/^(給|來|去|到|出來|回來|回去|過來|過去|在|的|了|走|進|出|上|下|著|回|出去)$/.test(t[i + 2])) || t.some((w, i) => w === '用' && i > 0 && i + 2 < t.length && !/^(不|沒|沒有|不夠|有|夠|好|難|沒|很|會|不會)$/.test(t[i - 1]) && !/^(了|過|完|的|得|來|到|在|於|光|掉|起來|著|嗎|吧|呢|一|太|太多|這種|那種)$/.test(t[i + 1]) && !gpVerb(t[i + 1]) && t.slice(i + 2, i + 8).some((x, k) => !/^(跟|和|與|及|或|同)$/.test(x) && gpVerbL(x, i + 2 + k < t.length - 1)))],
   [6, 'S + 跟 + orang + V', 'S + 跟 + person + V', 'melakukan V bersama / kepada seseorang (跟朋友吃飯 = makan bersama teman)', 'do V with / to someone (跟朋友吃飯 = eat with a friend)',
-    t => t.some((w, i) => w === '跟' && i > 0 && i + 2 < t.length && !t.some(x => /^(一樣|不同|比|像|相同|差不多|有關|無關|有關係|沒關係|相比|相似|類似|雷同|之間)$/.test(x)) && !/^(著|上|不上|得上|了|過)$/.test(t[i + 1]) && !/^(都|之|也|一樣|很)$/.test(t[i + 2]) && !t.slice(i + 1).some(x => /^(時差|差別|距離|差異|區別|關係|差距|感情|交集|交情|配|相配|搭|搭配|相符|不搭|相反|相同|相似|有關)$/.test(x)) && !/^(拿|把|將)$/.test(t[i - 2] || '') && t.slice(i + 2, i + 6).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1)))],
-  [6, 'S + 向 + X + V', 0, 'V kepada / ke arah X (向老師道歉 = minta maaf kepada guru)', 'V to / towards X (向老師道歉 = apologise to the teacher)',
 </script>
 <script>__ldp(68)</script>
-<script type="text/plain" class="appSrc">    t => t.some((w, i) => w === '向' && i > 0 && i + 1 < t.length && /^(撲|衝|走|飛|跑|奔|流|轉|指|邁|駛|開|投|通|朝|射|推|拋|望|看|倒|迎|湧|滑|滾|游|爬|伸|移|跳|駛|划)$/.test(t[i - 1])) || t.some((w, i) => w === '向' && i > 0 && i + 2 < t.length && !/^(著|來)$/.test(t[i + 1]) && (GP_PRON.has(t[i + 1]) && !/^(的|嗎|了)$/.test(t[i + 2]) || t.slice(i + 2, i + 6).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1))))],
+<script type="text/plain" class="appSrc">    t => t.some((w, i) => w === '跟' && i > 0 && i + 2 < t.length && !t.some(x => /^(一樣|不同|比|像|相同|差不多|有關|無關|有關係|沒關係|相比|相似|類似|雷同|之間)$/.test(x)) && !/^(著|上|不上|得上|了|過)$/.test(t[i + 1]) && !/^(都|之|也|一樣|很)$/.test(t[i + 2]) && !t.slice(i + 1).some(x => /^(時差|差別|距離|差異|區別|關係|差距|感情|交集|交情|配|相配|搭|搭配|相符|不搭|相反|相同|相似|有關)$/.test(x)) && !/^(拿|把|將)$/.test(t[i - 2] || '') && t.slice(i + 2, i + 6).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1)))],
+  [6, 'S + 向 + X + V', 0, 'V kepada / ke arah X (向老師道歉 = minta maaf kepada guru)', 'V to / towards X (向老師道歉 = apologise to the teacher)',
+    t => t.some((w, i) => w === '向' && i > 0 && i + 1 < t.length && /^(撲|衝|走|飛|跑|奔|流|轉|指|邁|駛|開|投|通|朝|射|推|拋|望|看|倒|迎|湧|滑|滾|游|爬|伸|移|跳|駛|划)$/.test(t[i - 1])) || t.some((w, i) => w === '向' && i > 0 && i + 2 < t.length && !/^(著|來)$/.test(t[i + 1]) && (GP_PRON.has(t[i + 1]) && !/^(的|嗎|了)$/.test(t[i + 2]) || t.slice(i + 2, i + 6).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1))))],
   [6, 'S + 幫 + orang + V', 'S + 幫 + person + V', 'membantu seseorang V / melakukan V untuk dia (幫我拿一下 = tolong ambilkan)', 'help someone V / do V for them (幫我拿一下 = get it for me)',
     t => t.some((w, i) => /^(幫|替)$/.test(w) && i + 2 < t.length && !/^(忙|助|了|過|著|不|得|上|倒忙|不上|得上)$/.test(t[i + 1]) && !gpVerb(t[i + 1]) && t.slice(i + 2, i + 5).some((x, k) => gpVerbL(x, i + 2 + k < t.length - 1)))],
   [6, 'S + 為 + X + V', 0, 'melakukan V untuk / demi X (為大家服務 = melayani semua orang)', 'do V for X (為大家服務 = serve everyone)',
@@ -7154,7 +7158,7 @@ function backupData(){
     buddy: mascotMineV,                                  // your bear: Moxi or Misha
     read: READ_ON,                                       // the voice on or off (the bear's setting, the quiz's speaker)
     speed: SPEED,                                        // how fast it speaks in Path
-    chat: {n: msGet().n, k: msGet().k},                  // the name in the chat and its colour (the messages are in the sheet)
+    chat: (({n, k, on, hi, d, me, lk}) => ({n, k, on, hi, d, me, lk}))(msGet()),   // the chat: name, colour, pop-ups, which messages are yours, your likes (the messages are in the sheet; the developer's key stays on this phone)
     listenRate: xlRate,                                  // how fast the listening recordings run in practice
     practice: (() => { try{ const p = JSON.parse(localStorage.getItem(LS_PRAC) || '[]'); return Array.isArray(p) ? p : []; }catch(e){ return []; } })()   // the units picked for Review practice
   };
@@ -7273,7 +7277,8 @@ function importBackup(data){
       if(XL_RATES.includes(data.listenRate)){ xlRate = data.listenRate; try{ localStorage.setItem(LS_XLR, xlRate); }catch(e){} }
       if(TTS_SPEEDS[data.speed]){ SPEED = data.speed; try{ localStorage.setItem(LS_SPEED, SPEED); }catch(e){} }
       if(data.chat && typeof data.chat === 'object' && typeof data.chat.n === 'string'){
-        const o = msGet(), n = msName(data.chat.n).n.replace(/\s+/g, ' ').trim(); if(n){ o.n = n; o.k = Number.isInteger(data.chat.k) && data.chat.k >= 0 && data.chat.k < 16 ? data.chat.k : -1; o.nt = 0; msSave(); }
+        const o = msGet(), n = msName(data.chat.n).n.replace(/\s+/g, ' ').trim(); if(n){ o.n = n; o.k = Number.isInteger(data.chat.k) && data.chat.k >= 0 && data.chat.k < 16 ? data.chat.k : -1; o.nt = 0; }
+        msImport(data.chat); msSave();
       }
       if(Array.isArray(data.practice)){ try{ localStorage.setItem(LS_PRAC, JSON.stringify(data.practice.filter(k => typeof k === 'string' && k.length < 20).slice(0, 300))); }catch(e){} }
       if(typeof data.voice === 'string' || data.voice === null){
@@ -9234,6 +9239,13 @@ function msGet(){
   }
   return msMem;
 }
+// a backup's chat put back: only what has the right shape; yours and your likes on this phone stay
+function msImport(c){
+  const o = msGet(), ids = a => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && /^[a-z0-9]{20}$/.test(x)), add = (a, b) => [...new Set([...ids(b), ...a])].slice(-200);
+  if(typeof c.on === 'boolean') o.on = c.on; if(c.hi === true) o.hi = true;
+  if(typeof c.d === 'string' && /^[a-z0-9]{16}$/.test(c.d)) o.d = c.d;
+  o.me = add(o.me, c.me); o.lk = add(o.lk, c.lk);
+}
 function msSave(){ try{ localStorage.setItem(LS_MS, JSON.stringify(msGet())); }catch(e){} }
 const msOpenNow = () => fmOverlay.classList.contains('on') && fmBox.classList.contains('ms-dlg');
 const msShown = () => msOld.concat(msList);
@@ -9268,7 +9280,7 @@ async function msLoad(){
     msGot = true; msErr = false;
   }catch(e){ msErr = true; }
   msBusy = false; msPaint();
-  if(msOpenNow()) msDraw(); else msPopNew();
+  if(msOpenNow()){ msDraw(); if(msTo) msToDraw(); } else msPopNew();   // (the one being answered may be gone)
   document.querySelectorAll('.dk').forEach(x => dkRail(x.parentNode));
 }
 setInterval(msLoad, 5000); addEventListener('online', msLoad);
@@ -9324,7 +9336,7 @@ const msOf = (m, a) => m.id.length === 20 ? a.find(x => x !== m && x.id.length =
 const MS_ARR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg>';
 const msRe = (q, col) => q.x ? `<div class="ms-re">${MS_ARR}<span>${tx('Deleted message')}</span></div>` : `<div class="ms-re"${q.n ? ` style="--b:${msCol(q, col)}"` : ''}>${MS_ARR}<b>${msNm(q)}</b>${msStk(q.m) ? `<i>${lnMedal(msStk(q.m))}</i><span>${tx('Sticker')}</span>` : `<span>${esc(q.m)}</span>`}</div>`;   // the one answered: over the bubble, faint (in the bubble: only who speaks)
 function msToDraw(){   // over the field: who is being answered, ✕ to let go
-  const box = fmBox.querySelector('.ms-to'), a = msShown(), q = msTo && a.find(m => m.id === msTo); if(!box) return; if(!q) msTo = '';
+  const box = fmBox.querySelector('.ms-to'), a = msShown(), q = msTo && a.find(m => m.id === msTo && !m.x); if(!box) return; if(!q) msTo = '';
   box.hidden = !q; box.innerHTML = q ? `${msRe(q, msColors(a))}<button type="button" aria-label="${escAttr(tx('Cancel'))}">✕</button>` : '';
   if(q) box.firstChild.setAttribute('aria-label', tx('Replying to {0}', q.n || tx('No name')));
 }
@@ -9371,7 +9383,8 @@ function msOpen(){
 // your name (needed to write) and its colour
 function msYou(){   // the line over the field: the name in its colour; a tap opens the dialog
   const o = msGet(), you = fmBox.querySelector('.ms-you'); if(!you) return;
-  you.style.setProperty('--b', o.n ? msMine() : 'var(--sub)'); you.innerHTML = `${tx('Your name:')} <b${o.n ? '' : ' class="no"'}>${esc(o.n || tx('not set'))}${o.n && o.dk ? MS_DV : ''}</b>`;
+  you.onclick = o.n ? null : () => msNameOpen(); you.classList.toggle('go', !o.n);   // no name yet: a tap asks for it. With one, only the button at the top
+  you.style.setProperty('--b', o.n ? msMine() : 'var(--sub)'); you.innerHTML = `${tx('Name:')} <b${o.n ? '' : ' class="no"'}>${esc(o.n || tx('not set'))}${o.n && o.dk ? MS_DV : ''}</b>`;
 }
 const MS_REN = 6e5;
 function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. asked: for the name, straight to it
@@ -9380,7 +9393,7 @@ function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. ask
   const left = () => o.n && o.nt && o.nt <= Date.now() ? Math.max(0, Math.ceil((o.nt + MS_REN - Date.now()) / 1000)) : 0;   // seconds until the name can change again (the colour always can)
   if(!ov){
     ov = document.createElement('div'); ov.id = 'msNameOv'; ov.className = 'confirm-overlay'; document.body.appendChild(ov);
-    ov._close = () => { clearInterval(ov._t); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); if(ov.contains(document.activeElement)) document.activeElement.blur(); msFit(); };
+    ov._close = () => { clearInterval(ov._t); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); if(ov.contains(document.activeElement)) document.activeElement.blur(); };
     ov.addEventListener('click', e => { if(e.target === ov || e.target.closest('.x-btn, .ms-no')) ov._close(); });
     window.addEventListener('keydown', e => { if(e.key === 'Escape' && ov.classList.contains('on')){ e.stopImmediatePropagation(); ov._close(); } }, true);   // (the chat under it stays)
   }
@@ -9401,8 +9414,8 @@ function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. ask
     const first = !o.n; if(!first && n !== o.n) o.nt = Date.now(); o.n = n; if(n || k !== k0) o.k = k; o.on = !off; msSave(); ov._close(); msYou(); msDraw(); msPaint(); if(first && n && asked && matchMedia('(hover: hover) and (pointer: fine)').matches && fmBox.querySelector('.ms-tray').hidden) document.getElementById('msTxt').focus();   // back to what was being written: sent with another tap
   };
   name.onkeydown = e => { if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); ok.onclick(); } };
-  const dv = ov.querySelector('.ms-dev'), dvT = () => { dv.innerHTML = MS_LOCK + (o.dk ? tx('Leave dev mode') : tx('Join as dev')); };
-  dv.onclick = () => { if(o.dk){ o.dk = ''; msSave(); dvT(); msYou(); msDraw(true); } else { if(ov.contains(document.activeElement)) document.activeElement.blur(); msDevOpen(() => { dvT(); msYou(); if(msOpenNow()) msDraw(true); }); } }; dvT();
+  const dv = ov.querySelector('.ms-dev'), dvT = () => { dv.innerHTML = MS_LOCK + (o.dk ? tx('Leave developer mode') : tx('Join as developer')); };
+  dv.onclick = () => { if(o.dk) askConfirm(tx('Leave developer mode?'), tx('To delete messages again, you’ll need your ID and password.'), tx('Leave'), true).then(yes => { if(!yes) return; o.dk = ''; msSave(); dvT(); msYou(); msDraw(true); }); else { if(ov.contains(document.activeElement)) document.activeElement.blur(); msDevOpen(() => { dvT(); msYou(); if(msOpenNow()) msDraw(true); }); } }; dvT();
   const sub = ov.querySelector('.fm-sub'), tick = () => {
     const n = left(); name.readOnly = n > 0; sub.innerHTML = n ? tx('You can change your name again in {0}', `<b>${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}</b>`) : tx('You can change your name every 10 minutes.');
     if(!n) clearInterval(ov._t);
@@ -9450,12 +9463,12 @@ function msDevOpen(done){   // the ID and the password go to the script only: ne
   let ov = document.getElementById('msDevOv');
   if(!ov){
     ov = document.createElement('div'); ov.id = 'msDevOv'; ov.className = 'confirm-overlay'; document.body.appendChild(ov);
-    ov._close = () => { if(ov.contains(document.activeElement)) document.activeElement.blur(); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); ov.querySelectorAll('input').forEach(i => { i.value = ''; }); msFit(); };
+    ov._close = () => { if(ov.contains(document.activeElement)) document.activeElement.blur(); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); ov.querySelectorAll('input').forEach(i => { i.value = ''; }); };
     ov.addEventListener('click', e => { if(e.target === ov || e.target.closest('.x-btn, .ms-no')) ov._close(); });
     window.addEventListener('keydown', e => { if(e.key === 'Escape' && ov.classList.contains('on')){ e.stopImmediatePropagation(); ov._close(); } }, true);
   }
   ov.innerHTML = `<form class="confirm-card ms-ncard" role="dialog" aria-modal="true" aria-labelledby="msDevT"><span class="x-close"><button type="button" class="x-btn" aria-label="${escAttr(tx('Close'))}">✕</button></span>
-    <div class="fm-title" id="msDevT">${tx('Join as dev')}</div>
+    <div class="fm-title" id="msDevT">${tx('Join as developer')}</div>
     <div class="fm-field"><label for="msDevU">ID</label><input id="msDevU" type="text" maxlength="60" autocomplete="username" autocapitalize="off" spellcheck="false" enterkeyhint="next"></div>
     <div class="fm-field"><label for="msDevP">${tx('Password')}</label><input id="msDevP" type="password" maxlength="100" autocomplete="current-password" enterkeyhint="go"></div>
     <div class="ms-err" role="alert"></div>
@@ -9468,7 +9481,7 @@ function msDevOpen(done){   // the ID and the password go to the script only: ne
     let r = null; try{ r = await msAsk({a: 'dev', u: u.value.trim(), p: pw.value}); }catch(x){}
     ok.disabled = false; ok.textContent = tx('Join');
     if(r && r.ok && /^[a-f0-9]{64}$/.test(r.k)){ msGet().dk = r.k; msSave(); if(ov.classList.contains('on') && ov.contains(ok)) ov._close(); done(); return; }
-    er.textContent = noEnd(tx(!r ? 'No connection. Try again.' : r.err === 'pass' ? 'Wrong ID or password.' : r.err === 'wait' ? 'Too many tries. Wait 10 minutes.' : 'Dev mode isn’t set up yet.'));
+    er.textContent = noEnd(tx(!r ? 'No connection. Try again.' : r.err === 'pass' ? 'Wrong ID or password.' : r.err === 'wait' ? 'Too many tries. Wait 10 minutes.' : 'Developer mode isn’t set up yet.'));
   };
   ov.setAttribute('aria-hidden', 'false'); void ov.offsetWidth; ov.classList.add('on');
 }
@@ -9499,7 +9512,7 @@ function msDraw(keep){
     if(!i || d !== msDay(all[i - 1].t)) html += `<div class="ms-day">${d}</div>`;
     html += `<div class="ms-m${mine ? ' me' : ''}${up ? ' same' : ''}${m === msWait ? ' wait' : ''}" data-id="${escAttr(m.id)}">`
       + (q ? msRe(q, col) : '') + (mine || m.x ? `<${o.dk && !m.x ? 'button type="button"' : 'div'} class="${kl}">${up || !m.n ? '' : `<b style="--b:${msCol(m, col)}">${msNm(m)}</b>`}${text}</${o.dk && !m.x ? 'button' : 'div'}>` : `<button type="button" class="${kl}">${up ? '' : `<b${m.n ? ` style="--b:${msCol(m, col)}"` : ''}>${msNm(m)}</b>`}${text}</button>`)
-      + (m.l && !m.x ? `<div class="ms-lk${o.lk.includes(m.id) ? ' on' : ''}" aria-label="${escAttr(tx('Likes: {0}', m.l))}"><i>♥\uFE0E</i> ${m.l}</div>` : '')
+      + (m.l && !m.x ? `<div class="ms-lk${o.lk.includes(m.id) ? ' on' : ''}" aria-label="${escAttr(tx('Likes: {0}', m.l))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5.500 16.200 2.500 12.700 2.500 8.900 2.500 6 4.700 3.800 7.500 3.800c1.800 0 3.500.900 4.500 2.400 1-1.500 2.700-2.400 4.500-2.400 2.800 0 5 2.200 5 5.100 0 3.800-3 7.300-9.500 12.100z"/></svg>${m.l}</div>` : '')
       + (m.id === msRep && m !== msWait && (!mine || o.dk) ? `<div class="ms-act">${[mine ? '' : `<button type="button">${tx('Reply')}</button>`, mine ? '' : `<button type="button" class="ms-like">${o.lk.includes(m.id) ? tx('Unlike') : tx('Like')}</button>`, o.dk ? `<button type="button" class="ms-del">${msSure === m.id ? tx('Sure? Delete') : tx('Delete')}</button>` : ''].filter(Boolean).join('<span>·</span>')}</div>` : '') + '</div>';
   });
   box.innerHTML = html || `<div class="ms-none">${msErr ? tx('The messages couldn’t be loaded. Check your connection.') : msGot ? tx('No messages yet. Write the first one!') : tx('Loading…')}</div>`;
@@ -9536,14 +9549,6 @@ async function msSend(stk){   // stk: a sticker, not what is in the field
   if(!ok && to && !msTo){ msTo = to; msToDraw(); }
   now.oninput(); msDraw(); msCoolDraw(); if(!ok) err(r && r.err);
 }
-// the phone's keyboard: the chat stays in the room left over it
-function msFit(){
-  const v = window.visualViewport, kb = v && msOpenNow() && innerHeight - v.height > 120 && v.scale < 1.05;
-  const list = fmBox.querySelector('.ms-list'), end = list && list.scrollHeight - list.scrollTop - list.clientHeight < 60;
-  [fmOverlay, document.getElementById('msNameOv'), document.getElementById('msDevOv')].forEach(x => { if(!x) return; const st = x.style; st.top = kb ? v.offsetTop + 'px' : ''; st.bottom = kb ? 'auto' : ''; st.height = kb ? v.height + 'px' : ''; st.padding = kb ? '10px 20px' : ''; });
-  if(end) list.scrollTop = list.scrollHeight;
-}
-if(window.visualViewport) ['resize', 'scroll'].forEach(t => visualViewport.addEventListener(t, msFit));
 msPaint();
 function stPaint(){   // the days in a row (lessons, reviews or quizzes), over Path
   const s = lnLoad(), b = document.getElementById('stN'); if(!b) return;   // (Path not drawn yet)
@@ -9850,13 +9855,13 @@ const LN_ALSO_READ = {'場': 'chang2', '熟': 'shu2', '和': 'han4'};
 // the card's word in a sentence, but in another sense (a place name, an idiom, another word round it): not that card's sentence
 const LN_SENSE_NOT = {'謝': ['花都謝了'], '結': ['結交'], '兇': ['下得很兇'], '排': ['雞排'], '投': ['北投'], '鐵': ['高鐵'], '土': ['有點土', '土雞'],
   '玉': ['玉山'], '腦': ['虎頭虎腦'], '生': ['服務生', '肉還是生的'], '寸': ['一寸光陰'], '刻': ['刻了', '時時刻刻'], '堂': ['堂哥', '堂弟', '堂姊', '堂妹'], '數': ['少數', '比數'],
-  '白': ['空白'], '黃': ['蛋黃'], '綠': ['綠島'], '厚': ['臉皮'], '認': ['乾哥哥'], '助': ['助跑'], '活': ['很活'], '配': ['新配'], '指': ['指教'],
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">  '白': ['空白'], '黃': ['蛋黃'], '綠': ['綠島'], '厚': ['臉皮'], '認': ['乾哥哥'], '助': ['助跑'], '活': ['很活'], '配': ['新配'], '指': ['指教'],
   '知': ['知名'], '挺': ['挺直'], '開放': ['分開放'], '十分': [/[0-9一二三四五六七八九百點]十分/], '出租': ['出租車'], '實在': ['很實在'],
     // B1
   '個人': [/[一二三四五六七八九十兩幾每這那]個人/], '情': ['一見鍾情', '留情'], '冷淡': ['生意'], '佈置': ['功課'], '燒': ['燒餅'], '酒吧': [/喝.*酒吧/],
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  '面': ['面試'], '按': ['按順序'], '記者': ['記者會'], '生產': ['要生產了'], '皮': ['很皮'], '過去': [/過去了|先過去/],
+  '面': ['面試'], '按': ['按順序'], '記者': ['記者會'], '生產': ['要生產了'], '皮': ['很皮'], '過去': [/過去了|先過去/],
   '架': ['衣架'], '項': ['項鍊'], '首': ['首次'], '形容': ['形容詞'], '存在': [/把.*存在/], '使得': ['使得嗎'], '管': ['水管'],
   '儘管': ['儘管放心'], '至於': ['至於這麼'], '對了': [/[答猜做說選弄]對了/], '沒什麼': [/沒什麼(?![，。！!,])/],
   // B2
