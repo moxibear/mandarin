@@ -611,9 +611,9 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ms-you .no{ font-weight:400; font-style:italic; } .ms-you b{ min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--b); }
   /* your name and its colour: a dialog over the chat */
   #msNameOv{ z-index:80; }
-  .ms-ncard .fm-field{ text-align:left; } .ms-ncard .fm-field + .fm-field{ margin-top:16px; } .ms-ncard .fm-field:nth-last-child(2){ margin-bottom:0; } .ms-ncard label{ margin-bottom:6px; } .ms-ncard input[readonly]{ color:var(--sub); } .ms-ncard .fm-sub b{ color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; }
-  .ms-cols{ display:flex; justify-content:space-between; margin:0 -3px; } .ms-cols button{ display:grid; place-items:center; width:32px; height:36px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-cols i{ width:26px; height:26px; border-radius:50%; background:var(--b); } .ms-cols [aria-checked="true"] i{ box-shadow:0 0 0 2px var(--card-bg), 0 0 0 4px var(--text); }   /* flush with the field at both ends */
-  @media (max-width:350px){ .ms-cols button{ width:28px; } .ms-cols i{ width:22px; height:22px; } }
+  .ms-ncard .fm-field{ text-align:left; } .ms-ncard .fm-field + .fm-field{ margin-top:16px; } .ms-ncard .fm-field:nth-last-child(2){ margin-bottom:0; } .ms-ncard label{ margin-bottom:6px; } .ms-ncard .fm-sub b{ color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; }
+  .ms-nf{ position:relative; } .ms-ncard .ms-nf input{ padding-right:84px; color:var(--b); font-weight:600; } .ms-nf input::placeholder{ color:var(--b); opacity:.55; font-weight:400; }
+  .ms-re-c{ position:absolute; top:0; bottom:0; right:0; display:flex; align-items:center; gap:12px; padding:0 13px 0 8px; border:0; background:none; color:var(--sub); cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-re-c i{ width:22px; height:22px; border-radius:50%; background:var(--b); } .ms-re-c svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
   .ms-ncard .st-seg button{ flex:1; min-height:38px; font-size:.88rem; }
   .ms-row{ position:relative; }
   .ms-row input{ display:block; box-sizing:border-box; width:100%; height:50px; padding:0 92px 0 19px; text-overflow:ellipsis; border:1px solid transparent; border-radius:25px; outline:none; background:var(--border); color:var(--text); font-family:inherit; font-size:16px; }
@@ -1838,7 +1838,7 @@ const LS_LANG = 'tocfl-lang-v1';
 let LANG = 'en';
 try{ if(localStorage.getItem(LS_LANG) === 'id') LANG = 'id'; }catch(e){}
 MEAN_ID.forEach((m, i) => { D[i].mi = m; });
-const ID_TEXT = {"You can write again in {0}": "Bisa kirim lagi dalam {0}", "Sticker": "Stiker", "Reply": "Balas", "Replying to {0}": "Membalas {0}", "Name": "Nama", "Message pop-ups": "Pop-up pesan", "Personalize": "Personalisasi", "You can change your name every 10 minutes.": "Ganti nama bisa tiap 10 menit.", "You can change your name again in {0}": "Bisa ganti nama lagi dalam {0}", "not set": "belum diisi", "Stickers": "Stiker", "{0}, locked": "{0}, terkunci", "Messages": "Pesan", "Messages, {0} new": "Pesan, {0} baru", "No name": "Tanpa nama", "Message": "Pesan", "Send": "Kirim", "Cheer the others on…": "Tulis penyemangat…", "The messages couldn’t be loaded. Check your connection.": "Pesannya tidak bisa dimuat. Cek internetmu.", "No messages yet. Write the first one!": "Belum ada pesan. Tulis yang pertama!", "Loading…": "Memuat…", "Too many messages today. Try again tomorrow.": "Pesan hari ini sudah terlalu banyak. Coba lagi besok.", "You just sent that one.": "Pesan ini barusan kamu kirim.", "Too fast. Wait a minute.": "Terlalu cepat. Tunggu 1 menit ya.", "Let the others have a turn first.": "Kasih giliran yang lain dulu ya.", "That looks like spam.": "Ini kelihatan seperti spam.", "That’s enough for today. More tomorrow!": "Hari ini sudah cukup. Lanjut besok ya!", "Not sent. Check your connection and try again.": "Belum terkirim. Cek internetmu, lalu coba lagi.", "Your name:": "Namamu:", "Colour": "Warna", "Today": "Hari ini", "Yesterday": "Kemarin", "{0} vocabulary": "Kosakata {0}", "{0} of {1} words": "{0} dari {1} kata", "Open all units": "Buka semua unit", "Close all units": "Tutup semua unit", "An estimate on the TOCFL scale, up to B2.": "Perkiraan pada skala TOCFL, sampai B2.", "{0} more points to {1}": "{0} poin lagi ke {1}", "The highest level here": "Level tertinggi di sini", "Below {0}": "Di bawah {0}", "1 group": "1 grup", "{0} groups": "{0} grup", "Medals": "Medali", "Your highest score in the listening simulation decides them.": "Ditentukan dari skor tertinggi simulasi mendengar.", "Your highest score in the reading simulation decides them.": "Ditentukan dari skor tertinggi simulasi membaca.", "score {0}+": "skor {0}+", "{0} medal": "Medali {0}", "Got it again!": "Dapat lagi!", "Your first time at level {0}.": "Pertama kali kamu mencapai level {0}.", "Your best is still {0}.": "Terbaikmu masih {0}.", "You are at level {0} again.": "Kamu mencapai level {0} lagi.", "Quiz, last 7 days": "Kuis, 7 hari terakhir", "Wrong": "Salah", "Tap Share": "Ketuk Bagikan", "Not there? Tap ••• first.": "Tidak kelihatan? Ketuk ••• dulu.", "Choose “Add to Home Screen”": "Pilih “Tambah ke Layar Utama”", "Scroll down if you don’t see it.": "Geser ke bawah kalau belum terlihat.", "Tap “Add”": "Ketuk “Tambah”", "Moxi gets its own icon and opens full screen, like any other app.": "Moxi jadi ikon di layar utama dan terbuka layar penuh, seperti aplikasi biasa.", "Your progress here does not move along. Export a backup in Settings first, then import it in the app.": "Progres di sini tidak ikut pindah. Ekspor cadangan dulu di Atur, lalu impor di aplikasinya.", "Day streak": "Hari beruntun", "Words learned": "Kata dipelajari", "Right answers": "Jawaban benar", "Last 7 days": "7 hari terakhir", "Earlier": "Sebelumnya", "Progress": "Progres", "{0} of {1} lessons": "{0} dari {1} pelajaran", "{0} quizzed": "{0} dikuis", "{0} mastered": "{0} dikuasai", "No quiz yet": "Belum ada kuis", "No simulation yet": "Belum ada simulasi", "See all {0}": "Lihat {0} kata", "Lessons finished": "Pelajaran selesai", "Lessons, last 7 days": "Pelajaran, 7 hari terakhir", "By level": "Per level", "Not started": "Belum mulai", "{0} stars": "{0} bintang", "{0} lessons": "{0} pelajaran", "How well you remember": "Ingatan kata", "New": "Baru", "Getting there": "Mulai ingat", "Strong": "Kuat", "The words of your lessons show here.": "Kata dari pelajaranmu muncul di sini.", "Cards quizzed": "Kartu dikuis", "Mastered": "Dikuasai", "No results yet. Answer a few cards in quiz mode, then come back here.": "Belum ada hasil. Jawab beberapa kartu di mode kuis, lalu kembali ke sini.", "By question type": "Per jenis soal", "weakest first": "paling lemah dulu", "1 answer": "1 jawaban", "{0} answers": "{0} jawaban", "Simulation scores": "Skor simulasi", "last {0} tests": "{0} ujian terakhir", "Your scores show here after a test simulation.": "Skormu muncul di sini setelah simulasi ujian.", "Practice": "Latihan", "Weakest parts": "Bagian terlemah", "Data": "Data", "Report history": "Riwayat Rapor", "Path progress": "Progres Path", "Spoken": "Ucapan", "General": "Umum", "Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
+const ID_TEXT = {"Send a message here": "Kirim pesan di sini", "You can write again in {0}": "Bisa kirim lagi dalam {0}", "Sticker": "Stiker", "Reply": "Balas", "Replying to {0}": "Membalas {0}", "Name": "Nama", "New message pop-ups": "Pop-up pesan baru", "Change colour": "Ganti warna", "Personalize": "Personalisasi", "You can change your name every 10 minutes.": "Ganti nama bisa tiap 10 menit.", "You can change your name again in {0}": "Bisa ganti nama lagi dalam {0}", "not set": "belum diisi", "Stickers": "Stiker", "{0}, locked": "{0}, terkunci", "Messages": "Pesan", "Messages, {0} new": "Pesan, {0} baru", "No name": "Tanpa nama", "Message": "Pesan", "Send": "Kirim", "Cheer the others on…": "Tulis penyemangat…", "The messages couldn’t be loaded. Check your connection.": "Pesannya tidak bisa dimuat. Cek internetmu.", "No messages yet. Write the first one!": "Belum ada pesan. Tulis yang pertama!", "Loading…": "Memuat…", "Too many messages today. Try again tomorrow.": "Pesan hari ini sudah terlalu banyak. Coba lagi besok.", "You just sent that one.": "Pesan ini barusan kamu kirim.", "Too fast. Wait a minute.": "Terlalu cepat. Tunggu 1 menit ya.", "Let the others have a turn first.": "Kasih giliran yang lain dulu ya.", "That looks like spam.": "Ini kelihatan seperti spam.", "That’s enough for today. More tomorrow!": "Hari ini sudah cukup. Lanjut besok ya!", "Not sent. Check your connection and try again.": "Belum terkirim. Cek internetmu, lalu coba lagi.", "Your name:": "Namamu:", "Today": "Hari ini", "Yesterday": "Kemarin", "{0} vocabulary": "Kosakata {0}", "{0} of {1} words": "{0} dari {1} kata", "Open all units": "Buka semua unit", "Close all units": "Tutup semua unit", "An estimate on the TOCFL scale, up to B2.": "Perkiraan pada skala TOCFL, sampai B2.", "{0} more points to {1}": "{0} poin lagi ke {1}", "The highest level here": "Level tertinggi di sini", "Below {0}": "Di bawah {0}", "1 group": "1 grup", "{0} groups": "{0} grup", "Medals": "Medali", "Your highest score in the listening simulation decides them.": "Ditentukan dari skor tertinggi simulasi mendengar.", "Your highest score in the reading simulation decides them.": "Ditentukan dari skor tertinggi simulasi membaca.", "score {0}+": "skor {0}+", "{0} medal": "Medali {0}", "Got it again!": "Dapat lagi!", "Your first time at level {0}.": "Pertama kali kamu mencapai level {0}.", "Your best is still {0}.": "Terbaikmu masih {0}.", "You are at level {0} again.": "Kamu mencapai level {0} lagi.", "Quiz, last 7 days": "Kuis, 7 hari terakhir", "Wrong": "Salah", "Tap Share": "Ketuk Bagikan", "Not there? Tap ••• first.": "Tidak kelihatan? Ketuk ••• dulu.", "Choose “Add to Home Screen”": "Pilih “Tambah ke Layar Utama”", "Scroll down if you don’t see it.": "Geser ke bawah kalau belum terlihat.", "Tap “Add”": "Ketuk “Tambah”", "Moxi gets its own icon and opens full screen, like any other app.": "Moxi jadi ikon di layar utama dan terbuka layar penuh, seperti aplikasi biasa.", "Your progress here does not move along. Export a backup in Settings first, then import it in the app.": "Progres di sini tidak ikut pindah. Ekspor cadangan dulu di Atur, lalu impor di aplikasinya.", "Day streak": "Hari beruntun", "Words learned": "Kata dipelajari", "Right answers": "Jawaban benar", "Last 7 days": "7 hari terakhir", "Earlier": "Sebelumnya", "Progress": "Progres", "{0} of {1} lessons": "{0} dari {1} pelajaran", "{0} quizzed": "{0} dikuis", "{0} mastered": "{0} dikuasai", "No quiz yet": "Belum ada kuis", "No simulation yet": "Belum ada simulasi", "See all {0}": "Lihat {0} kata", "Lessons finished": "Pelajaran selesai", "Lessons, last 7 days": "Pelajaran, 7 hari terakhir", "By level": "Per level", "Not started": "Belum mulai", "{0} stars": "{0} bintang", "{0} lessons": "{0} pelajaran", "How well you remember": "Ingatan kata", "New": "Baru", "Getting there": "Mulai ingat", "Strong": "Kuat", "The words of your lessons show here.": "Kata dari pelajaranmu muncul di sini.", "Cards quizzed": "Kartu dikuis", "Mastered": "Dikuasai", "No results yet. Answer a few cards in quiz mode, then come back here.": "Belum ada hasil. Jawab beberapa kartu di mode kuis, lalu kembali ke sini.", "By question type": "Per jenis soal", "weakest first": "paling lemah dulu", "1 answer": "1 jawaban", "{0} answers": "{0} jawaban", "Simulation scores": "Skor simulasi", "last {0} tests": "{0} ujian terakhir", "Your scores show here after a test simulation.": "Skormu muncul di sini setelah simulasi ujian.", "Practice": "Latihan", "Weakest parts": "Bagian terlemah", "Data": "Data", "Report history": "Riwayat Rapor", "Path progress": "Progres Path", "Spoken": "Ucapan", "General": "Umum", "Retry": "Ulangi", "Highest score": "Skor tertinggi", "Last score": "Skor terakhir", "1 day in a row": "1 hari beruntun", "{0} days in a row": "{0} hari beruntun", "No days in a row yet": "Belum ada hari beruntun", "{0} of {1} stars collected": "{0} dari {1} bintang terkumpul", "1 more lesson for today’s goal": "1 pelajaran lagi untuk target hari ini", "{0} more lessons for today’s goal": "{0} pelajaran lagi untuk target hari ini", "1 card shown": "1 kartu ditampilkan", "{0} cards shown": "{0} kartu ditampilkan", "Found a bug?": "Nemu bug?", "Question {0}/{1}": "Soal {0}/{1}", "Practice Volume {0}": "Latihan Volume {0}", "{0} left": "{0} belum", "{0} wrong": "{0} salah", "{0} right": "{0} benar", "Volume {0}": "Volume {0}", "{0} right · {1}/{2}": "{0} benar · {1}/{2}", "Counting…": "Masih menghitung…", 
   "Speed": "Kecepatan", "From the start": "Dari awal",
   "Back {0} seconds": "Mundur {0} detik", "Forward {0} seconds": "Maju {0} detik",
   "1 person studied today": "1 orang belajar hari ini", "{0} people studied today": "{0} orang belajar hari ini",
@@ -7232,7 +7232,7 @@ function importBackup(data){
       if(XL_RATES.includes(data.listenRate)){ xlRate = data.listenRate; try{ localStorage.setItem(LS_XLR, xlRate); }catch(e){} }
       if(TTS_SPEEDS[data.speed]){ SPEED = data.speed; try{ localStorage.setItem(LS_SPEED, SPEED); }catch(e){} }
       if(data.chat && typeof data.chat === 'object' && typeof data.chat.n === 'string'){
-        const o = msGet(), n = msName(data.chat.n).n.replace(/\s+/g, ' ').trim(); if(n){ o.n = n; o.k = Number.isInteger(data.chat.k) && data.chat.k >= 0 && data.chat.k < 8 ? data.chat.k : -1; o.nt = 0; msSave(); }
+        const o = msGet(), n = msName(data.chat.n).n.replace(/\s+/g, ' ').trim(); if(n){ o.n = n; o.k = Number.isInteger(data.chat.k) && data.chat.k >= 0 && data.chat.k < 16 ? data.chat.k : -1; o.nt = 0; msSave(); }
       }
       if(Array.isArray(data.practice)){ try{ localStorage.setItem(LS_PRAC, JSON.stringify(data.practice.filter(k => typeof k === 'string' && k.length < 20).slice(0, 300))); }catch(e){} }
       if(typeof data.voice === 'string' || data.voice === null){
@@ -9174,7 +9174,7 @@ function msGet(){
     if(!o || typeof o !== 'object' || Array.isArray(o)) o = {};
     const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string').slice(-200) : [], num = v => Number.isFinite(v) && v > 0 && v < Date.now() + 864e5 ? v : 0;
     msMem = {d: typeof o.d === 'string' && /^[a-z0-9]{16}$/.test(o.d) ? o.d : Array.from({length: 16}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join(''),
-      n: typeof o.n === 'string' ? o.n.slice(0, MS_NAME) : '', k: Number.isInteger(o.k) && o.k >= 0 && o.k < 8 ? o.k : -1, nt: num(o.nt), seen: num(o.seen), pop: num(o.pop), me: ids(o.me), on: o.on === true, at: Array.isArray(o.at) ? o.at.filter(v => num(v)).slice(-5) : []};
+      n: typeof o.n === 'string' ? o.n.slice(0, MS_NAME) : '', k: Number.isInteger(o.k) && o.k >= 0 && o.k < 16 ? o.k : -1, nt: num(o.nt), seen: num(o.seen), pop: num(o.pop), me: ids(o.me), on: o.on === true, hi: o.hi === true, at: Array.isArray(o.at) ? o.at.filter(v => num(v)).slice(-5) : []};
   }
   return msMem;
 }
@@ -9191,9 +9191,10 @@ async function msAsk(body){   // no answer: it throws
     return await r.json();
   }finally{ clearTimeout(t); }
 }
-// the colour picked for a name goes with it as an invisible mark at its end (U+FE03…FE0A): the sheet needs no column more
-const msMark = (n, k) => n && k >= 0 ? n + String.fromCharCode(0xFE03 + k) : n;
-const msName = n => { const c = n.charCodeAt(n.length - 1) - 0xFE03, k = c >= 0 && c < 8 ? c : -1; return {n: n.replace(/[\uFE00-\uFE0F]+$/, '').slice(0, MS_NAME), k}; };
+// the colour of a name goes with it as one invisible mark at its end: the sheet needs no column more. (U+FE0E and FE0F are left out: they belong to emoji)
+const MS_MK = '\uFE03\uFE04\uFE05\uFE06\uFE07\uFE08\uFE09\uFE0A\uFE0B\uFE0C\uFE0D\uFE00\uFE01\uFE02\u180B\u180C', msBare = n => n.replace(/[\uFE00-\uFE0F\u180B\u180C]+$/, '');
+const msMark = (n, k) => n && k >= 0 ? n + MS_MK[k] : n;
+const msName = n => ({n: msBare(n).slice(0, MS_NAME), k: n ? MS_MK.indexOf(n[n.length - 1]) : -1});
 const msClean = a => (Array.isArray(a) ? a : []).filter(m => m && typeof m.id === 'string' && typeof m.m === 'string' && m.m && m.t > 1.6e12 && m.t < Date.now() + 864e5)   // (a time that cannot be: left out)
   .map(m => ({id: m.id, m: m.m.slice(0, MS_MAX), ...msName(typeof m.n === 'string' ? m.n : ''), ...(m.k >= 0 ? {k: m.k} : {}), t: m.t, own: m.own})).sort((a, b) => a.t - b.t).slice(-60);
 // asked while the chat (every 10 s) or the cards (every 30 s) are on the screen
@@ -9227,6 +9228,11 @@ function msPopNew(){
   msQ = a.slice(-1); if(!msPopEl.classList.contains('on')) msPopNext();
 }
 const msPopEl = document.createElement('button'); msPopEl.type = 'button'; msPopEl.id = 'msPop'; document.body.appendChild(msPopEl);
+function msPopPlace(){   // under the icon, its point on it
+  const k = msBtn.querySelector('svg').getBoundingClientRect(), x = k.left + k.width / 2, left = Math.max(12, Math.min(k.left - 16, innerWidth - 12 - msPopEl.offsetWidth));
+  msPopEl.style.left = left + 'px'; msPopEl.style.top = k.bottom + 13 + 'px'; msPopEl.style.setProperty('--ax', x - left + 'px');
+  sayHide(); msPopEl.classList.add('on');
+}
 function msPopNext(){
   clearTimeout(msPopT); msPopEl.classList.remove('on'); msPopId = '';
   const m = msQ.shift(); if(!m) return;
@@ -9234,14 +9240,18 @@ function msPopNext(){
     if(!msBtn.offsetWidth || document.querySelector('.confirm-overlay.on') || peekOn || msBusyKeys()){ msQ = []; return; }
     msPopEl.innerHTML = `<b style="--b:${msCol(m, msColors(msShown()))}">${esc(m.n || tx('No name'))}</b>` + msIn(m);   // set out as in the chat
     msPopId = m.id;
-    const k = msBtn.querySelector('svg').getBoundingClientRect(), x = k.left + k.width / 2, left = Math.max(12, Math.min(k.left - 16, innerWidth - 12 - msPopEl.offsetWidth));
-    msPopEl.style.left = left + 'px'; msPopEl.style.top = k.bottom + 13 + 'px'; msPopEl.style.setProperty('--ax', x - left + 'px');
-    sayHide(); msPopEl.classList.add('on'); msPopT = setTimeout(msPopNext, 5000);
+    msPopPlace(); msPopT = setTimeout(msPopNext, 5000);
   }, 220);
 }
 function msPopHide(){ clearTimeout(msPopT); msQ = []; msPopEl.classList.remove('on'); }
 document.addEventListener('scroll', e => { if(e.target === document && msPopEl.classList.contains('on')) msPopHide(); }, {capture: true, passive: true});
 document.addEventListener('click', e => { if((msPopEl.classList.contains('on') || msQ.length) && !msPopEl.contains(e.target)) msPopHide(); }, true);
+// each time the app opens, until the chat has been opened once: the icon is something to tap. A real message comes first
+let msHintN = 0; const msHintT = setInterval(() => {
+  if(++msHintN > 40 || msPopId || msGet().hi || !MS_URL){ clearInterval(msHintT); return; }
+  if(msHintN < 3 || msQ.length || msBusyKeys() || pgNow || modeNow() !== 'c' || G || document.hidden || document.querySelector('.confirm-overlay.on') || peekOn || !msBtn.offsetWidth || document.documentElement.classList.contains('ld-on')) return;
+  clearInterval(msHintT); msPopEl.textContent = tx('Send a message here'); msPopPlace(); msPopT = setTimeout(msPopNext, 4000);
+}, 700);
 msPopEl.onclick = () => msOpen(); msBtn.onclick = () => msOpen();
 // the chat
 // a sticker: a medal you reached in the reading or the listening simulation, sent as a message of its own ('🏅 B1' and an invisible mark: no change to the script)
@@ -9273,7 +9283,7 @@ function msDay(t){
   return ago <= 0 ? tx('Today') : ago === 1 ? tx('Yesterday') : d.toLocaleDateString(LANG === 'id' ? 'id-ID' : 'en-GB', {day: 'numeric', month: 'short'});
 }
 function msOpen(){
-  msPopHide(); msRep = msTo = '';
+  msPopHide(); msRep = msTo = ''; if(!msGet().hi){ msGet().hi = true; msSave(); }
   openForm(`<div class="fm-title">${tx('Messages')}</div><button type="button" class="ms-top" aria-label="${escAttr(tx('Settings'))}" title="${escAttr(tx('Settings'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18.600 7H20M4 17h1.400M11 17h9"/><circle cx="15.800" cy="7" r="2.800"/><circle cx="8.200" cy="17" r="2.800"/></svg></button><div class="ms-list"><div class="ms-in"></div></div>
     <form class="ms-foot" autocomplete="off"><div class="ms-you"></div><div class="ms-cool" hidden></div><div class="ms-err" role="alert"></div><div class="ms-tray" hidden></div><div class="ms-to" hidden></div>
     <div class="ms-row"><input id="msTxt" type="text" maxlength="${MS_MAX}" enterkeyhint="send" autocomplete="off" placeholder="${escAttr(tx('Cheer the others on…'))}" aria-label="${escAttr(tx('Message'))}"><button type="button" class="ms-sk" aria-expanded="false" aria-label="${escAttr(tx('Stickers'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.5V8a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h4.500zM20 12.500h-3.500a4 4 0 0 0-4 4V20"/><path d="M9 9.500v.2M15 9.500v.2M8.700 13.200c.6.9 1.400 1.400 2.300 1.500"/></svg></button><button type="submit" aria-label="${escAttr(tx('Send'))}" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.3"/><ellipse cx="4.7" cy="11.3" rx="2" ry="2.6" transform="rotate(-24 4.7 11.3)"/><ellipse cx="9.2" cy="7" rx="2.1" ry="2.8" transform="rotate(-8 9.2 7)"/><ellipse cx="14.8" cy="7" rx="2.1" ry="2.8" transform="rotate(8 14.8 7)"/><ellipse cx="19.3" cy="11.3" rx="2" ry="2.6" transform="rotate(24 19.3 11.3)"/></svg></button></div></form>`);
@@ -9302,7 +9312,7 @@ function msYou(){   // the line over the field: the name in its colour; a tap op
 const MS_REN = 6e5;
 function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. asked: for the name, straight to it
   const ae = document.activeElement; if(ae && ae.matches('input, textarea')) ae.blur();   // the keyboard goes first: moved from field to field, iPhone pushes the dialog off the top
-  const o = msGet(); let ov = document.getElementById('msNameOv'), k = MS_COL.indexOf(msMine()), off = !o.on;
+  const o = msGet(); let ov = document.getElementById('msNameOv'), k = o.n ? MS_COL.indexOf(msMine()) : Math.floor(Math.random() * MS_COL.length), off = !o.on;
   const left = () => o.n && o.nt && o.nt <= Date.now() ? Math.max(0, Math.ceil((o.nt + MS_REN - Date.now()) / 1000)) : 0;   // seconds until the name can change again (the colour always can)
   if(!ov){
     ov = document.createElement('div'); ov.id = 'msNameOv'; ov.className = 'confirm-overlay'; document.body.appendChild(ov);
@@ -9312,17 +9322,17 @@ function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. ask
   }
   ov.innerHTML = `<div class="confirm-card ms-ncard" role="dialog" aria-modal="true" aria-labelledby="msNameT"><span class="x-close"><button type="button" class="x-btn" aria-label="${escAttr(tx('Close'))}">✕</button></span>
     <div class="fm-title" id="msNameT">${tx('Personalize')}</div><div class="fm-sub"></div>
-    <div class="fm-field"><label for="msName">${tx('Name')}</label><input id="msName" type="text" maxlength="${MS_NAME}" enterkeyhint="done" autocomplete="off" value="${escAttr(o.n)}" placeholder="${escAttr(tx('not set'))}"></div>
-    <div class="fm-field"><label>${tx('Colour')}</label><div class="ms-cols" role="radiogroup" aria-label="${escAttr(tx('Colour'))}">${MS_COL.map((c, i) => `<button type="button" role="radio" aria-label="${i + 1}" style="--b:${c}"><i></i></button>`).join('')}</div></div>
-    <div class="fm-field"><label>${tx('Message pop-ups')}</label><div class="st-seg">${[['on', 'On'], ['off', 'Off']].map(([v, t]) => `<button type="button" data-v="${v}">${tx(t)}</button>`).join('')}</div></div>
+    <div class="fm-field"><label for="msName">${tx('Name')}</label><div class="ms-nf"><input id="msName" type="text" maxlength="${MS_NAME}" enterkeyhint="done" autocomplete="off" value="${escAttr(o.n)}" placeholder="${escAttr(tx('not set'))}"><button type="button" class="ms-re-c" aria-label="${escAttr(tx('Change colour'))}"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11A8 8 0 0 0 5.6 7.2L4 9M4 4v5h5M4 13a8 8 0 0 0 14.4 3.8L20 15m0 5v-5h-5"/></svg></button></div></div>
+    <div class="fm-field"><label>${tx('New message pop-ups')}</label><div class="st-seg">${[['on', 'On'], ['off', 'Off']].map(([v, t]) => `<button type="button" data-v="${v}">${tx(t)}</button>`).join('')}</div></div>
     <div class="fm-actions"><button type="button" class="cf-btn ms-no">${tx('Cancel')}</button><button type="button" class="cf-btn cf-yes">${tx('Save')}</button></div></div>`;
-  const name = document.getElementById('msName'), ok = ov.querySelector('.cf-yes'), cols = [...ov.querySelectorAll('.ms-cols button')];
-  const k0 = k, segs = [...ov.querySelectorAll('.st-seg button')], paint = () => { cols.forEach((b, i) => b.setAttribute('aria-checked', i === k)); segs.forEach(b => { const on = (b.dataset.v === 'off') === off; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+  const name = document.getElementById('msName'), ok = ov.querySelector('.cf-yes'), re = ov.querySelector('.ms-re-c');
+  const k0 = k, segs = [...ov.querySelectorAll('.st-seg button')], paint = () => { name.parentNode.style.setProperty('--b', MS_COL[k]); segs.forEach(b => { const on = (b.dataset.v === 'off') === off; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
   segs.forEach(b => { b.onclick = () => { off = b.dataset.v === 'off'; paint(); }; });
-  cols.forEach((b, i) => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => { k = i; paint(); }; });
+  let bag = [];   // every colour comes once before one comes again
+  re.onpointerdown = e => e.preventDefault(); re.onclick = () => { if(!bag.length) bag = shuffle(MS_COL.map((c, i) => i).filter(i => i !== k)); k = bag.pop(); paint(); };
   name.oninput = () => { ok.disabled = !!o.n && !name.value.trim(); };
   ok.onclick = () => {
-    const n = name.value.replace(/[\uFE00-\uFE0F]+$/, '').replace(/\s+/g, ' ').trim().slice(0, MS_NAME); if(!n && o.n) return;
+    const n = msBare(name.value).replace(/\s+/g, ' ').trim().slice(0, MS_NAME); if(!n && o.n) return;
     const first = !o.n; if(!first && n !== o.n) o.nt = Date.now(); o.n = n; if(n || k !== k0) o.k = k; o.on = !off; msSave(); ov._close(); msYou(); msDraw(); msPaint(); if(first && n && asked && matchMedia('(hover: hover) and (pointer: fine)').matches && fmBox.querySelector('.ms-tray').hidden) document.getElementById('msTxt').focus();   // back to what was being written: sent with another tap
   };
   name.onkeydown = e => { if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); ok.onclick(); } };
@@ -9335,7 +9345,7 @@ function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. ask
   if(!o.n && asked && matchMedia('(hover: hover) and (pointer: fine)').matches) name.focus();   // (with a mouse only: on a phone a tap on the field brings the keyboard)
 }
 // a message keeps the colour it was sent with; without one: its name's own by the letters, the next free one if somebody else has it
-const MS_COL = ['#5db4f5', '#ff86bd', '#84d363', '#ffcb3d', '#b795ff', '#3fd1ba', '#ff9d4d', '#ff7468'];
+const MS_COL = ['#5db4f5', '#ff86bd', '#84d363', '#ffcb3d', '#b795ff', '#3fd1ba', '#ff9d4d', '#ff7468', '#8ca3ff', '#e58bff', '#c3dc4a', '#4fd6f0', '#d9a679', '#a9c0d6', '#ffb09a', '#62dc97'];
 const msAuto = n => [...n].reduce((x, c) => (x * 31 + c.codePointAt(0)) % 9973, 7) % MS_COL.length;
 function msColors(a){
   const by = new Map();
@@ -9842,7 +9852,9 @@ function lsMakeQuestions(rows, n, mode, known){
   if(mode === 'daily' || mode === 'practice'){   // each word once: a sentence when it has one, else a word question
     const has = new Set(sent.map(q => q.r));
     const wq = lsWordQs(rows.filter(r => !has.has(r)), rows.filter(r => !has.has(r)).length);
-    if(mode === 'practice' && navigator.onLine !== false){   // practice: a quarter of the word questions written instead (at most 5), when online
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">    if(mode === 'practice' && navigator.onLine !== false){   // practice: a quarter of the word questions written instead (at most 5), when online
       const can = shuffle(wq.filter(q => q.r && lsWChars(q.r).length)).slice(0, Math.min(5, Math.round(rows.length / 4)));
       can.forEach(q => { q.k = 'w'; lsWChars(q.r).forEach(c => hwCharData(c).catch(() => {})); });
     }
@@ -9857,9 +9869,7 @@ const lnToday = () => { const d = new Date(); return Math.round(new Date(d.getFu
 const lnKey = r => r[4] + '|' + r[0];
 function lnDue(s){
   const t = lnToday();
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  return Object.keys(s.srs).filter(k => s.srs[k][0] <= t).sort((a, b) => s.srs[a][0] - s.srs[b][0] || (s.miss[b] || 0) - (s.miss[a] || 0));
+  return Object.keys(s.srs).filter(k => s.srs[k][0] <= t).sort((a, b) => s.srs[a][0] - s.srs[b][0] || (s.miss[b] || 0) - (s.miss[a] || 0));
 }
 const lnDown = lv => Math.max(0, (lv || 0) - 2);   // a miss: two steps down the ladder (a word at 60 days goes to 14), not back to the start
 function lnSrsMiss(s, r){ const k = lnKey(r); s.srs[k] = [lnToday() + 1, lnDown(s.srs[k] && s.srs[k][1])]; }
