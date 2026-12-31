@@ -1413,6 +1413,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
     #brand{ display:flex; align-items:center; gap:10px; padding:0 14px 22px 12px; font-size:1.4rem; letter-spacing:-.01em; font-weight:700; color:var(--text); } #brand img{ width:32px; height:32px; object-fit:contain; }
     #tabs > div{ display:flex; flex-direction:column; gap:4px; max-width:none; }
     #tabs button{ flex-direction:row; justify-content:flex-start; gap:15px; height:50px; padding:0 16px; border:1px solid transparent; border-radius:14px; font-size:1rem; font-weight:600; } #tabs button svg{ width:24px; height:24px; }
+    #tabs [data-t=c]{ order:1; } #tabs [data-t=l]{ order:2; } #tabs [data-t=x]{ order:3; } #tabs [data-t=r]{ order:4; } #tabs [data-t=s]{ order:5; }   /* down a menu: the cards first */
     #tabs button[aria-current]{ background:rgba(224,139,43,.12); border-color:rgba(224,139,43,.45); } #tabs .top{ fill:#191815; }
     @media (hover:hover){ #tabs button:not([aria-current]):hover{ background:rgba(255,255,255,.05); } }
     #learn, #exam, #pg{ left:var(--side); }
@@ -1451,6 +1452,8 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
     #pgBox:has(> .dk) > *, #xmWrap:has(> .dk) > *{ grid-column:1 !important; grid-row:auto !important; }
     #pgBox:has(> .dk)::before, #xmWrap:has(> .dk)::before, #xmWrap:has(> .dk) > .xm-kind, #pgBox:has(> .dk) > #rpTabs{ grid-area:1 / 1 !important; } #xmWrap:has(> .dk) > .xm-kind{ width:300px; } #pgBox:has(> .dk) > #rpTabs{ width:420px; }
     #pgBox:has(> .dk) > .wd + .wd, #xmWrap:has(> .dk) > .wd + .wd{ margin-top:18px; }
+    #pgBox:has(> .dk) > .wd + .wd:has(#stSound) > .st-h{ margin-top:0; }
+    #pgBox:has(> .dk) footer{ display:none; } #pgBox > .dk > footer{ display:block; margin:4px 0 0; padding:0 4px; }
     .dk{ position:absolute; top:24px; right:32px; width:340px; display:flex; flex-direction:column; gap:14px; }
     .dk section{ padding:16px; border:1px solid var(--border); border-radius:15px; background:var(--card-bg); } .dk h3{ display:flex; justify-content:space-between; align-items:baseline; margin:0 0 10px; font-size:.95rem; } .dk h3 small{ color:var(--sub); font-size:.8rem; font-weight:500; font-variant-numeric:tabular-nums; }
     .dk p{ margin:10px 0 0; color:var(--sub); font-size:.82rem; line-height:1.45; } .dk .cf-btn{ width:100%; margin-top:14px; }
@@ -7713,6 +7716,7 @@ function dkRail(box){
       <p>${today >= LN_GOAL ? tx('Today’s goal reached!') : LN_GOAL - today === 1 ? tx('1 more lesson for today’s goal') : tx('{0} more lessons for today’s goal', LN_GOAL - today)}</p>${cur ? `<button type="button" class="cf-btn cf-yes" data-go="l">${tx('Continue learning')}</button>` : ''}</section>
     <section><h3>${tx('Messages')}</h3>${ms.length ? `<div class="dk-ms">${ms.map(m => `<p><b style="--b:${msCol(m, col)}">${msNm(m)}</b> ${msStk(m.m) ? tx('Sticker') : esc(m.m)}</p>`).join('')}</div>` : `<p>${tx('No messages yet. Write the first one!')}</p>`}<button type="button" class="cf-btn" data-go="m">${tx('Open chat')}</button></section>`;
   box.querySelectorAll('.dk').forEach(x => x.remove()); box.append(el);
+  const ft = box.querySelector('footer'); if(ft) el.append(ft.cloneNode(true));   // Settings' last lines: under the messages (the ones on the page show when there is no such column)
   el.onclick = e => { const b = e.target.closest('[data-go]'); if(!b) return; if(b.dataset.go === 'm'){ msOpen(); return; } tabGo('l'); const j = document.getElementById('lnJump'); if(j) setTimeout(() => j.click(), 60); };
 }
 function lnFresh(){ if(!lnSigWas || lnSigWas !== lnSig()) lnRender(); }
@@ -7775,10 +7779,10 @@ function lnRender(){
 }
 function lnTimelineGo(lv){   // a level in the card: up or down to its level's heading, just under the top that stays
   const h = lnWrap.querySelector(`.ln-lv[data-lv="${lv}"]`); if(!h) return;
-  const top = lnTop();
 </script>
 <script>__ldp(75)</script>
-<script type="text/plain" class="appSrc">  const y = lv === LN_LEVELS[0] ? 0 : Math.max(0, learnEl.scrollTop + h.getBoundingClientRect().top - top - 20);   // as much air over it as over N1's; N1: all the way to the top
+<script type="text/plain" class="appSrc">  const top = lnTop();
+  const y = lv === LN_LEVELS[0] ? 0 : Math.max(0, learnEl.scrollTop + h.getBoundingClientRect().top - top - 20);   // as much air over it as over N1's; N1: all the way to the top
   learnEl.scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 // the list's top (under the head that stays; in a wide window the head is beside it) and the bar's height (none there)
@@ -8279,8 +8283,9 @@ function xmHistAdd(s, r){   // the last 20 results; the highest is never let go
   s.h.unshift(r); const top = xmBest(xmRes700(s.h));
   s.h = s.h.slice(0, 20); if(!s.h.includes(top)) s.h[19] = top;
 }
-const XM_BAND_LS = 'tocfl-xm-band-v1';
-let xmTab = (() => { try{ return localStorage.getItem(XM_BAND_LS) || 'N'; }catch(e){ return 'N'; } })();   // the folder tab open: Novice the first time, then the one opened last
+// the folder tab open: Novice the first time, then the one opened last. Reading and listening each keep their own (listening starts with the one kept for both before)
+const XM_BAND_LS = {r: 'tocfl-xm-band-v1', l: 'tocfl-xl-band-v1'};
+const xmTab = (() => { const g = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } }, r = g(XM_BAND_LS.r) || 'N'; return {r, l: g(XM_BAND_LS.l) || r}; })();
 // [answered, right, all] of a volume, or of one of its parts
 function xmDone(s, bk, part){
   const p = s.p[bk] || {}, its = XM_DATA_K[bk].i.filter(it => !part || it[1] === part);
@@ -8295,7 +8300,7 @@ function xmRender(){
   const s = xmLoad(), saved = xmRunLoad();
   const off = rsReady(XM_KIND) ? '' : ' disabled';   // no test until its resources are downloaded
   const hs = xmRes700(s.h), xmLvShort = r => r.k ? XM_LADDER[r.k][0] : xmLvName(r.score);
-  const bands = ['N', 'A', 'B'].filter(b => XM_BOOKS.some(k => k[0] === b)), cur = bands.includes(xmTab) ? xmTab : bands[0];
+  const bands = ['N', 'A', 'B'].filter(b => XM_BOOKS.some(k => k[0] === b)), cur = bands.includes(xmTab[XM_KIND]) ? xmTab[XM_KIND] : bands[0];
   const books = XM_BOOKS.filter(b => b[0] === cur).map(bk => {
     const [done, right, all] = xmDone(s, bk);
     return `<button type="button" class="xm-book" data-bk="${bk}"${off}>${xmRing(done, right, all, 'V' + bk[1])}<span class="xm-bt"><b>${tx('Practice Volume {0}', bk[1])}</b><small>${done ? tx('{0} right · {1}/{2}', right, done, all) : tx('{0} questions', all)}</small></span><span class="xm-pill${done < all ? ' on' : ''}">${tx(done < all ? 'Start' : 'Retry')}</span></button>`;
@@ -8318,7 +8323,7 @@ xmWrap.addEventListener('click', e => {
   const kb = e.target.closest('[data-kind]');
   if(kb){ if(kb.dataset.kind !== XM_KIND){ xmUseKind(kb.dataset.kind); xmRender(); } return; }
   const tb = e.target.closest('[data-band]');
-  if(tb){ xmTab = tb.dataset.band; try{ localStorage.setItem(XM_BAND_LS, xmTab); }catch(e2){} xmRender(); return; }
+  if(tb){ xmTab[XM_KIND] = tb.dataset.band; try{ ['r', 'l'].forEach(k => localStorage.setItem(XM_BAND_LS[k], xmTab[k])); }catch(e2){} xmRender(); return; }
   if(e.target.closest('[data-aud]')){ xaForm(); return; }
   const rg = e.target.closest('[data-rsget]'); if(rg){ rsGet(rg.dataset.rsget); return; }
   const rd = e.target.closest('[data-rsdel]'); if(rd){ rsAskDrop(rd.dataset.rsdel); return; }
@@ -9862,14 +9867,14 @@ function lnKnown(l, s){
   const add = w => { set.add(fullWord(w)); set.add(w.replace(/\([^)]*\)/g, '')); };
   if(l.daily || l.practice) list.forEach(x => { if(s.done[x.key] && x.words) x.words.forEach(add); });   // daily review, practice: all you have learnt
   else { const i = lnAt(l); list.slice(0, i + 1).forEach(x => { if(x.words) x.words.forEach(add); }); }
-  Object.keys(LN_VARIANT).forEach(v => { if(set.has(fullWord(LN_VARIANT[v]))) add(v); });   // 臺灣 is known with 台灣
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">  Object.keys(LN_VARIANT).forEach(v => { if(set.has(fullWord(LN_VARIANT[v]))) add(v); });   // 臺灣 is known with 台灣
   return set;
 }
 const LN_SLEN = {N1: 14, N2: 16, A1: 22, A2: 26, B1: 30, B2: 34};
 // Is the word read in the sentence as on the card? Tone by tone; a neutral tone, 一 / 不 (they change their tone) and the
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">// readings Taiwan also uses (場 cháng, 熟 shú, 和 hàn) count as the same. A sentence whose pinyin can't be lined up: yes.
+// readings Taiwan also uses (場 cháng, 熟 shú, 和 hàn) count as the same. A sentence whose pinyin can't be lined up: yes.
 const LN_ALSO_READ = {'場': 'chang2', '熟': 'shu2', '和': 'han4'};
 // the card's word in a sentence, but in another sense (a place name, an idiom, another word round it): not that card's sentence
 const LN_SENSE_NOT = {'謝': ['花都謝了'], '結': ['結交'], '兇': ['下得很兇'], '排': ['雞排'], '投': ['北投'], '鐵': ['高鐵'], '土': ['有點土', '土雞'],
@@ -10929,7 +10934,12 @@ document.addEventListener('keydown', e => {
   __ldp(90); await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));   // unpacked: show it before the app starts (that part blocks the screen)
   const s = document.createElement('script');
   s.textContent = txt.slice(0, k) + '\n' + Array.from(document.querySelectorAll('script.appSrc'), e => e.textContent).join('');   // the app's code, in parts: the loading ring moves on between them
-  document.body.appendChild(s);
+  // run as a file, not as code written in the page: some ad blockers stop code in the page that looks like an advert's to them (AdBlock did, on vercel.app: an empty page)
+  const code = s.textContent; let url = '', ran = false;
+  try{ url = URL.createObjectURL(new Blob([code], {type: 'text/javascript'})); s.textContent = ''; s.src = url; }catch(e){}
+  ran = !!url && await new Promise(r => { s.onload = () => r(true); s.onerror = () => r(false); document.body.appendChild(s); });
+  if(url) URL.revokeObjectURL(url);
+  if(!ran){ const t = document.createElement('script'); t.textContent = code; document.body.appendChild(t); }   // not allowed as a file: as before
   const ld = document.getElementById('ldScreen'), ring = document.getElementById('ldRing');
   if(ld){
     const show = () => document.documentElement.classList.remove('ld-on');
