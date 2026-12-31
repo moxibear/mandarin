@@ -520,7 +520,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .in-st p{ margin:0; padding-top:2px; line-height:1.45; } .in-st b{ font-weight:600; } .in-st small{ display:block; margin-top:2px; color:var(--sub); font-size:.82rem; }
   .in-st svg{ width:19px; height:19px; margin-left:2px; vertical-align:-3px; fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .in-nb{ margin-top:6px; padding:11px 13px; border:1px solid var(--border); border-radius:12px; background:var(--bg); color:var(--sub); font-size:.82rem; line-height:1.5; text-align:left; }
-  #pg footer{ text-align:center; color:var(--sub); font-size:.75rem; margin:26px auto 0; line-height:1.7; }   /* the sources of the words and strokes, under the settings: their licences ask for it */
+  #pg footer, .dk footer{ text-align:center; color:var(--sub); font-size:.75rem; margin:26px auto 0; line-height:1.7; }   /* the sources of the words and strokes, under the settings: their licences ask for it */
   #pg .st-inst + footer{ margin-top:18px; }   /* with the line's own space: 22px under the button */
   /* the portal to Learn mode: a glowing round door at the right of the footer (and back, at the end of the path) */
   #lnDl{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .3s}
@@ -647,6 +647,10 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   #say{ position:fixed; z-index:57; padding:9px 13px; max-width:calc(100vw - 24px); box-sizing:border-box; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:.88rem; font-weight:500; white-space:nowrap; line-height:1.4; box-shadow:0 6px 20px rgba(0,0,0,.35); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .15s, transform .15s, visibility .15s; pointer-events:none; }
   #say.on{ opacity:1; visibility:visible; transform:none; }
   #say::after{ content:''; position:absolute; left:calc(var(--ax, 20px) - 6px); top:-6px; width:10px; height:10px; background:var(--card-bg); border:1px solid var(--border); border-right:0; border-bottom:0; transform:rotate(45deg); }
+  #msBtn .ev-c, #msBtn.new .ev-o{ display:none; } #msBtn.new .ev-c{ display:inline; } #msBtn svg{ overflow:visible; }
+  #msBtn.new svg{ transform-origin:50% 60%; filter:drop-shadow(0 0 4px rgba(255,160,60,.85)); animation:msShake 4s ease-in-out .4s infinite; }
+  @keyframes msShake{ 0%, 18%, 100%{ rotate:0deg; scale:1; } 2%{ rotate:-14deg; scale:1.14; } 5%{ rotate:13deg; scale:1.14; } 8%{ rotate:-11deg; scale:1.12; } 11%{ rotate:8deg; scale:1.08; } 14%{ rotate:-4deg; scale:1.03; } }
+  @media (prefers-reduced-motion:reduce){ #msBtn.new svg{ animation:none; } }
   .action-row > .bar-n, .ln-top .ln-stat{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .xm-sec{ margin:10px 0 0; padding:14px; border-radius:15px; background:var(--card-bg); border:1px solid var(--border); }
   .xm-sec h3{ margin:0; font-size:1.05rem; }
@@ -1410,7 +1414,8 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   @media (min-width:1024px){
     :root{ --side:232px; --tabs:20px; --page:1040px; }
     #tabs{ right:auto; top:0; width:var(--side); box-sizing:border-box; padding:24px 14px; border-top:0; border-right:1px solid var(--border); background:#191815; }
-    #brand{ display:flex; align-items:center; gap:10px; padding:0 14px 22px 12px; font-size:1.4rem; letter-spacing:-.01em; font-weight:700; color:var(--text); } #brand img{ width:32px; height:32px; object-fit:contain; }
+    #tabs{ display:flex; flex-direction:column; } #tabs > div{ width:100%; } #tabs #brand{ display:block; order:2; flex:none; width:108px; height:108px; margin:auto; padding:0; border:0; background:none; cursor:pointer; } #tabs #brand:hover{ background:none; } #tabs #brand > *{ width:100%; height:100%; }   /* your bear, as large as in a lesson, under the menu: a click opens the choice */
+    #pgBox:has(> .dk) footer{ display:none; } #pgBox > .dk > footer, #xmWrap > .dk > footer{ display:block; margin:4px 0 0; padding:0 4px; }
     #tabs > div{ display:flex; flex-direction:column; gap:4px; max-width:none; }
     #tabs button{ flex-direction:row; justify-content:flex-start; gap:15px; height:50px; padding:0 16px; border:1px solid transparent; border-radius:14px; font-size:1rem; font-weight:600; } #tabs button svg{ width:24px; height:24px; }
     #tabs [data-t=c]{ order:1; } #tabs [data-t=l]{ order:2; } #tabs [data-t=x]{ order:3; } #tabs [data-t=r]{ order:4; } #tabs [data-t=s]{ order:5; }   /* down a menu: the cards first */
@@ -1453,11 +1458,10 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
     #pgBox:has(> .dk)::before, #xmWrap:has(> .dk)::before, #xmWrap:has(> .dk) > .xm-kind, #pgBox:has(> .dk) > #rpTabs{ grid-area:1 / 1 !important; } #xmWrap:has(> .dk) > .xm-kind{ width:300px; } #pgBox:has(> .dk) > #rpTabs{ width:420px; }
     #pgBox:has(> .dk) > .wd + .wd, #xmWrap:has(> .dk) > .wd + .wd{ margin-top:18px; }
     #pgBox:has(> .dk) > .wd + .wd:has(#stSound) > .st-h{ margin-top:0; }
-    #pgBox:has(> .dk) footer{ display:none; } #pgBox > .dk > footer{ display:block; margin:4px 0 0; padding:0 4px; }
     .dk{ position:absolute; top:24px; right:32px; width:340px; display:flex; flex-direction:column; gap:14px; }
     .dk section{ padding:16px; border:1px solid var(--border); border-radius:15px; background:var(--card-bg); } .dk h3{ display:flex; justify-content:space-between; align-items:baseline; margin:0 0 10px; font-size:.95rem; } .dk h3 small{ color:var(--sub); font-size:.8rem; font-weight:500; font-variant-numeric:tabular-nums; }
     .dk p{ margin:10px 0 0; color:var(--sub); font-size:.82rem; line-height:1.45; } .dk .cf-btn{ width:100%; margin-top:14px; }
-    .dk-n{ display:flex; align-items:center; gap:10px; color:var(--sub); font-size:.88rem; } .dk-n svg{ width:34px; height:34px; } .dk-n b{ color:var(--text); font-size:1.7rem; line-height:1; } .dk-st.hot .dk-n svg{ color:var(--accent); }
+    .dk-n{ display:flex; align-items:baseline; gap:10px; color:var(--sub); font-size:.88rem; } .dk-n svg{ width:34px; height:34px; align-self:center; } .dk-n b{ color:var(--text); font-size:1.7rem; line-height:1; } .dk-st.hot .dk-n svg{ color:var(--accent); }
     .dk-wk{ display:flex; justify-content:space-between; margin-top:14px; } .dk-wk span{ display:grid; justify-items:center; gap:6px; color:var(--sub); font-size:.7rem; } .dk-wk i{ display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--bg); border:1px solid var(--border); box-sizing:border-box; } .dk-wk .now{ color:var(--accent); font-weight:600; } .dk-wk .now i{ border-color:var(--accent); } .dk-wk .on i{ background:var(--accent); border-color:var(--accent); color:#fff; } .dk-wk svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
     .dk-bar{ height:12px; border-radius:99px; background:var(--bg); overflow:hidden; } .dk-bar i{ display:block; height:100%; border-radius:99px; background:var(--accent); }
     .dk-ms p{ margin:0 0 7px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .dk-ms b{ color:var(--b); }
@@ -1507,7 +1511,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   <div class="quiz-score" id="quizScore" role="status" aria-live="polite" hidden></div>
   <div class="bar-n"><svg viewBox="4 4 16 16" aria-hidden="true"><path d="M10.92 12.31V13.18H4.78V15.06H10.92V17.52C10.92 17.75 10.82 17.82 10.49 17.82C10.16 17.82 8.9 17.82 7.9 17.79C8.23 18.31 8.62 19.21 8.76 19.8C10.13 19.8 11.18 19.77 11.96 19.47C12.78 19.17 13.03 18.63 13.03 17.57V15.06H19.22V13.18H13.03V12.92C14.43 12.11 15.74 11.03 16.71 10.03L15.39 9L14.93 9.1H7.6V10.94H12.93C12.31 11.45 11.6 11.96 10.92 12.31ZM10.41 4.79C10.64 5.11 10.85 5.5 11.03 5.88H4.84V9.68H6.79V7.75H17.06V9.68H19.11V5.88H13.39C13.16 5.36 12.78 4.7 12.39 4.2Z"/></svg><span id="countSub"></span></div>
   <button type="button" class="dc" id="dcBtn"></button>
-  <button type="button" class="dc" id="msBtn" hidden><svg viewBox="3.3 3.3 17.4 18.2" aria-hidden="true"><path d="M6.6 4.4h10.8a3 3 0 0 1 3 3v6.8a3 3 0 0 1-3 3h-4.9l-4.3 3.6a.6.6 0 0 1-1-.46V17.2h-.6a3 3 0 0 1-3-3V7.4a3 3 0 0 1 3-3z"/></svg><span>0</span></button>
+  <button type="button" class="dc" id="msBtn" hidden><svg viewBox="0.6 0.9 22.8 21.8" aria-hidden="true"><path class="ev-o" fill-rule="evenodd" d="M12 1.2 21.7 7.500c.600.400.900 1 .900 1.700v10.600a2.200 2.200 0 0 1-2.200 2.200H3.600a2.200 2.200 0 0 1-2.200-2.200V9.200c0-.700.300-1.300.900-1.700zM12 3.600 4.300 8.600 12 13.700l7.700-5.100z"/><path class="ev-c" d="M3.300 3.400h17.400c.900 0 1.700.500 2 1.300L12 12.200 1.300 4.700c.300-.800 1.100-1.300 2-1.300zM1.100 7.300 12 14.900l10.900-7.600v10.900a2.300 2.300 0 0 1-2.300 2.300H3.400a2.300 2.300 0 0 1-2.300-2.300z"/></svg><span>0</span></button>
   <div class="bar-tools">
   <button id="quizBtn" title="Start quiz" aria-label="Start quiz"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></button>
   <button id="sortBtn" title="Sort" aria-label="Sort" data-tx-title="Sort"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 10.4 6 2.6l3.4 7.8M3.8 7.8h4.4M3 13.6h6l-6 7.8h6"/><path d="M17 2.6v18.8M12.8 17.2l4.2 4.2 4.2-4.2"/></svg></button>
@@ -1535,7 +1539,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
 
 <div id="pg" hidden><div class="xm-wrap" id="pgBox"></div></div>
 <!-- the bar at the bottom: the three modes, the report and the settings (lessons, tests and dialogs cover it) -->
-<nav id="tabs"><span id="brand"><img class="bear-ic" alt="">Moxi</span><div>
+<nav id="tabs"><button type="button" id="brand"></button><div>
   <button type="button" data-t="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M7.5 15l4-4 3 3 5-6.5"/></svg><span class="t-en">Report</span><span class="t-id">Rapor</span></button>
   <button type="button" data-t="l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h9a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h9"/><circle cx="4.5" cy="19" r="1.5"/><circle cx="19.5" cy="5" r="1.5"/></svg><span>Path</span></button>
   <button type="button" data-t="c" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="2.6" width="10" height="14" rx="2.5" transform="rotate(8 15.6 9.6)"/><rect class="top" x="3.4" y="6.6" width="10.8" height="14.4" rx="2.5" transform="rotate(-6 8.8 13.8)"/></svg><span class="t-en">Cards</span><span class="t-id">Kartu</span></button>
@@ -7346,7 +7350,7 @@ function drawSettings(){
       + rst('stPath', tx('Path progress'), Object.keys(ls.done).length || Object.keys(ls.srs).length) + rst('stRep', tx('Report history'), Object.keys(HIST.days).length || Object.keys(ACT).length))
     + (instAsk || INST_IOS ? `<button type="button" class="cf-btn cf-yes st-inst" id="stInst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>${tx('Install app')}</button>` : '')
     + `
-    <footer>TOCFL (SC-TOP) · CC-CEDICT (CC BY-SA)<br>Hanzi Writer · Make Me a Hanzi (LGPL)<br>許木德 · 2026 · ${tx('Found a bug?')} IG: aldin_tk</footer>`;
+    ${pgFoot()}`;
   pgGroup(); dkRail(pgBox);
   const pick = (id, f) => document.getElementById(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
@@ -7705,6 +7709,7 @@ let lnDrawn = '';   // the day the path was last drawn
 let lnSigWas = null;
 function lnSig(){ try{ return [LS_LEARN, LS_LNOPEN, LS_LNCUR].map(k => localStorage.getItem(k)).join('|') + LANG + dayStr() + navigator.onLine + D.length; }catch(e){ return null; } }
 // a laptop: the column at the right of Report, TOCFL and Settings: the days in a row, today's goal with the next lesson, the newest messages
+const pgFoot = () => `<footer>TOCFL (SC-TOP) · CC-CEDICT (CC BY-SA)<br>Hanzi Writer · Make Me a Hanzi (LGPL)<br>許木德 · 2026 · ${tx('Found a bug?')} IG: aldin_tk</footer>`;
 function dkRail(box){
   if(!WIDE.matches) return;
   const s = lnLoad(), n = lnStreak(s), today = Math.min(LN_GOAL, s.days[dayStr()] || 0), list = lnList(), cur = list.find(l => !s.done[l.key] && !l.write), now = new Date(), el = document.createElement('aside');
@@ -7716,7 +7721,7 @@ function dkRail(box){
       <p>${today >= LN_GOAL ? tx('Today’s goal reached!') : LN_GOAL - today === 1 ? tx('1 more lesson for today’s goal') : tx('{0} more lessons for today’s goal', LN_GOAL - today)}</p>${cur ? `<button type="button" class="cf-btn cf-yes" data-go="l">${tx('Continue learning')}</button>` : ''}</section>
     <section><h3>${tx('Messages')}</h3>${ms.length ? `<div class="dk-ms">${ms.map(m => `<p><b style="--b:${msCol(m, col)}">${msNm(m)}</b> ${msStk(m.m) ? tx('Sticker') : esc(m.m)}</p>`).join('')}</div>` : `<p>${tx('No messages yet. Write the first one!')}</p>`}<button type="button" class="cf-btn" data-go="m">${tx('Open chat')}</button></section>`;
   box.querySelectorAll('.dk').forEach(x => x.remove()); box.append(el);
-  const ft = box.querySelector('footer'); if(ft) el.append(ft.cloneNode(true));   // Settings' last lines: under the messages (the ones on the page show when there is no such column)
+  el.insertAdjacentHTML('beforeend', pgFoot());   // under the messages (Settings has it on the page too, for when there is no such column)
   el.onclick = e => { const b = e.target.closest('[data-go]'); if(!b) return; if(b.dataset.go === 'm'){ msOpen(); return; } tabGo('l'); const j = document.getElementById('lnJump'); if(j) setTimeout(() => j.click(), 60); };
 }
 function lnFresh(){ if(!lnSigWas || lnSigWas !== lnSig()) lnRender(); }
@@ -7777,11 +7782,11 @@ function lnRender(){
   lnSigWas = lnSig();
   if(learnEl.style.visibility === 'visible' || learnEl.classList.contains('on')) lnTlSpot();   // on screen: measured now; hidden: when shown (lnShow), not a layout for nothing
 }
-function lnTimelineGo(lv){   // a level in the card: up or down to its level's heading, just under the top that stays
-  const h = lnWrap.querySelector(`.ln-lv[data-lv="${lv}"]`); if(!h) return;
 </script>
 <script>__ldp(75)</script>
-<script type="text/plain" class="appSrc">  const top = lnTop();
+<script type="text/plain" class="appSrc">function lnTimelineGo(lv){   // a level in the card: up or down to its level's heading, just under the top that stays
+  const h = lnWrap.querySelector(`.ln-lv[data-lv="${lv}"]`); if(!h) return;
+  const top = lnTop();
   const y = lv === LN_LEVELS[0] ? 0 : Math.max(0, learnEl.scrollTop + h.getBoundingClientRect().top - top - 20);   // as much air over it as over N1's; N1: all the way to the top
   learnEl.scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
@@ -7958,6 +7963,7 @@ function lnDl(){   // Path opened before that was done: the same loading ring as
 function closeLearn(){ lnSettle(false); }
 // may a swipe start now? Not over a dialog, a card's details, the TOCFL test, the quiz, or a text box (a lesson: yes, it goes with Learn)
 function lnCanSwipe(t){
+  if(WIDE.matches) return false;   // a computer: by the menu only
   // the timed TOCFL test: no swiping off (its practice and results: yes, they go with the panel)
   if((xmRun.classList.contains('on') && XR && XR.sim && !XR.done) || document.querySelector('.confirm-overlay.on, #peek.on, #formOverlay.on')) return false;
   const fv = document.getElementById('phFullView'); if(fv && fv.offsetParent) return false;
@@ -9208,7 +9214,8 @@ document.addEventListener('click', e => {
   sayOf = b; sayEl.textContent = sayText(b);
   const k = b.getBoundingClientRect(), x = (b.querySelector('svg').getBoundingClientRect().left + k.right) / 2;
   const left = Math.max(12, Math.min(k.left - 16, innerWidth - 12 - sayEl.offsetWidth));
-  sayEl.style.left = left + 'px'; sayEl.style.top = (k.top + k.bottom) / 2 + 21 + 'px'; sayEl.style.setProperty('--ax', x - left + 'px');
+  const ic = (b.closest('.ln-top') || b).querySelector('svg').getBoundingClientRect();   // all on one line: by the first icon of the row
+  sayEl.style.left = left + 'px'; sayEl.style.top = Math.round((ic.top + ic.bottom) / 2) + 21 + 'px'; sayEl.style.setProperty('--ax', x - left + 'px');
   sayEl.classList.add('on'); sayT = setTimeout(sayHide, 3500);
 }, true);
 document.addEventListener('scroll', () => { if(sayOf) sayHide(); }, {capture: true, passive: true});
@@ -9238,7 +9245,7 @@ rsScan();
 xmStartPractice = xmNeedImg(xmStartPractice); xmStartSim = xmNeedImg(xmStartSim); xmResumeSim = xmNeedImg(xmResumeSim);
 function closeExam(){ xmSettle(false); }
 // the bar at the bottom: a mode opens at once (a swipe slides to it); the one open now, tapped again, goes back to its top
-const tabsEl = document.getElementById('tabs'); tabsEl.querySelector('#brand img').src = bearHead();
+const tabsEl = document.getElementById('tabs'); { const b = document.getElementById('brand'); b.innerHTML = mascotHTML(mascotMine(), 'idle'); b.setAttribute('aria-label', tx('Pick your buddy')); b.onclick = () => bpOpen(); }
 // ---------- messages between the people who study: a small chat behind the icon over the cards. They are kept in a Google sheet;
 // MS_URL is the address of its script (Apps Script, a web app). Empty: no icon, nothing asked
 const MS_URL = 'https://script.google.com/macros/s/AKfycbw0t2zieXiPWNCrvN3v5HN3hOQinb0tUuRDHnb4NV4SU7MQYbJ4oNTSbR7KbhBwznLp/exec', LS_MS = 'tocfl-msg-v2', MS_MAX = 80, MS_NAME = 19;
@@ -9306,7 +9313,7 @@ setInterval(msLoad, 5000); addEventListener('online', msLoad);
 function msPaint(){
   msBtn.hidden = !MS_URL; if(!MS_URL) return;
   const n = msNew().length;
-  msBtn.lastElementChild.textContent = n > 99 ? '99+' : n;
+  msBtn.lastElementChild.textContent = n > 99 ? '99+' : n; msBtn.classList.toggle('new', n > 0);   // nothing to read: an open envelope; something: a closed one that glows and shakes now and then
   msBtn.setAttribute('aria-label', n ? tx('Messages, {0} new', n) : tx('Messages'));
 }
 // the newest one pops out of the icon for a few seconds; a tap on it opens the chat
@@ -9864,12 +9871,12 @@ function lnPool(){
 // the words you know at a point of the path: every lesson up to it (a daily review: the lessons done)
 function lnKnown(l, s){
   const list = lnList(), set = new Set();
-  const add = w => { set.add(fullWord(w)); set.add(w.replace(/\([^)]*\)/g, '')); };
-  if(l.daily || l.practice) list.forEach(x => { if(s.done[x.key] && x.words) x.words.forEach(add); });   // daily review, practice: all you have learnt
-  else { const i = lnAt(l); list.slice(0, i + 1).forEach(x => { if(x.words) x.words.forEach(add); }); }
 </script>
 <script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  Object.keys(LN_VARIANT).forEach(v => { if(set.has(fullWord(LN_VARIANT[v]))) add(v); });   // 臺灣 is known with 台灣
+<script type="text/plain" class="appSrc">  const add = w => { set.add(fullWord(w)); set.add(w.replace(/\([^)]*\)/g, '')); };
+  if(l.daily || l.practice) list.forEach(x => { if(s.done[x.key] && x.words) x.words.forEach(add); });   // daily review, practice: all you have learnt
+  else { const i = lnAt(l); list.slice(0, i + 1).forEach(x => { if(x.words) x.words.forEach(add); }); }
+  Object.keys(LN_VARIANT).forEach(v => { if(set.has(fullWord(LN_VARIANT[v]))) add(v); });   // 臺灣 is known with 台灣
   return set;
 }
 const LN_SLEN = {N1: 14, N2: 16, A1: 22, A2: 26, B1: 30, B2: 34};
@@ -10415,7 +10422,7 @@ function bpPick(v){
   mascotMineV = v;
   try{ localStorage.setItem(LS_MASCOT, v === 'brown' ? 'teddy' : 'moxi'); }catch(e){}
   if(v === 'brown') mascotBrownWarm();
-  document.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => m.setAttribute('variant', m.closest('.ls-bear.b') ? mascotOther() : v));
+  document.querySelectorAll('.ls-bear tocfl-mascot, #brand tocfl-mascot').forEach(m => m.setAttribute('variant', m.closest('.ls-bear.b') ? mascotOther() : v));
   document.querySelectorAll('.ls-hint span').forEach(h => h.textContent = tx('Tap {0} to hear it again', mascotName()));
   document.querySelectorAll('img.bear-ic').forEach(i => i.src = bearHead());
 }
