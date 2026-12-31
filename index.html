@@ -620,7 +620,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   /* your name and its colour: a dialog over the chat */
   #msNameOv{ z-index:80; }
   .ms-ncard .fm-field{ text-align:left; } .ms-ncard .fm-field + .fm-field{ margin-top:16px; } .ms-ncard .fm-field:nth-last-child(2){ margin-bottom:0; } .ms-ncard .fm-sub b{ color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; }
-  .ms-nf{ position:relative; } .ms-ncard .ms-nf input{ padding-right:84px; color:var(--b); font-weight:600; } .ms-nf input::placeholder{ color:var(--b); opacity:.55; font-weight:400; }
+  .ms-nf{ position:relative; } .ms-ncard .ms-nf input{ padding-right:84px; color:var(--b); font-weight:600; } .ms-ncard .ms-nf input:disabled{ opacity:1; -webkit-text-fill-color:var(--b); } .ms-nf input::placeholder{ color:var(--b); opacity:.55; font-weight:400; }
   .ms-re-c{ position:absolute; top:0; bottom:0; right:0; display:flex; align-items:center; gap:12px; padding:0 13px 0 8px; border:0; background:none; color:var(--sub); cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-re-c i{ width:22px; height:22px; border-radius:50%; background:var(--b); } .ms-re-c svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
   .ms-ncard .st-seg button{ flex:1; min-height:38px; font-size:.88rem; }
   .ms-row{ position:relative; }
@@ -5037,18 +5037,21 @@ document.addEventListener('selectstart', e => { if(!isTextBox(e.target)) e.preve
 document.addEventListener('contextmenu', e => { if(!isTextBox(e.target)) e.preventDefault(); });
 document.addEventListener('pointerup', endPress);
 document.addEventListener('pointercancel', endPress);
-// a dialog is open: what is behind it stays still. A finger on the dark around it moves nothing; in the chat only the list of messages moves, and not past its ends.
-// (The other dialogs can still be moved themselves: with the keyboard up their buttons may be under it)
-let holdY = 0, holdT = 0;
-document.addEventListener('touchstart', e => { holdY = e.touches[0].clientY; holdT = Date.now(); }, {passive: true});
+// a dialog is open: what is behind it stays still, with the keyboard up too (iPhone would move the page and leave the field's cursor behind).
+// Only what can scroll in the dialog itself moves, and not past its ends. A part of the dialog under the keyboard (Save): a drag puts the keyboard away
+let holdX = 0, holdY = 0, holdT = 0;
+document.addEventListener('touchstart', e => { holdX = e.touches[0].clientX; holdY = e.touches[0].clientY; holdT = Date.now(); }, {passive: true});
 document.addEventListener('touchmove', e => {
   const t = e.target, ov = t.closest && t.closest('.confirm-overlay.on'); if(!ov || !e.cancelable || e.touches.length > 1) return;
-  if(t !== ov){
-    if(!t.closest('.ms-dlg') || (t.matches('input') && Date.now() - holdT > 400)) return;   // (a long press in a field moves its cursor)
-    const l = t.closest('.ms-list'), d = e.touches[0].clientY - holdY;
-    if(l && (d > 0 ? l.scrollTop > 0 : l.scrollTop + l.clientHeight < l.scrollHeight - 1)) return;
+  const dx = e.touches[0].clientX - holdX, dy = e.touches[0].clientY - holdY, side = Math.abs(dx) > Math.abs(dy);
+  if(t.matches('input') && (t.type === 'range' || Date.now() - holdT > 400)) return;   // (a long press in a field moves its cursor)
+  for(let l = t; l !== ov; l = l.parentElement){
+    const c = getComputedStyle(l), can = o => o === 'auto' || o === 'scroll';
+    if(side ? can(c.overflowX) && l.scrollWidth > l.clientWidth + 1 : can(c.overflowY) && l.scrollHeight > l.clientHeight + 1 && (dy > 0 ? l.scrollTop > 0 : l.scrollTop + l.clientHeight < l.scrollHeight - 1)) return;
   }
   e.preventDefault();
+  const a = document.activeElement, v = window.visualViewport, box = t !== ov && !t.closest('.ms-dlg') && t.closest('.confirm-card, #formBox');
+  if(box && v && Math.abs(dy) > 24 && a.matches('input, textarea') && box.contains(a) && box.getBoundingClientRect().bottom > v.offsetTop + v.height + 4) a.blur();
 }, {passive: false});
 document.addEventListener('touchmove', e=>{ if(peekOn && !peekBox.contains(e.target) && !e.target.closest('#formOverlay, #confirmOverlay')) e.preventDefault(); }, {passive:false});
 
@@ -9429,7 +9432,7 @@ function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. ask
   const dv = ov.querySelector('.ms-dev'), dvT = () => { dv.innerHTML = MS_LOCK + (o.dk ? tx('Leave developer mode') : tx('Join as developer')); };
   dv.onclick = () => { if(o.dk) askConfirm(tx('Leave developer mode?'), tx('To delete messages again, you’ll need your ID and password.'), tx('Leave'), true).then(yes => { if(!yes) return; o.dk = ''; msSave(); dvT(); msYou(); msDraw(true); }); else { if(ov.contains(document.activeElement)) document.activeElement.blur(); msDevOpen(() => { dvT(); msYou(); if(msOpenNow()) msDraw(true); }); } }; dvT();
   const sub = ov.querySelector('.fm-sub'), tick = () => {
-    const n = left(); name.readOnly = n > 0; sub.innerHTML = n ? tx('You can change your name again in {0}', `<b>${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}</b>`) : tx('You can change your name every 10 minutes.');
+    const n = left(); name.disabled = n > 0;   /* not just read-only: iPhone gives such a field its AutoFill button, up in the corner */ sub.innerHTML = n ? tx('You can change your name again in {0}', `<b>${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}</b>`) : tx('You can change your name every 10 minutes.');
     if(!n) clearInterval(ov._t);
   };
   clearInterval(ov._t); if(left()) ov._t = setInterval(tick, 500); tick();
