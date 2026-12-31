@@ -603,6 +603,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ms-m.wait{ opacity:.6; }
   .ms-more{ display:block; margin:2px auto 4px; padding:7px 16px; border:1px solid var(--border); border-radius:999px; background:none; color:var(--sub); font:inherit; font-size:.8rem; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .ms-dv{ margin-left:5px; color:var(--text); opacity:.68; font-size:.92em; font-style:normal; font-weight:400; }
+  html.typing #tabs{ visibility:hidden; }
   #msDevOv, .confirm-overlay#confirmOverlay{ z-index:82; } @media (max-width:1023px){ #msDevOv{ align-items:flex-start; padding-top:calc(min(9vh, 76px) + env(safe-area-inset-top,0px)); } } #msDevOv .fm-title{ margin-bottom:20px; } #msDevOv .ms-err{ margin:10px 0 0; text-align:center; }
   .ms-dev{ display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin:12px 0 -4px; padding:8px; border:0; background:none; color:var(--sub); font:inherit; font-size:.8rem; cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-dev svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .ms-act{ margin:2px 0 0 7px; } .ms-m.me .ms-act{ text-align:right; margin:2px 7px 0 0; } .ms-act .ms-del{ color:#e57368; } .ms-act span{ color:var(--sub); font-size:.8rem; }
@@ -5037,6 +5038,27 @@ document.addEventListener('selectstart', e => { if(!isTextBox(e.target)) e.preve
 document.addEventListener('contextmenu', e => { if(!isTextBox(e.target)) e.preventDefault(); });
 document.addEventListener('pointerup', endPress);
 document.addEventListener('pointercancel', endPress);
+// typing in a dialog on a phone: iPhone moves the page up and fills what is left over the keys with the page's own colour (Safari: with that of the bar at the bottom).
+// So the bar goes and that colour is the one of the page as dimmed by the dialog(s): no edge, no strip
+const typingSet = () => {
+  const a = document.activeElement, n = document.querySelectorAll('.confirm-overlay.on').length, h = document.documentElement;
+  const on = n > 0 && matchMedia('(pointer: coarse)').matches && a.matches('input:not([type=range]):not([type=checkbox]):not([type=file]), textarea') && !!a.closest('.confirm-overlay.on');
+  h.classList.toggle('typing', on); h.style.backgroundColor = on ? n > 1 ? '#080807' : '#0f0e0d' : '';
+};
+['focusin', 'focusout'].forEach(t => document.addEventListener(t, () => setTimeout(typingSet, 0)));
+// a dialog is open: what is behind it stays still. A finger on the dark around it moves nothing; in the chat only the list of messages moves, and not past its ends.
+// (The other dialogs can still be moved themselves: with the keyboard up their buttons may be under it)
+let holdY = 0, holdT = 0;
+document.addEventListener('touchstart', e => { holdY = e.touches[0].clientY; holdT = Date.now(); }, {passive: true});
+document.addEventListener('touchmove', e => {
+  const t = e.target, ov = t.closest && t.closest('.confirm-overlay.on'); if(!ov || !e.cancelable || e.touches.length > 1) return;
+  if(t !== ov){
+    if(!t.closest('.ms-dlg') || (t.matches('input') && Date.now() - holdT > 400)) return;   // (a long press in a field moves its cursor)
+    const l = t.closest('.ms-list'), d = e.touches[0].clientY - holdY;
+    if(l && (d > 0 ? l.scrollTop > 0 : l.scrollTop + l.clientHeight < l.scrollHeight - 1)) return;
+  }
+  e.preventDefault();
+}, {passive: false});
 document.addEventListener('touchmove', e=>{ if(peekOn && !peekBox.contains(e.target) && !e.target.closest('#formOverlay, #confirmOverlay')) e.preventDefault(); }, {passive:false});
 
 
