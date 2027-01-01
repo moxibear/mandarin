@@ -911,7 +911,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ls-hint span{ display:block; }
   .ls-hint svg{ display:block; width:26px; height:16px; margin:1px -4px 0 auto; }
   .ls-bear[data-m="talk"] .ls-hint, .ls-bear[data-m="happy"] .ls-hint, .ls-bear[data-m="sad"] .ls-hint, .ls-hint.later{ visibility:hidden; }   /* not while it talks, nor once answered */   /* not while it talks */
-  .ls-bears.sm .ls-hint{ display:none; }
+  .ls-bears.sm .ls-hint, .voice-off .ls-hint{ display:none; }   /* (the voice off: there is nothing to hear) */
   .ls-bears:has(.m-front){ position:relative; z-index:5; }   /* moving: over the answers; still: behind them */
   tocfl-mascot{ display:block; position:relative; width:100%; height:100%; -webkit-user-select:none; user-select:none; }
   tocfl-mascot canvas{ position:absolute; left:-20.3125%; bottom:-7.8125%; width:140.625%; height:140.625%; pointer-events:none; }   /* the frames have room above the bear for a hop, and an empty margin all round (Safari's drop-shadow wraps an edge the picture touches) */
@@ -5259,7 +5259,7 @@ const ttsOn = () => SOUND_ON && READ_ON;
 const LS_SPEED = 'tocfl-speed-v1', TTS_SPEEDS = {slow: .65, normal: 1, fast: 1.4};
 let SPEED = 'normal'; try{ const v = localStorage.getItem(LS_SPEED); if(TTS_SPEEDS[v]) SPEED = v; }catch(e){}
 let speakPace = 1;   // set by a lesson around its speak()   // may the words / sentences be read aloud
-function syncSoundClass(){ document.body.classList.toggle('sound-off', !SOUND_ON); }   // every ▶︎ dims only with Sound off in Settings (the quiz speaker only stops the automatic reading)
+function syncSoundClass(){ document.body.classList.toggle('sound-off', !SOUND_ON); document.body.classList.toggle('voice-off', !ttsOn()); }   // every ▶︎ dims only with Sound off in Settings (the quiz speaker only stops the automatic reading)
 // a computer's menu: that bear's mouth is zipped too while the voice is off
 function brandGag(){
   const m = document.querySelector('#brand tocfl-mascot'); if(!m || !!m._gag === !ttsOn()) return;
@@ -10589,7 +10589,7 @@ function lsBearPlace(anchor){
     const h = b.querySelector('.ls-hint');
     if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => { if(b.dataset.m !== 'talk') h.classList.remove('later'); }, 4000 + LS_HINT_MS); }   // tapped: the note goes, and comes back a while after this voice ends
     if(b.dataset.m === 'talk'){ if(replay) replay(); if(mc) mc.replay(); return; }   // talking: the sound and the mouth start over
-    if(replay && LS.listen && (!m || m === 'idle')){ replay(); return; }   // a new word or a listening question: the sound again
+    if(replay && LS.listen && lsCanHear() && (!m || m === 'idle')){ replay(); return; }   // a new word or a listening question: the sound again
     if(!mc || mc._raf) return;   // still moving: let it finish (only the voice starts over)
     if(m === 'happy' && LS.done && LS.stars === 1){ if(mc.getAttribute('pose') !== 'waving') mc.setAttribute('pose', 'waving'); else mc.replay(); }   // one star: a tap waves again, as at the end
     else if(m === 'happy'){   // a right answer (or the lesson's end, once its show is over): one hop a tap, every third the rocket hop
@@ -10615,12 +10615,12 @@ function lsBearPlace(anchor){
 function lsIntro(r){
   const w = colorWord(r[0], pyOf(r).split(' / ')[0]) || esc(r[0]);
   lsBody.innerHTML = `<div class="ls-tag">${tx('New word')} · ${LS.step + 1}/${LS.intro.length}</div>
-    <button type="button" class="ls-big ls-tap" lang="zh-TW" title="${escAttr(tx('Tap to hear it again'))}">${w}</button>
+    <button type="button" class="ls-big ls-tap" lang="zh-TW" ${lsCanHear() ? ` title="${escAttr(tx('Tap to hear it again'))}"` : ''}>${w}</button>
     <div class="ls-py">${colorPinyin(pyOf(r))}</div><div class="ls-mean">${esc(shortMeaning(r))}</div>
     ${lnVariantsOf(r[0]).length ? `<div class="ls-var">${tx('Also: {0}', `<span lang="zh-TW">${lnVariantsOf(r[0]).map(esc).join(' · ')}</span>`)}</div>` : ''}`;
   const say = () => lsSay(fullWord(r[0]), null, true);
   lsBody.querySelector('.ls-tap').onclick = say;
-  if(lsCanHear()){ LS.listen = true; LS.replay = say; }   // the bear says the new word; tap it (or the word) to hear it again
+  if(HAS_TTS){ LS.listen = true; LS.replay = say; }   // the bear says the new word; tap it (or the word) to hear it again
   say();
   lsSetGo(tx('Continue'));
   LS.answered = true;
