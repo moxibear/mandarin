@@ -9252,7 +9252,7 @@ const tabsEl = document.getElementById('tabs'); { const b = document.getElementB
 // MS_URL is the address of its script (Apps Script, a web app). Empty: no icon, nothing asked
 const MS_URL = 'https://script.google.com/macros/s/AKfycbw0t2zieXiPWNCrvN3v5HN3hOQinb0tUuRDHnb4NV4SU7MQYbJ4oNTSbR7KbhBwznLp/exec', LS_MS = 'tocfl-msg-v2', MS_MAX = 80, MS_NAME = 19;
 const msBtn = document.getElementById('msBtn');
-let msList = [], msAt = 0, msBusy = false, msGot = false, msErr = false, msQ = [], msPopT = 0, msPopId = '', msWait = null, msRep = '', msTo = '', msOld = [], msMore = null, msMoreOn = false, msSure = '';   // msSure: "Delete" tapped once. msOld: older ones brought in by "more", until the chat closes. msMore: are there any (null: not asked yet). msRep: the message tapped, msTo: the one being answered
+let msList = [], msAt = 0, msBusy = false, msGot = false, msErr = false, msQ = [], msPopT = 0, msPopId = '', msWait = null, msRep = '', msTo = '', msOld = [], msMore = null, msMoreOn = false, msFirst = 0, msSure = '';   // msSure: "Delete" tapped once. msOld: older ones brought in by "more", until the chat closes. msMore: are there any (null: not asked yet). msFirst: when the very first message was sent, once the count got that far. msRep: the message tapped, msTo: the one being answered
 
 // kept on this device: d its own random name (for the spam check), n the name to sign with, k its colour (-1: not picked), nt when it was last changed, seen / pop: read / popped out up to then, me: your messages, on: new ones pop out (off until asked for), at: when the last five were sent
 let msMem = null;
@@ -9263,7 +9263,8 @@ function msGet(){
     if(!o || typeof o !== 'object' || Array.isArray(o)) o = {};
     const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string').slice(-200) : [], num = v => Number.isFinite(v) && v > 0 && v < Date.now() + 864e5 ? v : 0;
     msMem = {d: typeof o.d === 'string' && /^[a-z0-9]{16}$/.test(o.d) ? o.d : Array.from({length: 16}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join(''),
-      n: typeof o.n === 'string' ? o.n.slice(0, MS_NAME) : '', k: Number.isInteger(o.k) && o.k >= 0 && o.k < 16 ? o.k : -1, nt: num(o.nt), seen: num(o.seen), pop: num(o.pop), me: ids(o.me), on: o.on === true, hi: o.hi === true, dk: /^[a-f0-9]{64}$/.test(o.dk) ? o.dk : '', lk: ids(o.lk), at: Array.isArray(o.at) ? o.at.filter(v => num(v)).slice(-5) : []};
+      n: typeof o.n === 'string' ? o.n.slice(0, MS_NAME) : '', k: Number.isInteger(o.k) && o.k >= 0 && o.k < 16 ? o.k : -1, nt: num(o.nt), seen: num(o.seen) || new Date().setHours(0, 0, 0, 0), pop: num(o.pop), me: ids(o.me), on: o.on === true, hi: o.hi === true, dk: /^[a-f0-9]{64}$/.test(o.dk) ? o.dk : '', lk: ids(o.lk), at: Array.isArray(o.at) ? o.at.filter(v => num(v)).slice(-5) : []};
+    if(!num(o.seen)) msSave();   // new here: only what comes from today on counts as new
   }
   return msMem;
 }
@@ -9277,8 +9278,8 @@ function msImport(c){
 function msSave(){ try{ localStorage.setItem(LS_MS, JSON.stringify(msGet())); }catch(e){} }
 const msOpenNow = () => fmOverlay.classList.contains('on') && fmBox.classList.contains('ms-dlg');
 const msShown = () => msOld.concat(msList);
-// the number on the icon: today's messages not read yet (at midnight it starts at 0 again)
-const msNew = () => { const o = msGet(), me = new Set(o.me), day = new Date().setHours(0, 0, 0, 0); return msShown().filter(m => m.t >= day && m.t > o.seen && !m.x && !me.has(m.id)); };
+// the number on the icon: the messages not read yet, yesterday's too (somebody new: from the day they came)
+const msNew = () => { const o = msGet(), me = new Set(o.me); return msShown().filter(m => m.t > o.seen && !m.x && !me.has(m.id)); };
 async function msAsk(body, before){   // no answer: it throws
   const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
   try{
@@ -9306,6 +9307,12 @@ async function msLoad(){
     if(msOld.length && got.length) msOld = msClean(msOld.concat(msList.filter(m => m.t < got[0].t && !ids.has(m.id))), 1e4);   // pushed out of the newest 60 while older ones are shown: no gap between
     msList = msClean(got.concat(msList.filter(m => m.own && Date.now() - m.t < 6e4 && !ids.has(m.id))));   // one just sent, not in this answer yet: kept
     msGot = true; msErr = false;
+    // all of the newest 60 unread: the ones before them too, 60 a time, until the count passes 99
+    const a = msShown(), t = a.length ? a[0].t : 0;
+    if(!msOpenNow() && got.length >= 60 && t > msGet().seen && t !== msFirst && msNew().length < 100) try{
+      const r2 = await msAsk(null, t), has = new Set(a.map(m => m.id)), more = msClean(r2.list).filter(m => m.t < t && !has.has(m.id));
+      if(!msOpenNow() && msShown().length && msShown()[0].t === t){ msOld = more.concat(msOld); if(more.length < 60) msFirst = msOld.length ? msOld[0].t : t; }
+    }catch(e){}
   }catch(e){ msErr = true; }
   msBusy = false; msPaint();
   if(msOpenNow()){ msDraw(); if(msTo) msToDraw(); } else msPopNew();   // (the one being answered may be gone)
@@ -9855,7 +9862,9 @@ function lnOrders(words){
     if(end('意思', '是', '什麼') && w[n - 4] !== '的') add([...w.slice(0, n - 3), '是', '什麼', '意思']);
   });
   each(w => {   // V 給 X ↔ 給 X V
-    for(let i = 0; i < w.length; i++) for(const v of LN_GEI_V){
+</script>
+<script>__ldp(87)</script>
+<script type="text/plain" class="appSrc">    for(let i = 0; i < w.length; i++) for(const v of LN_GEI_V){
       const n = v.length;
       if(v.every((x, j) => w[i + j] === x) && w[i + n] === '給' && w[i + n + 1]) add([...w.slice(0, i), '給', w[i + n + 1], ...v, ...w.slice(i + n + 2)]);
       if(w[i] === '給' && w[i + 1] && v.every((x, j) => w[i + 2 + j] === x)) add([...w.slice(0, i), ...v, '給', w[i + 1], ...w.slice(i + 2 + n)]);
@@ -9867,9 +9876,7 @@ function lnRealSentence(s){ if(!LN_REAL){ LN_REAL = new Set(); lnPool().forEach(
 function lnPool(){
   if(LN_POOL) return LN_POOL;
   const seen = new Set(); LN_POOL = [];
-</script>
-<script>__ldp(87)</script>
-<script type="text/plain" class="appSrc">  Object.keys(EXAMPLES).forEach(k => { if(k.startsWith('cu:')) return; (EXAMPLES[k] || []).forEach(e => { if(e && e.hz && !seen.has(e.hz) && exTrans(e)){ seen.add(e.hz); LN_POOL.push(e); } }); });
+  Object.keys(EXAMPLES).forEach(k => { if(k.startsWith('cu:')) return; (EXAMPLES[k] || []).forEach(e => { if(e && e.hz && !seen.has(e.hz) && exTrans(e)){ seen.add(e.hz); LN_POOL.push(e); } }); });
   return LN_POOL;
 }
 // the words you know at a point of the path: every lesson up to it (a daily review: the lessons done)
