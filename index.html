@@ -2460,12 +2460,13 @@ class TocflMascot extends HTMLElement {
     return {p: 1, a: 38 * Math.cos((t - 1.05) * 11) * Math.exp(-(t - 1.05) * 2.6), on: true};
   }
   zip(c){
+    const [fur, inner] = mascotVariant(this.getAttribute('variant')) === 'brown' ? ['#3c2319', '#5d3a2b'] : ['#262529', '#45444c'];   // as its own fur, and a little lighter
     const {p, a} = this.zipAt(performance.now()), W = 16, X = -W + 2 * W * p, n = 8, bow = x => 2 * (1 - (x / W) ** 2);   // W: half its length; X: where the slider is; bow: it curves like a smile
     const gap = x => x <= X ? 0 : 4.2 * Math.sin(Math.min(1, (x - X) / Math.max(8, W - X)) * Math.PI * .5) * Math.min(1, (W - x) / 7 + .15);
     const edge = (d, e) => { for(let m = 0; m <= 24; m++){ const x = d * (-W + 2 * W * m / 24); c[m || e ? 'lineTo' : 'moveTo'](x, bow(x) + d * -1 * gap(x)); } };
     const box = (...r) => c.roundRect ? c.roundRect(...r) : c.rect(...r.slice(0, 4));   // (an old phone: square corners)
     c.lineJoin = c.lineCap = 'round';
-    c.beginPath(); edge(1); edge(-1, 1); c.closePath(); c.strokeStyle = '#3d414b'; c.lineWidth = 8.5; c.stroke(); c.fillStyle = '#565e70'; c.fill();   // the cloth on both sides, the mouth between
+    c.beginPath(); edge(1); edge(-1, 1); c.closePath(); c.strokeStyle = fur; c.lineWidth = 8.5; c.stroke(); c.fillStyle = inner; c.fill();   // the cloth on both sides, the mouth between
     for(let m = 0; m < n * 2; m++){   // the teeth, in turn from above and below
       const x = -W + 1 + (2 * W - 2) * m / (n * 2 - 1), up = m % 2 ? 1 : -1;
       c.fillStyle = up < 0 ? '#eef1f5' : '#c3c9d3'; c.fillRect(x - .95, bow(x) + up * gap(x) + (up < 0 ? -2.6 : -.6), 1.9, 3.2);
