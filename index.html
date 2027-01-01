@@ -604,7 +604,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
   .ms-more{ display:block; margin:2px auto 4px; padding:7px 16px; border:1px solid var(--border); border-radius:999px; background:none; color:var(--sub); font:inherit; font-size:.8rem; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .ms-dv{ margin-left:5px; color:var(--text); opacity:.68; font-size:.92em; font-style:normal; font-weight:400; }
   #msDevOv, .confirm-overlay#confirmOverlay{ z-index:82; } @media (max-width:1023px){ #msDevOv{ align-items:flex-start; padding-top:calc(min(9vh, 76px) + env(safe-area-inset-top,0px)); } } #msDevOv .fm-title{ margin-bottom:20px; } #msDevOv .ms-err{ margin:10px 0 0; text-align:center; }
-  .ms-dev{ display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin:12px 0 -4px; padding:8px; border:0; background:none; color:var(--sub); font:inherit; font-size:.8rem; cursor:pointer; -webkit-tap-highlight-color:transparent; } .ms-dev svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .o-open .ms-dev svg{ width:20px; height:20px; stroke-width:1.8; }   /* developer mode, at the top left: Path's lock, shut when off, open when on */
   .ms-act{ margin:2px 0 0 7px; } .ms-m.me .ms-act{ text-align:right; margin:2px 7px 0 0; } .ms-act .ms-del{ color:#e57368; } .ms-act span{ color:var(--sub); font-size:.8rem; }
   .ms-lk{ display:flex; width:max-content; align-items:center; gap:4px; position:relative; margin:-7px 0 0 12px; padding:2px 8px 2px 7px; border:1px solid var(--border); border-radius:999px; background:var(--card-bg); color:var(--text); font-size:.7rem; line-height:1.5; font-variant-numeric:tabular-nums; } .ms-lk svg{ width:14px; height:14px; fill:#ff4d4f; } .ms-lk.on{ border-color:rgba(255,77,79,.55); } .ms-m.me .ms-lk{ margin:-7px 12px 0 auto; } .ms-st + .ms-lk{ margin-top:5px; margin-left:4px; } .ms-m.me .ms-st + .ms-lk{ margin:5px 4px 0 auto; }   /* a sticker's time stands there */
   .ms-gone{ color:var(--text); opacity:.62; }
@@ -1485,7 +1485,7 @@ if(/Android/.test(navigator.userAgent)){ document.querySelector('meta[name=viewp
     #msNameOv, #msDevOv{ justify-content:flex-end; padding-right:36px; } #msNameOv > .confirm-card, #msDevOv > .confirm-card{ width:380px; }
     @media (hover:hover){
       .grid .card:not(.flipped):hover .front{ border-color:rgba(255,255,255,.2); } .bar-tools button:hover, .action-row .dc:hover{ background:rgba(255,255,255,.05); border-radius:10px; }
-      .ms-dev:hover, .ms-more:hover, .ms-top:hover, .ms-sk:hover{ color:var(--text); }
+      .ms-more:hover, .ms-top:hover, .ms-sk:hover{ color:var(--text); }
     }
   }
 </style>
@@ -7502,7 +7502,7 @@ const LN_GOAL = 5;              // parts of the path a day
 const lnIcon = {
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>',
-  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg>',
+  lock: '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 15.1v1.7" stroke-width="2.4"/></svg>',
   trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5v1.2a3 3 0 0 0 3 3M16.5 6h3v1.2a3 3 0 0 1-3 3M12 14v3.5M8.5 20h7"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.5c.4 3-1.3 4.6-2.8 6.2C8.2 10.4 6.8 12 6.8 14.6A5.2 5.2 0 0 0 12 20a5.2 5.2 0 0 0 5.2-5.3c0-2.4-1.3-4.1-2.3-5.2-.2 1.6-.9 2.7-2 3.2.6-3.3-.2-7.1-.3-10.2z"/></svg>',
   goal: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 4.3a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zm0 2.5a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2z"/><circle cx="12" cy="11.9" r="2.6"/></svg>'
@@ -9426,11 +9426,11 @@ function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. ask
     ov.addEventListener('click', e => { if(e.target === ov || e.target.closest('.x-btn, .ms-no')) ov._close(); });
     window.addEventListener('keydown', e => { if(e.key === 'Escape' && ov.classList.contains('on')){ e.stopImmediatePropagation(); ov._close(); } }, true);   // (the chat under it stays)
   }
-  ov.innerHTML = `<div class="confirm-card ms-ncard" role="dialog" aria-modal="true" aria-labelledby="msNameT"><span class="x-close"><button type="button" class="x-btn" aria-label="${escAttr(tx('Close'))}">✕</button></span>
+  ov.innerHTML = `<div class="confirm-card ms-ncard" role="dialog" aria-modal="true" aria-labelledby="msNameT"><span class="o-open"><button type="button" class="o-btn ms-dev"></button></span><span class="x-close"><button type="button" class="x-btn" aria-label="${escAttr(tx('Close'))}">✕</button></span>
     <div class="fm-title" id="msNameT">${tx('Personalize')}</div><div class="fm-sub"></div>
     <div class="fm-field"><label for="msName">${tx('Name')}</label><div class="ms-nf"><input id="msName" type="text" maxlength="${MS_NAME}" enterkeyhint="done" autocomplete="off" value="${escAttr(o.n)}" placeholder="${escAttr(tx('not set'))}"><button type="button" class="ms-re-c" aria-label="${escAttr(tx('Change colour'))}"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11A8 8 0 0 0 5.6 7.2L4 9M4 4v5h5M4 13a8 8 0 0 0 14.4 3.8L20 15m0 5v-5h-5"/></svg></button></div></div>
     <div class="fm-field"><label>${tx('New message pop-ups')}</label><div class="st-seg">${[['on', 'On'], ['off', 'Off']].map(([v, t]) => `<button type="button" data-v="${v}">${tx(t)}</button>`).join('')}</div></div>
-    <div class="fm-actions"><button type="button" class="cf-btn ms-no">${tx('Cancel')}</button><button type="button" class="cf-btn cf-yes">${tx('Save')}</button></div><button type="button" class="ms-dev"></button></div>`;
+    <div class="fm-actions"><button type="button" class="cf-btn ms-no">${tx('Cancel')}</button><button type="button" class="cf-btn cf-yes">${tx('Save')}</button></div></div>`;
   const name = document.getElementById('msName'), ok = ov.querySelector('.cf-yes'), re = ov.querySelector('.ms-re-c');
   const k0 = k, segs = [...ov.querySelectorAll('.st-seg button')], paint = () => { name.parentNode.style.setProperty('--b', MS_COL[k]); segs.forEach(b => { const on = (b.dataset.v === 'off') === off; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
   segs.forEach(b => { b.onclick = () => { off = b.dataset.v === 'off'; paint(); }; });
@@ -9443,7 +9443,7 @@ function msNameOpen(asked){   // the chat's settings: name, colour, pop-ups. ask
     const first = !o.n; if(!first && n !== o.n) o.nt = Date.now(); o.n = n; if(n || k !== k0) o.k = k; o.on = !off; msSave(); ov._close(); msYou(); msDraw(); msPaint(); if(first && n && asked && matchMedia('(hover: hover) and (pointer: fine)').matches && fmBox.querySelector('.ms-tray').hidden) document.getElementById('msTxt').focus();   // back to what was being written: sent with another tap
   };
   name.onkeydown = e => { if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); ok.onclick(); } };
-  const dv = ov.querySelector('.ms-dev'), dvT = () => { dv.innerHTML = MS_LOCK + (o.dk ? tx('Leave developer mode') : tx('Join as developer')); };
+  const dv = ov.querySelector('.ms-dev'), dvT = () => { dv.innerHTML = MS_LOCK(!!o.dk); dv.title = o.dk ? tx('Leave developer mode') : tx('Join as developer'); dv.setAttribute('aria-label', dv.title); };
   dv.onclick = () => { if(o.dk) askConfirm(tx('Leave developer mode?'), tx('To delete messages again, you’ll need your ID and password.'), tx('Leave'), true).then(yes => { if(!yes) return; o.dk = ''; msSave(); dvT(); msYou(); msDraw(true); }); else { if(ov.contains(document.activeElement)) document.activeElement.blur(); msDevOpen(() => { dvT(); msYou(); if(msOpenNow()) msDraw(true); }); } }; dvT();
   const sub = ov.querySelector('.fm-sub'), tick = () => {
     const n = left(); name.disabled = n > 0;   /* not just read-only: iPhone gives such a field its AutoFill button, up in the corner */ sub.innerHTML = n ? tx('You can change your name again in {0}', `<b>${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}</b>`) : tx('You can change your name every 10 minutes.');
@@ -9487,7 +9487,7 @@ async function msDel(id){
   if(!msOpenNow()) return;
   msDraw(true); if(!(r && r.ok)) fmBox.querySelector('.ms-foot .ms-err').textContent = noEnd(tx(r && r.err === 'dev' ? 'Join as dev again.' : 'Not deleted. Try again.'));
 }
-const MS_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>';
+const MS_LOCK = open => open ? lnIcon.lock.replace('V8a4 4 0 0 1 8 0v2.5', 'V6.5a4 4 0 0 1 7.7-1.5') : lnIcon.lock;   // Path's own lock; open: its bow up
 function msDevOpen(done){   // the ID and the password go to the script only: neither is kept here, just the key it gives back
   let ov = document.getElementById('msDevOv');
   if(!ov){
