@@ -10473,7 +10473,7 @@ function bpOpen(){
     // one bar: Off, or on at a pace (the pace only in Learn); a pace tapped is heard at once
     ov.querySelector('#bpSnd').onclick = e => {
       const b = e.target.closest('button'); if(!b) return; const v = b.dataset.v, was = ov._hear; segOn('bpSnd', v);
-      ov._hear = v !== 'off'; if(was !== ov._hear) ov.querySelectorAll('tocfl-mascot').forEach(m => m.regag());   // both bears zipped, or not, as chosen
+      ov._hear = v !== 'off'; if(was !== ov._hear) ov.querySelectorAll('tocfl-mascot').forEach(m => m.regag(true));   // both bears zipped, or not, as chosen: at once (the zip is pulled on the lesson's bear, once saved)
       if(ov._hear) ov._spd = v; ov.querySelector('#bpNote').hidden = ov._hear;
       stopSpeech(); if(!ov._hear) return;
       try{ const vc = pickVoice(), u = new SpeechSynthesisUtterance('你好，我們一起學中文吧。'); u.lang = vc ? vc.lang : 'zh-TW'; if(vc) u.voice = vc; u.rate = .85 * TTS_SPEEDS[v]; window.speechSynthesis.speak(u); }catch(e2){}
@@ -10537,7 +10537,7 @@ function bpPick(v){
 }
 const lsBearSVG = b => mascotHTML(b ? mascotOther() : mascotMine(), 'idle', 'msc');   // your bear; b: a dialog's second voice, the other bear
 let lsBearT = null;
-const LS_HINT_MS = 2400;   // the 'tap Moxi' note: this long after the voice ends
+const LS_HINT_MS = 800;   // the 'tap Moxi' note: this long after the voice ends
 function lsHintLater(b){ const h = b.querySelector('.ls-hint'); if(h){ h.classList.add('later'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('later'), LS_HINT_MS); } }
 function lsBearSet(m, who, say){
   lsBody.querySelectorAll('.ls-bear').forEach((b, i) => {
