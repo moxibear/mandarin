@@ -10289,7 +10289,6 @@ function lsExam(q){
     const i = +b.dataset.i, ok = q.opts[i].ok;
     lsBody.querySelectorAll('.ls-opt').forEach((x, j) => { x.disabled = true; if(q.opts[j].ok) x.classList.add('ok'); else if(j === i) x.classList.add('bad'); });
     if(ok){ LS.right++; LS.firstTry++; } else LS.wrong++;
-    LS.streak = ok ? (LS.streak || 0) + 1 : 0;
     LS.mood = ok ? 'happy' : 'sad'; lsBearRest(); lsBearReact();
     playSfx(ok ? 'right' : 'wrong');
     // what it said: the dialog written out, and the translations
@@ -10549,12 +10548,10 @@ function lsBearSet(m, who, say){
     if(mc && m === 'talk') mc.dataset.say = say || '';   // the words: the mouth moves to them
     // the lesson's moods as poses; the end of a lesson, happy: celebrating
     if(mc){ const st = LS && LS.done && m === 'happy' ? LS.stars : 0; if(st >= 2){ mc.dataset.hops = 3; mc.dataset.fire = st >= 3 ? '1' : ''; } else { delete mc.dataset.hops; delete mc.dataset.fire; } }   // at the end: 2 stars, three hops; 3 stars, the third on fire
-    if(mc) mc.setAttribute('pose', m === 'talk' ? 'talking' : m === 'happy' ? (LS && LS.done && LS.stars === 1 ? 'waving' : lsCheer() ? 'celebrating' : 'happy') : m === 'sad' ? 'sad' : 'idle');   // one star: a wave
+    if(mc) mc.setAttribute('pose', m === 'talk' ? 'talking' : m === 'happy' ? (LS && LS.done && LS.stars === 1 ? 'waving' : LS && LS.done ? 'celebrating' : 'happy') : m === 'sad' ? 'sad' : 'idle');   // one star: a wave
   });
 }
 const lsBearRest = () => lsBearSet((LS && LS.mood) || 'idle');
-// celebrate: at the end of a lesson, and for every 5 right answers in a row
-const lsCheer = () => !!LS && (LS.done || (LS.mood === 'happy' && LS.streak > 0 && LS.streak % 5 === 0));
 // one reaction to an answer or a result: the happy clip (a hop), or the sad one (a droop)
 function lsBearReact(){
   if(!LS || (LS.mood !== 'happy' && LS.mood !== 'sad')) return;
@@ -10848,7 +10845,6 @@ function lsJudge(q, ok){
   else if(LS.mode === 'daily' && !LS.seen.has(k)){ LS.seen.add(k); const cur = s.srs[k] || [0, 0]; s.srs[k] = ok ? [lnToday() + LN_IV[Math.min(cur[1] + 1, LN_IV.length - 1)], Math.min(cur[1] + 1, LN_IV.length - 1)] : [lnToday() + 1, lnDown(cur[1])]; }
   else if(!ok && s.srs[k] && q.k !== 'w') lnSrsMiss(s, r);   // (writing it wrong: still known to read)
   lnSave(s);
-  LS.streak = ok ? (LS.streak || 0) + 1 : 0;
   LS.mood = ok ? 'happy' : 'sad'; lsBearRest(); lsBearReact();
   const dur = (q.k === 'w' ? playSfxLater : playSfx)(ok ? 'right' : 'wrong');   // a word written: after its last note
   const say = q.p ? q.p.e.hz : fullWord(r[0]);
