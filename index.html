@@ -2430,7 +2430,7 @@ class TocflMascot extends HTMLElement {
     const s = mascotSheet(k, this._v);
     if(!s.ready){ s.wait.push(() => { if(this._p && !this._raf) this.draw(...this.holdOf(this._p)); }); return; }
     const shut = k === 'talk' ? MASCOT_LIDS.talk : !this._raf && MASCOT_LIDS[k + i], ls = shut && this._lid && mascotSheet('talk', this._v);   // a blink: the shut eyes on top
-    const lid = ls && ls.ready ? shut : 0, gag = !ttsOn() && !!this.closest('.ls-bear, #brand');
+    const lid = ls && ls.ready ? shut : 0, gag = this.muted();
     if(this._shown === k + i && this._lidOn === lid && this._gag === gag) return;
     this._shown = k + i; this._lidOn = lid; this._gag = gag; this._k = k; this._i = i;
     const cell = (im, j) => this.ctx.drawImage(im, (j % MASCOT_COLS) * MASCOT_CELL + 4, Math.floor(j / MASCOT_COLS) * MASCOT_CELL + 4, MASCOT_PX, MASCOT_PX, 16, 16, MASCOT_PX, MASCOT_PX);
@@ -2438,6 +2438,10 @@ class TocflMascot extends HTMLElement {
     cell(s.img, i); if(lid) cell(ls.img, lid);
     if(gag) this.gag(k, i, s.img);
   }
+  // is its voice off? (in the bear's own dialog: as chosen there, not saved yet)
+  muted(){ const d = this.closest('#bpOverlay'); return d ? !(SOUND_ON && d._hear) : !ttsOn() && !!this.closest('.ls-bear, #brand'); }
+  // the voice went on or off: shown now (shut: the zip is pulled, unless still)
+  regag(still){ if(this.muted() && !still){ this.dataset.zip = '1'; this._z0 = 0; } this._shown = null; if(this._k && !this._raf) this.draw(this._k, this._i); }
   // the voice is off: its mouth is zipped shut
   gag(k, i, im){
     const M = MASCOT_HEAD[k], n = k === 'talk' ? 0 : i * 4, c = this.ctx; if(!M || M[n] == null) return;
@@ -5262,8 +5266,7 @@ let speakPace = 1;   // set by a lesson around its speak()   // may the words / 
 function syncSoundClass(){ document.body.classList.toggle('sound-off', !SOUND_ON); document.body.classList.toggle('voice-off', !ttsOn()); }   // every ▶︎ dims only with Sound off in Settings (the quiz speaker only stops the automatic reading)
 // a computer's menu: that bear's mouth is zipped too while the voice is off
 function brandGag(){
-  const m = document.querySelector('#brand tocfl-mascot'); if(!m || !!m._gag === !ttsOn()) return;
-  if(!ttsOn()){ m.dataset.zip = '1'; m._z0 = 0; } m._shown = null; if(m._k && !m._raf) m.draw(m._k, m._i);
+  const m = document.querySelector('#brand tocfl-mascot'); if(m && m.regag && !!m._gag === ttsOn()) m.regag();
 }
 function setSound(on){
   SOUND_ON = !!on;
@@ -10407,7 +10410,7 @@ function lsHideGo(){ lsGo.disabled = true; lsGo.className = 'cf-btn cf-yes ls-go
 // the listening questions are skipped and the bear's mouth is zipped until the voice is on again
 function lsVoiceOff(){ stopSpeech(); setRead(false); syncQzSnd(); lsDropHearing(); lsGag(); }
 function lsGag(){   // the voice went on or off: the bears in the lesson show it (off: the zip is pulled shut, now)
-  lsBody.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => { if(!ttsOn()){ m.dataset.zip = '1'; m._z0 = 0; m._shown = null; } if(m._k && !m._raf) m.draw(m._k, m._i); });
+  lsBody.querySelectorAll('.ls-bear tocfl-mascot').forEach(m => m.regag());
 }
 lsMute.onclick = () => {
   if(!LS || LS.answered) return;
@@ -10469,8 +10472,9 @@ function bpOpen(){
     ov._seg = segOn;
     // one bar: Off, or on at a pace (the pace only in Learn); a pace tapped is heard at once
     ov.querySelector('#bpSnd').onclick = e => {
-      const b = e.target.closest('button'); if(!b) return; const v = b.dataset.v; segOn('bpSnd', v);
-      ov._hear = v !== 'off'; if(ov._hear) ov._spd = v; ov.querySelector('#bpNote').hidden = ov._hear;
+      const b = e.target.closest('button'); if(!b) return; const v = b.dataset.v, was = ov._hear; segOn('bpSnd', v);
+      ov._hear = v !== 'off'; if(was !== ov._hear) ov.querySelectorAll('tocfl-mascot').forEach(m => m.regag());   // both bears zipped, or not, as chosen
+      if(ov._hear) ov._spd = v; ov.querySelector('#bpNote').hidden = ov._hear;
       stopSpeech(); if(!ov._hear) return;
       try{ const vc = pickVoice(), u = new SpeechSynthesisUtterance('你好，我們一起學中文吧。'); u.lang = vc ? vc.lang : 'zh-TW'; if(vc) u.voice = vc; u.rate = .85 * TTS_SPEEDS[v]; window.speechSynthesis.speak(u); }catch(e2){}
     };
@@ -10489,7 +10493,7 @@ function bpOpen(){
   ov.querySelector('#bpSndL').textContent = LANG === 'id' ? 'Suara' : 'Voice';   // (tx('Voice') is Settings' "Jenis suara")
   ov.querySelectorAll('#bpSnd button').forEach(b => b.textContent = tx({off: 'Off', slow: 'Slow', normal: 'Normal', fast: 'Fast'}[b.dataset.v]));
   ov.querySelector('#bpNote').textContent = tx('Listening questions are skipped while the voice is off');   // like the tone quiz in the cards' quiz picker
-  ov._hear = READ_ON; ov._spd = SPEED; ov._seg('bpSnd', READ_ON ? SPEED : 'off'); ov.querySelector('#bpNote').hidden = READ_ON;
+  ov._hear = READ_ON; ov._spd = SPEED; ov._seg('bpSnd', READ_ON ? SPEED : 'off'); ov.querySelector('#bpNote').hidden = READ_ON; ov.querySelectorAll('tocfl-mascot').forEach(m => m.regag(true));
   ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
 }
 // the lesson's sound turned off in the middle of one: the listening questions still ahead (and this one, not answered yet)
@@ -10606,7 +10610,8 @@ function lsBearPlace(anchor){
   lsSqueeze();
   if(lsBody.scrollHeight > lsBody.clientHeight + 1){ if(replay) el.classList.add('sm'); else el.remove(); }
   else if(LS && LS.done) lsBearReact();
-  else if(LS && !LS.greeted && el.isConnected && (LS.mood || 'idle') === 'idle' && !(LS.listen && lsCanHear())){   // the first screen of a lesson: hello (not when it is about to speak: the voice can take a moment)
+  else if(LS && !LS.greeted && LS.listen && lsCanHear()) LS.greeted = true;   // it speaks on the first screen: no hello later on
+  else if(LS && !LS.greeted && el.isConnected && (LS.mood || 'idle') === 'idle'){   // the first screen of a lesson: hello (not when it is about to speak: the voice can take a moment)
     LS.greeted = true; el.querySelectorAll('tocfl-mascot').forEach(m => m.play('hello'));
   }
 }
